@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { gsap } from 'gsap';
 import { GoArrowUpRight } from 'react-icons/go';
 import { ArrowUpRight } from 'lucide-react';
@@ -9,6 +10,11 @@ import { ArrowUpRight } from 'lucide-react';
 export default function Navbar({ onContactClick }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const pathname = usePathname();
+  const isHome = pathname === '/';
+
+  // Helper: prefix anchor links with '/' when not on home page
+  const sectionHref = (anchor) => isHome ? anchor : `/${anchor}`;
 
   const mobileNavRef = useRef(null);
   const cardsRef = useRef([]);
@@ -25,27 +31,27 @@ export default function Navbar({ onContactClick }) {
     {
       label: 'À propos',
       subLabel: 'Découvrir mon profil',
-      href: '#about',
+      href: sectionHref('#about'),
     },
     {
       label: 'Projets',
       subLabel: 'Voir mes réalisations',
-      href: '#projects',
+      href: sectionHref('#projects'),
     },
     {
       label: 'Compétences',
       subLabel: 'Stack technique & Outils',
-      href: '#skills',
+      href: sectionHref('#skills'),
     },
     {
       label: 'Parcours',
       subLabel: 'Mon expérience & Formation',
-      href: '#parcours',
+      href: sectionHref('#parcours'),
     },
     {
       label: 'Contact',
       subLabel: 'Me contacter',
-      href: '#contact',
+      href: sectionHref('#contact'),
       onClick: onContactClick,
     },
   ];
@@ -139,41 +145,41 @@ export default function Navbar({ onContactClick }) {
           {/* DESKTOP HEADER (md:flex) */}
           <div className="hidden md:flex items-center justify-between w-full ">
             {/* Left: Logo */}
-            <Link href="#hero" className="font-mono text-lg font-bold gradient-text flex items-center gap-2">
+            <Link href={sectionHref('#hero')} className="font-mono text-lg font-bold gradient-text flex items-center gap-2">
               anes.dev
             </Link>
 
             {/* Right: Nav Links + Contact CTA */}
             <div className="flex items-center gap-8">
               <a
-                href="#about"
+                href={sectionHref('#about')}
                 className="text-gray-300 transition-colors duration-300 text-sm font-medium relative group"
               >
                 <span className="group-hover:gradient-text">À propos</span>
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] group-hover:w-full transition-all duration-300"></span>
               </a>
               <a
-                href="#projects"
+                href={sectionHref('#projects')}
                 className="text-gray-300 transition-colors duration-300 text-sm font-medium relative group"
               >
                 <span className="group-hover:gradient-text">Projets</span>
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] group-hover:w-full transition-all duration-300"></span>
               </a>
               <a
-                href="#skills"
+                href={sectionHref('#skills')}
                 className="text-gray-300 transition-colors duration-300 text-sm font-medium relative group"
               >
                 <span className="group-hover:gradient-text">Compétences</span>
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] group-hover:w-full transition-all duration-300"></span>
               </a>
               <a
-                href="#parcours"
+                href={sectionHref('#parcours')}
                 className="text-gray-300 transition-colors duration-300 text-sm font-medium relative group"
               >
                 <span className="group-hover:gradient-text">Parcours</span>
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] group-hover:w-full transition-all duration-300"></span>
               </a>
-              <a href="#contact"
+              <a href={sectionHref('#contact')}
               onClick={(e) => {
                 if (onContactClick) {
                   e.preventDefault();
@@ -222,7 +228,7 @@ export default function Navbar({ onContactClick }) {
 
             {/* Center: Contact CTA Button (Centered) */}
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-              <a href="#contact"
+              <a href={sectionHref('#contact')}
               onClick={(e) => {
                 if (onContactClick) {
                   e.preventDefault();
@@ -241,7 +247,7 @@ export default function Navbar({ onContactClick }) {
             </div>
 
             {/* Right: Logo */}
-            <Link href="#hero" className="font-mono text-base font-bold gradient-text">
+            <Link href={sectionHref('#hero')} className="font-mono text-base font-bold gradient-text">
               anes.dev
             </Link>
           </div>

@@ -62,10 +62,10 @@ export default function ContactModal({ isOpen, onClose }) {
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute -top-4 -right-4 z-10 w-9 h-9 rounded-full bg-[#1a1a2e] border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#3B82F6] hover:border-[#3B82F6] transition-all duration-200 shadow-lg"
+            className="absolute top-4 right-4 z-10 p-1.5 text-gray-500 hover:text-white transition-colors duration-200"
             aria-label="Fermer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-5 h-5" strokeWidth={1.5} />
           </button>
 
           {/* ── DESKTOP: layout horizontal ── */}
@@ -76,13 +76,8 @@ export default function ContactModal({ isOpen, onClose }) {
             {/* Left panel — info */}
             <div
               className="w-[42%] flex-shrink-0 p-10 flex flex-col justify-between relative overflow-hidden"
-              style={{ background: 'linear-gradient(135deg, #0f0f2e 0%, #1a1040 50%, #0d0d1a 100%)' }}
+              style={{ background: '#0e0e24' }}
             >
-              {/* Ambient glows */}
-              <div className="absolute top-0 left-0 w-64 h-64 rounded-full pointer-events-none"
-                style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%)' }} />
-              <div className="absolute bottom-0 right-0 w-48 h-48 rounded-full pointer-events-none"
-                style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.12) 0%, transparent 70%)' }} />
 
               <div className="relative z-10">
                 {/* Available badge */}
@@ -93,7 +88,7 @@ export default function ContactModal({ isOpen, onClose }) {
 
                 <h2 className="text-3xl font-bold text-white mb-3 leading-tight">
                   Travaillons<br />
-                  <span className="gradient-text">ensemble</span>
+                  <span className="text-[#3B82F6]">ensemble</span>
                 </h2>
                 <p className="text-gray-400 text-sm leading-relaxed mb-10">
                   Disponible pour des collaborations, projets freelance ou opportunités de stage. N'hésitez pas à me contacter.
@@ -226,11 +221,7 @@ export default function ContactModal({ isOpen, onClose }) {
                   {/* Submit */}
                   <button
                     type="submit"
-                    className="group w-full flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-semibold text-sm text-white transition-all duration-200 hover:opacity-90 hover:shadow-lg active:scale-[0.98]"
-                    style={{
-                      background: 'linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%)',
-                      boxShadow: '0 4px 20px rgba(59,130,246,0.25)',
-                    }}
+                    className="group w-full flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-semibold text-sm text-white bg-[#3B82F6] hover:bg-[#2563EB] transition-all duration-200 hover:shadow-lg active:scale-[0.98]"
                   >
                     <Send className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     Envoyer le message
@@ -248,14 +239,14 @@ export default function ContactModal({ isOpen, onClose }) {
             {/* Header */}
             <div
               className="p-6 border-b border-white/8"
-              style={{ background: 'linear-gradient(135deg, #0f0f2e 0%, #1a1040 100%)' }}
+              style={{ background: '#0e0e24' }}
             >
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 border border-blue-500/20 text-blue-400 mb-4">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
                 Disponible
               </span>
               <h2 className="text-2xl font-bold text-white mb-1">
-                Travaillons <span className="gradient-text">ensemble</span>
+                Travaillons <span className="text-[#3B82F6]">ensemble</span>
               </h2>
               <p className="text-gray-400 text-sm">Disponible pour collaborations, projets ou stages.</p>
             </div>
@@ -320,11 +311,7 @@ export default function ContactModal({ isOpen, onClose }) {
 
                   <button
                     type="submit"
-                    className="group w-full flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-semibold text-sm text-white transition-all duration-200 hover:opacity-90 active:scale-[0.98]"
-                    style={{
-                      background: 'linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%)',
-                      boxShadow: '0 4px 20px rgba(59,130,246,0.25)',
-                    }}
+                    className="group w-full flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-semibold text-sm text-white bg-[#3B82F6] hover:bg-[#2563EB] transition-all duration-200 active:scale-[0.98]"
                   >
                     <Send className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     Envoyer
