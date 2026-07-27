@@ -4,6 +4,7 @@ import { useRef, useEffect, useState, useCallback } from 'react';
 import { gsap } from 'gsap';
 import { ArrowUpRight } from 'lucide-react';
 
+
 const DEFAULT_PARTICLE_COUNT = 8;
 const DEFAULT_SPOTLIGHT_RADIUS = 300;
 const DEFAULT_GLOW_COLOR = '59, 130, 246'; // bleu accent du site (#3B82F6)
@@ -494,7 +495,7 @@ export default function About({ onContactClick }) {
 
           {/* Card 6: CTA card */}
           <ParticleCard
-            className="card card--border-glow glass rounded-2xl p-6 flex flex-col justify-center items-center text-center"
+            className="card card--border-glow glass rounded-lg p-6 flex flex-col justify-center items-center text-center"
             disableAnimations={disableAnimations}
           >
             <p className="text-sm text-gray-400 mb-4">
