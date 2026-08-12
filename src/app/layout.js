@@ -23,6 +23,7 @@ export default function RootLayout({ children }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="/icon.png" type="image/png" sizes="any" />
       </head>
       <body className="antialiased bg-[#05050f] text-[#e2e8f0]">
         {children}

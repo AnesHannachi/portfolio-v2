@@ -146,7 +146,7 @@ export default function Navbar({ onContactClick }) {
           <div className="hidden md:flex items-center justify-between w-full ">
             {/* Left: Logo */}
             <a href="/">
-              <img src="./aneslogo.png" alt="Logo" width={80} height={80} className="object-contain " />
+              <img src="./aneslogo.png" alt="Logo" width={50} height={50} />
             </a>
 
 
