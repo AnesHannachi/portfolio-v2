@@ -145,9 +145,10 @@ export default function Navbar({ onContactClick }) {
           {/* DESKTOP HEADER (md:flex) */}
           <div className="hidden md:flex items-center justify-between w-full ">
             {/* Left: Logo */}
-            <Link href={sectionHref('#hero')} className="font-mono text-lg font-bold gradient-text flex items-center gap-2">
-              anes.dev
-            </Link>
+            <a href="/">
+              <img src="./aneslogo.png" alt="Logo" width={80} height={80} className="object-contain " />
+            </a>
+
 
             {/* Right: Nav Links + Contact CTA */}
             <div className="flex items-center gap-8">
