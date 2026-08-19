@@ -1,8 +1,8 @@
 const timelineEvents = [
   {
-    date: '2024–présent',
-    title: 'Vice-Président du Club Scientifique de l\'ESI (CSE)',
-    description: 'Anciennement HR Manager. Organisation et coordination d\'événements : HackIn, DataHack, InnovDigitale, CCC.',
+    date: '2023',
+    title: 'Baccalauréat',
+    description: 'Lycée Smain Haroune, Koléa. Mention: excellent.',
   },
   {
     date: '2023–2028',
@@ -10,9 +10,9 @@ const timelineEvents = [
     description: 'École Nationale Supérieure d\'Informatique (ESI), Alger. 1ère année cycle ingénieur en cours.',
   },
   {
-    date: '2023',
-    title: 'Baccalauréat',
-    description: 'Lycée Smain Haroune, Koléa. Mention: excellent.',
+    date: '2024–présent',
+    title: 'Vice-Président du Club Scientifique de l\'ESI (CSE)',
+    description: 'Anciennement HR Manager. Organisation et coordination d\'événements : HackIn, DataHack, InnovDigitale, CCC.',
   },
 ];
 
