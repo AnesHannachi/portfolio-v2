@@ -3,6 +3,8 @@
 @theme inline {
   --color-background: #05050f;
   --color-foreground: #e2e8f0;
+  --font-display: var(--font-syne), 'Syne', sans-serif;
+  --font-sans: var(--font-nunito), 'Nunito', sans-serif;
 }
 
 html {
@@ -12,8 +14,13 @@ html {
 body {
   background-color: #05050f;
   color: #e2e8f0;
-  font-family: nunito, sans-serif;
+  font-family: var(--font-nunito), 'Nunito', sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-syne), 'Syne', sans-serif;
+  font-weight: 700;
 }
 
 /* ── Gradient text ── */

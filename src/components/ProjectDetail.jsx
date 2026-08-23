@@ -137,10 +137,10 @@ export default function ProjectDetail({ slug }) {
           </div>
         </div>
       ) : (
-        <div className="min-h-screen py-20 md:py-28 px-6 md:px-8">
+        <div className="min-h-screen py-16 md:py-28 px-4 sm:px-6 md:px-8">
       <div className="max-w-6xl mx-auto">
         {/* Back Link */}
-        <a href="/#projects" className="group inline-flex items-center text-[#3B82F6] hover:text-[#2563EB] transition-colors mb-8">
+        <a href="/#projects" className="group inline-flex items-center text-[#3B82F6] hover:text-[#2563EB] transition-colors mb-6 md:mb-8">
           <span className="inline-flex items-center justify-center w-0 opacity-0 -translate-x-2 group-hover:w-5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 overflow-hidden">
             <ArrowUpRight className="w-4 h-4" strokeWidth={2.5} />
           </span>
@@ -151,49 +151,49 @@ export default function ProjectDetail({ slug }) {
         </a>
 
         {/* Hero Section */}
-        <div className="mb-12">
-          <div className="w-full aspect-video bg-[#0f0f23] border-2 border-[#1e1e3f] rounded-xl flex items-center justify-center mb-8">
+        <div className="mb-8 md:mb-12">
+          <div className="w-full aspect-video bg-[#0f0f23] border-2 border-[#1e1e3f] rounded-xl flex items-center justify-center mb-6 md:mb-8">
             <span className="text-center">
-              <div className="text-5xl mb-3">🖼️</div>
-              <p className="text-sm text-gray-500">[image projet large]</p>
+              <div className="text-4xl md:text-5xl mb-2 md:mb-3">🖼️</div>
+              <p className="text-xs text-gray-500">[image projet large]</p>
             </span>
           </div>
 
-          <h1 className="text-5xl md:text-6xl font-bold text-[#e2e8f0] mb-4">{project.title}</h1>
-          <div className="flex flex-wrap gap-3 mb-6">
-            <span className="px-3 py-1 rounded-full text-sm bg-white/5 border border-white/10 text-gray-300">{project.role}</span>
-            <span className="px-3 py-1 rounded-full text-sm bg-blue-500/10 border border-blue-500/20 text-blue-400">{project.type}</span>
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-[#e2e8f0] mb-4 leading-tight break-words">{project.title}</h1>
+          <div className="flex flex-wrap gap-2.5 sm:gap-3 mb-6">
+            <span className="px-3 py-1 rounded-full text-xs sm:text-sm bg-white/5 border border-white/10 text-gray-300">{project.role}</span>
+            <span className="px-3 py-1 rounded-full text-xs sm:text-sm bg-blue-500/10 border border-blue-500/20 text-blue-400">{project.type}</span>
           </div>
         </div>
 
         {/* Content Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
           {/* Main Content */}
-          <div className="md:col-span-2 space-y-12">
+          <div className="md:col-span-2 space-y-8 md:space-y-12">
 
             <section>
-              <h2 className="text-2xl font-bold text-[#e2e8f0] mb-4 flex items-center gap-2">
-                <span className="w-1 h-8 bg-[#3B82F6] rounded-full"></span>
+              <h2 className="text-xl md:text-2xl font-bold text-[#e2e8f0] mb-3 md:mb-4 flex items-center gap-2">
+                <span className="w-1 h-6 md:h-8 bg-[#3B82F6] rounded-full"></span>
                 À propos du projet
               </h2>
-              <p className="text-gray-400 leading-relaxed text-lg">{project.fullDescription}</p>
+              <p className="text-gray-400 leading-relaxed text-base md:text-lg">{project.fullDescription}</p>
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-[#e2e8f0] mb-4 flex items-center gap-2">
-                <span className="w-1 h-8 bg-[#3B82F6] rounded-full"></span>
+              <h2 className="text-xl md:text-2xl font-bold text-[#e2e8f0] mb-3 md:mb-4 flex items-center gap-2">
+                <span className="w-1 h-6 md:h-8 bg-[#3B82F6] rounded-full"></span>
                 Mon rôle
               </h2>
-              <p className="text-gray-400 leading-relaxed text-lg">{project.myRole}</p>
+              <p className="text-gray-400 leading-relaxed text-base md:text-lg">{project.myRole}</p>
             </section>
 
             {/* Stack with colored icons */}
             <section>
-              <h2 className="text-2xl font-bold text-[#e2e8f0] mb-4 flex items-center gap-2">
-                <span className="w-1 h-8 bg-[#3B82F6] rounded-full"></span>
+              <h2 className="text-xl md:text-2xl font-bold text-[#e2e8f0] mb-3 md:mb-4 flex items-center gap-2">
+                <span className="w-1 h-6 md:h-8 bg-[#3B82F6] rounded-full"></span>
                 Stack technique
               </h2>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-2.5 sm:gap-3">
                 {project.stack.map((tech) => (
                   <TechBadge key={tech} tech={tech} />
                 ))}
@@ -201,14 +201,14 @@ export default function ProjectDetail({ slug }) {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-[#e2e8f0] mb-4 flex items-center gap-2">
-                <span className="w-1 h-8 bg-[#3B82F6] rounded-full"></span>
+              <h2 className="text-xl md:text-2xl font-bold text-[#e2e8f0] mb-3 md:mb-4 flex items-center gap-2">
+                <span className="w-1 h-6 md:h-8 bg-[#3B82F6] rounded-full"></span>
                 Résultats & impact
               </h2>
               <ul className="space-y-3">
                 {project.impact.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-gray-400">
-                    <span className="text-[#3B82F6] font-bold mt-1">✓</span>
+                  <li key={item} className="flex items-start gap-3 text-gray-400 text-sm md:text-base">
+                    <span className="text-[#3B82F6] font-bold mt-0.5">✓</span>
                     <span className="leading-relaxed">{item}</span>
                   </li>
                 ))}

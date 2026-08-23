@@ -84,11 +84,11 @@ function TechBadge({ tech }) {
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-24 px-6 bg-[#05050f]">
+    <section id="projects" className="py-16 md:py-24 px-6 bg-[#05050f]">
       <div className="max-w-7xl mx-auto">
         {/* Section Title */}
-        <div className="mb-16">
-          <h2 className="text-5xl font-bold">
+        <div className="mb-10 md:mb-16">
+          <h2 className="text-3xl md:text-5xl font-bold">
             Une sélection de mes projets{' '}
             <span className="gradient-text">récents</span>
           </h2>

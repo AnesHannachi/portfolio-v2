@@ -31,20 +31,21 @@ export default function Hero() {
           {/* Left: Text */}
           <div>
             {/* Label */}
-            <p className="text-sm font-mono text-gray-400 mb-6 mt-15">
+            <p className="text-xs sm:text-sm font-mono text-gray-400 mb-4 md:mb-6 mt-12 md:mt-20">
               // Développeur Web basé en Algérie
             </p>
 
             {/* Main Heading */}
-            <h1 className="text-5xl md:text-6xl leading-tight mb-8">
-              <span className="gradient-text font-extrabold  ">
-                Transformer les idées en<br />
+            
+            <h1 className="text-3xl sm:text-4xl md:text-6xl  leading-tight mb-6 md:mb-8">
+              <span className="gradient-text font-bold ">
+                Transformer les idées en<br className="hidden sm:inline" />{' '}
                 Expériences Utilisateur.
               </span>
             </h1>
 
             {/* Subtext */}
-            <p className="text-lg text-gray-300 mb-10 leading-relaxed max-w-md">
+            <p className="text-base md:text-lg text-gray-300 mb-8 md:mb-10 leading-relaxed max-w-md">
               Salut, je suis Anes Hannachi, étudiant ingénieur à l&apos;ESI et développeur web passionné par le front-end et l&apos;UI/UX.
             </p>
 

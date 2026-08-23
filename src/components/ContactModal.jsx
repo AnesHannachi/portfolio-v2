@@ -322,17 +322,17 @@ export default function ContactModal({ isOpen, onClose }) {
               {/* Quick links mobile */}
               <div className="mt-6 pt-6 border-t border-white/8 space-y-3">
                 <p className="text-xs text-gray-600 uppercase tracking-widest font-semibold">Contact direct</p>
-                <a href="mailto:na_hannachi@esi.dz" className="flex items-center gap-3 group">
-                  <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-blue-500/20 transition-all">
+                <a href="mailto:na_hannachi@esi.dz" className="flex items-center gap-3 group min-w-0">
+                  <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-blue-500/20 transition-all shrink-0">
                     <Mail className="w-3.5 h-3.5 text-gray-400 group-hover:text-blue-400 transition-colors" />
                   </div>
-                  <span className="text-sm text-gray-400 group-hover:text-white transition-colors">na_hannachi@esi.dz</span>
+                  <span className="text-sm text-gray-400 group-hover:text-white transition-colors truncate">na_hannachi@esi.dz</span>
                 </a>
-                <a href="https://github.com/AnesHannachi" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 group">
-                  <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-blue-500/20 transition-all">
+                <a href="https://github.com/AnesHannachi" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 group min-w-0">
+                  <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-blue-500/20 transition-all shrink-0">
                     <FaGithub className="w-3.5 h-3.5 text-gray-400 group-hover:text-blue-400 transition-colors" />
                   </div>
-                  <span className="text-sm text-gray-400 group-hover:text-white transition-colors">github.com/AnesHannachi</span>
+                  <span className="text-sm text-gray-400 group-hover:text-white transition-colors truncate">github.com/AnesHannachi</span>
                 </a>
               </div>
             </div>

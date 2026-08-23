@@ -341,10 +341,10 @@ export default function About({ onContactClick }) {
   const disableAnimations = isMobile;
 
   return (
-    <section id="about" className="py-24 px-6 bg-[#05050f]">
+    <section id="about" className="py-16 md:py-24 px-6 bg-[#05050f]">
       <div className="max-w-7xl mx-auto">
         {/* Section Title */}
-        <h2 className="text-5xl font-extrabold mb-16">A Propos</h2>
+        <h2 className="text-3xl md:text-5xl font-extrabold mb-10 md:mb-16">A Propos</h2>
 
         {/* CSS des effets glow/particles */}
         <style>{`
@@ -389,7 +389,7 @@ export default function About({ onContactClick }) {
         <div ref={gridRef} className="bento-section grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-max">
           {/* Card 1: Main Bio & Languages (spans 2 cols) */}
           <ParticleCard
-            className="card card--border-glow md:col-span-2 glass rounded-2xl p-8 flex flex-col md:flex-row gap-8 items-center md:items-start"
+            className="card card--border-glow md:col-span-2 glass rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-6 md:gap-8 items-center md:items-start"
             disableAnimations={disableAnimations}
           >
             {/* Photo */}
@@ -398,7 +398,7 @@ export default function About({ onContactClick }) {
             </div>
             {/* Bio text and Languages */}
             <div className="flex-1 space-y-6">
-              <p className="text-lg leading-relaxed text-[#e2e8f0]">
+              <p className="text-base md:text-lg leading-relaxed text-[#e2e8f0]">
                 Étudiant en 1ère année cycle ingénieur à l&apos;ESI d&apos;Alger (2023–2028), passionné par le développement web et le design UI/UX. J&apos;ai une expérience pratique en front-end à travers des projets concrets, avec un intérêt marqué pour l&apos;écosystème JavaScript, l&apos;architecture système et les agents IA.
               </p>
               <div>
@@ -422,29 +422,29 @@ export default function About({ onContactClick }) {
               <div className="space-y-3">
                 <a
                   href="mailto:na_hannachi@esi.dz"
-                  className="flex items-center gap-3 text-sm text-[#e2e8f0] hover:text-[#3B82F6] transition-colors group"
+                  className="flex items-center gap-3 text-sm text-[#e2e8f0] hover:text-[#3B82F6] transition-colors group min-w-0"
                 >
-                  <span className="w-6 h-6 rounded bg-[#1e2a4a] flex items-center justify-center text-xs group-hover:bg-[#3B82F6]/20">✉</span>
+                  <span className="w-6 h-6 rounded bg-[#1e2a4a] flex items-center justify-center text-xs group-hover:bg-[#3B82F6]/20 shrink-0">✉</span>
                   <span className="truncate">na_hannachi@esi.dz</span>
                 </a>
                 <a
                   href="https://github.com/AnesHannachi"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-sm text-[#e2e8f0] hover:text-[#3B82F6] transition-colors group"
+                  className="flex items-center gap-3 text-sm text-[#e2e8f0] hover:text-[#3B82F6] transition-colors group min-w-0"
                 >
-                  <span className="w-6 h-6 rounded bg-[#1e2a4a] flex items-center justify-center text-xs group-hover:bg-[#3B82F6]/20">⊙</span>
+                  <span className="w-6 h-6 rounded bg-[#1e2a4a] flex items-center justify-center text-xs group-hover:bg-[#3B82F6]/20 shrink-0">⊙</span>
                   <span className="truncate">github.com/AnesHannachi</span>
                 </a>
                 <a
                   href="tel:+213675171141"
-                  className="flex items-center gap-3 text-sm text-[#e2e8f0] hover:text-[#3B82F6] transition-colors group"
+                  className="flex items-center gap-3 text-sm text-[#e2e8f0] hover:text-[#3B82F6] transition-colors group min-w-0"
                 >
-                  <span className="w-6 h-6 rounded bg-[#1e2a4a] flex items-center justify-center text-xs group-hover:bg-[#3B82F6]/20">☎</span>
+                  <span className="w-6 h-6 rounded bg-[#1e2a4a] flex items-center justify-center text-xs group-hover:bg-[#3B82F6]/20 shrink-0">☎</span>
                   <span>+213 675 171 141</span>
                 </a>
                 <div className="flex items-center gap-3 text-sm text-[#e2e8f0]">
-                  <span className="w-6 h-6 rounded bg-[#1e2a4a] flex items-center justify-center text-xs">📍</span>
+                  <span className="w-6 h-6 rounded bg-[#1e2a4a] flex items-center justify-center text-xs shrink-0">📍</span>
                   <span>Bordj Bou Arréridj, Algérie</span>
                 </div>
               </div>
@@ -479,11 +479,11 @@ export default function About({ onContactClick }) {
           </ParticleCard>
 
           {/* Card 5: Education & role card */}
-          <ParticleCard className="card card--border-glow md:col-span-2 glass rounded-2xl p-8" disableAnimations={disableAnimations}>
+          <ParticleCard className="card card--border-glow md:col-span-2 glass rounded-2xl p-6 md:p-8" disableAnimations={disableAnimations}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
                 <p className="text-sm text-gray-400 mb-1">Actuellement</p>
-                <p className="text-lg font-bold">Étudiant 1CS à l&apos;ESI Alger</p>
+                <p className="text-base md:text-lg font-bold">Étudiant 1CS à l&apos;ESI Alger</p>
               </div>
               <div>
                 <p className="text-sm text-gray-400 mb-1">Aussi</p>
