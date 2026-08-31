@@ -76,17 +76,20 @@ export default function Skills() {
       <div className="relative w-full overflow-hidden">
         {/* Fade left */}
         <div
-          className="absolute left-0 top-0 bottom-0 w-12 sm:w-24 md:w-32 z-10 pointer-events-none"
+          className="absolute left-0 top-0 bottom-0 w-8 sm:w-20 md:w-32 z-10 pointer-events-none"
           style={{ background: 'linear-gradient(to right, #05050f 0%, transparent 100%)' }}
         />
         {/* Fade right */}
         <div
-          className="absolute right-0 top-0 bottom-0 w-12 sm:w-24 md:w-32 z-10 pointer-events-none"
+          className="absolute right-0 top-0 bottom-0 w-8 sm:w-20 md:w-32 z-10 pointer-events-none"
           style={{ background: 'linear-gradient(to left, #05050f 0%, transparent 100%)' }}
         />
 
         {/* Scrolling track */}
-        <div className="flex animate-scroll-left" style={{ '--duration': '40s', width: 'max-content' }}>
+        <div
+          className="flex animate-scroll-left transform-gpu touch-pan-y"
+          style={{ '--duration': '40s', width: 'max-content', willChange: 'transform' }}
+        >
           {loopedSkills.map((skill, i) => (
             <SkillItem key={i} skill={skill} index={i} />
           ))}

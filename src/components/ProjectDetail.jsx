@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Navbar from '@/components/Navbar';
 import ContactModal from '@/components/ContactModal';
 import { ArrowUpRight } from 'lucide-react';
 import { FaReact, FaNodeJs, FaPython } from 'react-icons/fa';
@@ -120,7 +119,6 @@ export default function ProjectDetail({ slug }) {
 
   return (
     <main className="min-h-screen bg-[#05050f] text-white">
-      <Navbar onContactClick={() => setIsContactOpen(true)} />
       {!project ? (
         <div className="min-h-screen pt-32 px-6 md:px-8">
           <div className="max-w-4xl mx-auto text-center">
@@ -242,7 +240,7 @@ export default function ProjectDetail({ slug }) {
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group btn-primary w-full text-center justify-center inline-flex items-center"
+                  className="group btn-primary w-full text-center justify-center inline-flex items-center text-base font-bold min-h-[44px] px-6 py-3.5"
                 >
                   <span className="inline-flex items-center justify-center w-0 opacity-0 -translate-x-2 group-hover:w-5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 overflow-hidden">
                     <ArrowUpRight className="w-4 h-4" strokeWidth={2.5} />

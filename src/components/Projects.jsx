@@ -131,7 +131,7 @@ export default function Projects() {
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-5">
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="group/detail flex-1 btn-primary text-center text-sm inline-flex items-center justify-center whitespace-nowrap"
+                    className="group/detail flex-1 btn-primary text-center text-base font-bold inline-flex items-center justify-center whitespace-nowrap min-h-[44px] px-5 py-3"
                   >
                     <span className="hidden sm:inline-flex items-center justify-center w-0 opacity-0 -translate-x-2 group-hover/detail:w-5 group-hover/detail:opacity-100 group-hover/detail:translate-x-0 transition-all duration-300 overflow-hidden">
                       <ArrowUpRight className="w-4 h-4" strokeWidth={2.5} />
@@ -146,7 +146,7 @@ export default function Projects() {
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/github flex-1 px-4 py-2 border border-gray-400 text-gray-300 rounded-lg hover:border-blue-500 hover:text-blue-400 transition-all duration-300 text-sm inline-flex items-center justify-center whitespace-nowrap"
+                    className="group/github flex-1 px-5 py-3 border border-gray-400 text-gray-300 font-bold rounded-lg hover:border-blue-500 hover:text-blue-400 transition-all duration-300 text-base inline-flex items-center justify-center whitespace-nowrap min-h-[44px]"
                   >
                     <span className="hidden sm:inline-flex items-center justify-center w-0 opacity-0 -translate-x-2 group-hover/github:w-5 group-hover/github:opacity-100 group-hover/github:translate-x-0 transition-all duration-300 overflow-hidden">
                       <ArrowUpRight className="w-4 h-4" strokeWidth={2.5} />

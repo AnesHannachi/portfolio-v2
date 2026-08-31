@@ -181,29 +181,29 @@ export default function Navbar({ onContactClick }) {
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] group-hover:w-full transition-all duration-300"></span>
               </a>
               <a href={sectionHref('#contact')}
-              onClick={(e) => {
-                if (onContactClick) {
-                  e.preventDefault();
-                  onContactClick();
-                }
-              }}
-              className="group btn-primary !text-md !px-3 !py-1.5 !gap-1 inline-flex items-center justify-center">
-              <span className="inline-flex items-center justify-center w-0 opacity-0 -translate-x-2 group-hover:w-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 overflow-hidden">
-                <ArrowUpRight className="w-4 h-4" strokeWidth={2.5} />
-              </span>
-              <span>Contact</span>
-              <span className="inline-flex items-center justify-center w-4 opacity-100 translate-x-0 group-hover:w-0 group-hover:opacity-0 group-hover:translate-x-2 transition-all duration-300 overflow-hidden">
-                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2.5} />
-              </span>
-            </a>
+                onClick={(e) => {
+                  if (onContactClick) {
+                    e.preventDefault();
+                    onContactClick();
+                  }
+                }}
+                className="group btn-primary !text-sm sm:!text-base !font-bold !px-4 !py-2 !gap-1.5 inline-flex items-center justify-center">
+                <span className="inline-flex items-center justify-center w-0 opacity-0 -translate-x-2 group-hover:w-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 overflow-hidden">
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={2.5} />
+                </span>
+                <span>Contact</span>
+                <span className="inline-flex items-center justify-center w-4 opacity-100 translate-x-0 group-hover:w-0 group-hover:opacity-0 group-hover:translate-x-2 transition-all duration-300 overflow-hidden">
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={2.5} />
+                </span>
+              </a>
             </div>
           </div>
 
           {/* MOBILE HEADER (md:hidden): Left Hamburger | Center Contact | Right Logo */}
-          <div className="flex md:hidden items-center justify-between w-full relative">
-            {/* Left: Hamburger Menu Icon */}
+          <div className="flex md:hidden items-center justify-between w-full relative h-full">
+            {/* Left: Hamburger Menu Icon with 44x44px touch target */}
             <div
-              className={`hamburger-menu ${isOpen ? 'open' : ''} group h-full flex flex-col items-center justify-center cursor-pointer gap-[6px]`}
+              className={`hamburger-menu ${isOpen ? 'open' : ''} group min-w-[44px] min-h-[44px] flex flex-col items-center justify-center cursor-pointer gap-[6px] -ml-2`}
               onClick={toggleMenu}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -212,43 +212,43 @@ export default function Navbar({ onContactClick }) {
                 }
               }}
               role="button"
-              aria-label={isOpen ? 'Close menu' : 'Open menu'}
+              aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
               aria-expanded={isOpen}
               tabIndex={0}
               style={{ color: '#fff' }}
             >
               <div
-                className={`hamburger-line w-[24px] h-[2px] bg-current transition-[transform,opacity,margin] duration-300 ease-linear [transform-origin:50%_50%] ${isOpen ? 'translate-y-[4px] rotate-45' : ''
+                className={`hamburger-line w-[22px] h-[2px] bg-current transition-[transform,opacity,margin] duration-300 ease-linear [transform-origin:50%_50%] ${isOpen ? 'translate-y-[4px] rotate-45' : ''
                   } group-hover:opacity-75`}
               />
               <div
-                className={`hamburger-line w-[24px] h-[2px] bg-current transition-[transform,opacity,margin] duration-300 ease-linear [transform-origin:50%_50%] ${isOpen ? '-translate-y-[4px] -rotate-45' : ''
+                className={`hamburger-line w-[22px] h-[2px] bg-current transition-[transform,opacity,margin] duration-300 ease-linear [transform-origin:50%_50%] ${isOpen ? '-translate-y-[4px] -rotate-45' : ''
                   } group-hover:opacity-75`}
               />
             </div>
 
-            {/* Center: Contact CTA Button (Centered) */}
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+            {/* Center: Contact CTA Button (Centered, compact on 320px) */}
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ">
               <a href={sectionHref('#contact')}
-              onClick={(e) => {
-                if (onContactClick) {
-                  e.preventDefault();
-                  onContactClick();
-                }
-              }}
-              className="group btn-primary !text-md !px-3 !py-1.5 !gap-1 inline-flex items-center justify-center">
-              <span className="inline-flex items-center justify-center w-0 opacity-0 -translate-x-2 group-hover:w-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 overflow-hidden">
-                <ArrowUpRight className="w-4 h-4" strokeWidth={2.5} />
-              </span>
-              <span>Contact</span>
-              <span className="inline-flex items-center justify-center w-4 opacity-100 translate-x-0 group-hover:w-0 group-hover:opacity-0 group-hover:translate-x-2 transition-all duration-300 overflow-hidden">
-                <ArrowUpRight className="w-4 h-4" strokeWidth={2.5} />
-              </span>
-            </a>
+                onClick={(e) => {
+                  if (onContactClick) {
+                    e.preventDefault();
+                    onContactClick();
+                  }
+                }}
+                className="group btn-primary !text-sm !font-bold !px-3.5 !py-1.5 !gap-1 inline-flex items-center justify-center min-h-[38px]">
+                <span className="hidden sm:inline-flex items-center justify-center w-0 opacity-0 -translate-x-2 group-hover:w-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 overflow-hidden">
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={2.5} />
+                </span>
+                <span>Contact</span>
+                <span className="inline-flex items-center justify-center w-4 opacity-100 translate-x-0 sm:group-hover:w-0 sm:group-hover:opacity-0 sm:group-hover:translate-x-2 transition-all duration-300 overflow-hidden shrink-0">
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={2.5} />
+                </span>
+              </a>
             </div>
 
             {/* Right: Logo */}
-            <Link href={sectionHref('#hero')} className="font-mono text-base font-bold gradient-text">
+            <Link href={sectionHref('#hero')} className="font-mono text-sm sm:text-base font-bold gradient-text -mr-1">
               anes.dev
             </Link>
           </div>
@@ -273,7 +273,7 @@ export default function Navbar({ onContactClick }) {
                 }
                 toggleMenu();
               }}
-              className="nav-card select-none flex items-center justify-between p-3.5 rounded-xl no-underline transition-all duration-300 hover:opacity-90 active:scale-[0.98]"
+              className="nav-card select-none flex items-center justify-between p-3.5 min-h-[44px] rounded-xl no-underline transition-all duration-300 hover:opacity-90 active:scale-[0.98]"
               style={{
                 background: 'linear-gradient(#13111C, #13111C) padding-box, linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%) border-box',
                 border: '1px solid transparent',

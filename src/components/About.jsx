@@ -503,7 +503,7 @@ export default function About({ onContactClick }) {
             </p>
             <button
               onClick={onContactClick}
-              className="group btn-primary text-sm inline-flex items-center justify-center"
+              className="group btn-primary text-base sm:text-lg font-bold inline-flex items-center justify-center min-h-[44px] px-7 py-3.5"
             >
               <span className="inline-flex items-center justify-center w-0 opacity-0 -translate-x-2 group-hover:w-5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 overflow-hidden">
                 <ArrowUpRight className="w-4 h-4" strokeWidth={2.5} />

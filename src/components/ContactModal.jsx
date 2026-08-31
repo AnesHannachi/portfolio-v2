@@ -50,7 +50,7 @@ export default function ContactModal({ isOpen, onClose }) {
       />
 
       {/* Modal wrapper */}
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
         <div
           className="relative w-full transition-all duration-300"
           style={{
@@ -59,13 +59,13 @@ export default function ContactModal({ isOpen, onClose }) {
             transform: visible ? 'translateY(0) scale(1)' : 'translateY(24px) scale(0.97)',
           }}
         >
-          {/* Close button */}
+          {/* Close button with 44x44px touch target */}
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 z-10 p-1.5 text-gray-500 hover:text-white transition-colors duration-200"
-            aria-label="Fermer"
+            className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-400 hover:text-white transition-colors duration-200"
+            aria-label="Fermer la fenêtre"
           >
-            <X className="w-5 h-5" strokeWidth={1.5} />
+            <X className="w-5 h-5" strokeWidth={1.8} />
           </button>
 
           {/* ── DESKTOP: layout horizontal ── */}
@@ -221,7 +221,7 @@ export default function ContactModal({ isOpen, onClose }) {
                   {/* Submit */}
                   <button
                     type="submit"
-                    className="group w-full flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-semibold text-sm text-white bg-[#3B82F6] hover:bg-[#2563EB] transition-all duration-200 hover:shadow-lg active:scale-[0.98]"
+                    className="group w-full flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-semibold text-sm text-white bg-[#3B82F6] hover:bg-[#2563EB] transition-all duration-200 hover:shadow-lg active:scale-[0.98] min-h-[44px]"
                   >
                     <Send className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     Envoyer le message
@@ -233,26 +233,26 @@ export default function ContactModal({ isOpen, onClose }) {
 
           {/* ── MOBILE: layout vertical ── */}
           <div
-            className="md:hidden rounded-2xl overflow-hidden shadow-2xl border border-white/8 max-h-[90vh] overflow-y-auto"
+            className="md:hidden rounded-2xl overflow-hidden shadow-2xl border border-white/8 max-h-[85vh] max-h-[85dvh] overflow-y-auto"
             style={{ background: '#0d0d1a' }}
           >
             {/* Header */}
             <div
-              className="p-6 border-b border-white/8"
+              className="p-5 sm:p-6 border-b border-white/8"
               style={{ background: '#0e0e24' }}
             >
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 border border-blue-500/20 text-blue-400 mb-4">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 border border-blue-500/20 text-blue-400 mb-3 sm:mb-4">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
                 Disponible
               </span>
-              <h2 className="text-2xl font-bold text-white mb-1">
+              <h2 className="text-xl sm:text-2xl font-bold text-white mb-1">
                 Travaillons <span className="text-[#3B82F6]">ensemble</span>
               </h2>
-              <p className="text-gray-400 text-sm">Disponible pour collaborations, projets ou stages.</p>
+              <p className="text-gray-400 text-xs sm:text-sm">Disponible pour collaborations, projets ou stages.</p>
             </div>
 
             {/* Form */}
-            <div className="p-6">
+            <div className="p-5 sm:p-6">
               {submitted ? (
                 <div className="flex flex-col items-center text-center gap-4 py-8">
                   <div className="w-14 h-14 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
@@ -269,7 +269,7 @@ export default function ContactModal({ isOpen, onClose }) {
                     { name: 'subject', label: 'Sujet',       type: 'text',  placeholder: 'Sujet du message' },
                   ].map((field) => (
                     <div key={field.name}>
-                      <label className="block text-xs font-semibold text-gray-400 mb-2 uppercase tracking-wide">{field.label}</label>
+                      <label className="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wide">{field.label}</label>
                       <input
                         type={field.type}
                         name={field.name}
@@ -277,7 +277,7 @@ export default function ContactModal({ isOpen, onClose }) {
                         onChange={handleChange}
                         onFocus={() => setFocused(field.name)}
                         onBlur={() => setFocused(null)}
-                        className="w-full px-4 py-3 rounded-lg text-sm text-white placeholder-gray-600 outline-none transition-all duration-200"
+                        className="w-full px-4 py-3 rounded-lg text-base sm:text-sm text-white placeholder-gray-600 outline-none transition-all duration-200 min-h-[44px]"
                         style={{
                           background: '#12122a',
                           border: focused === field.name ? '1px solid #3B82F6' : '1px solid rgba(255,255,255,0.08)',
@@ -290,15 +290,15 @@ export default function ContactModal({ isOpen, onClose }) {
                   ))}
 
                   <div>
-                    <label className="block text-xs font-semibold text-gray-400 mb-2 uppercase tracking-wide">Message</label>
+                    <label className="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wide">Message</label>
                     <textarea
                       name="message"
                       value={formData.message}
                       onChange={handleChange}
                       onFocus={() => setFocused('message')}
                       onBlur={() => setFocused(null)}
-                      rows="4"
-                      className="w-full px-4 py-3 rounded-lg text-sm text-white placeholder-gray-600 outline-none transition-all duration-200 resize-none"
+                      rows="3"
+                      className="w-full px-4 py-3 rounded-lg text-base sm:text-sm text-white placeholder-gray-600 outline-none transition-all duration-200 resize-none"
                       style={{
                         background: '#12122a',
                         border: focused === 'message' ? '1px solid #3B82F6' : '1px solid rgba(255,255,255,0.08)',
@@ -311,7 +311,7 @@ export default function ContactModal({ isOpen, onClose }) {
 
                   <button
                     type="submit"
-                    className="group w-full flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-semibold text-sm text-white bg-[#3B82F6] hover:bg-[#2563EB] transition-all duration-200 active:scale-[0.98]"
+                    className="group w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-lg font-bold text-base text-white bg-[#3B82F6] hover:bg-[#2563EB] transition-all duration-200 active:scale-[0.98] min-h-[44px]"
                   >
                     <Send className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     Envoyer

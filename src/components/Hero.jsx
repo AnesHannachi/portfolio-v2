@@ -5,7 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center px-6 py-20 overflow-hidden bg-[#05050f]">
+    <section id="hero" className="relative min-h-screen flex items-center justify-center px-6 pt-24 pb-14 sm:py-20 overflow-hidden bg-[#05050f]">
       {/* Ambient light blobs */}
       <div
         className="absolute top-0 -left-40 w-96 h-96 rounded-full pointer-events-none opacity-35"
@@ -27,18 +27,18 @@ export default function Hero() {
       />
 
       <div className="max-w-6xl mx-auto w-full relative z-10">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           {/* Left: Text */}
           <div>
             {/* Label */}
-            <p className="text-xs sm:text-sm font-mono text-gray-400 mb-4 md:mb-6 mt-12 md:mt-20">
+            <p className="text-xs sm:text-sm font-mono text-gray-400 mb-4 md:mb-6 mt-8 sm:mt-12 md:mt-20">
               // Développeur Web basé en Algérie
             </p>
 
             {/* Main Heading */}
             
-            <h1 className="text-3xl sm:text-4xl md:text-6xl  leading-tight mb-6 md:mb-8">
-              <span className="gradient-text font-bold ">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl leading-tight mb-6 md:mb-8">
+              <span className="gradient-text font-bold">
                 Transformer les idées en<br className="hidden sm:inline" />{' '}
                 Expériences Utilisateur.
               </span>
@@ -50,7 +50,7 @@ export default function Hero() {
             </p>
 
             {/* CTA Button */}
-            <a href="#projects" className="group btn-primary inline-flex items-center justify-center">
+            <a href="#projects" className="group btn-primary min-h-[44px] text-base sm:text-lg font-bold px-7 py-3.5 inline-flex items-center justify-center">
               <span className="inline-flex items-center justify-center w-0 opacity-0 -translate-x-2 group-hover:w-6 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 overflow-hidden">
                 <ArrowUpRight className="w-5 h-5" strokeWidth={2.5} />
               </span>
