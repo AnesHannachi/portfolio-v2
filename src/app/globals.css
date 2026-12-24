@@ -207,6 +207,15 @@ h1, h2, h3, h4, h5, h6, .font-display {
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* ── Contact : l'avion décolle quand l'e-mail est prêt ── */
+@keyframes plane-in {
+  from { transform: translate(-60px, 60px); opacity: 0; }
+}
+
+.animate-plane {
+  animation: plane-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 /* ── Accueil : titre et portrait redimensionnable ── */
 @keyframes word-in {
   from { transform: translateY(0.5em); opacity: 0; }

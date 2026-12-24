@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Mail, MapPin, Smartphone } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import LitCard from '@/components/LitCard';
-
-const EMAIL = 'na_hannachi@esi.dz';
+import { EMAIL, GITHUB_URL, PHONE, PHONE_HREF } from '@/data/contact';
 
 const languages = [
   { name: 'Arabe', level: 'natif' },
@@ -183,13 +182,13 @@ function ContactBar({ onContactClick }) {
           <span className={`[grid-area:1/1] ${copied ? '' : 'invisible'}`}>Adresse copiée</span>
         </span>
       </a>
-      <a href="https://github.com/AnesHannachi" target="_blank" rel="noopener noreferrer" className={linkClass}>
+      <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
         <FaGithub className={iconClass} />
         <span>github.com/AnesHannachi</span>
       </a>
-      <a href="tel:+213675171141" className={linkClass}>
+      <a href={PHONE_HREF} className={linkClass}>
         <Smartphone className={iconClass} />
-        <span>+213 675 171 141</span>
+        <span>{PHONE}</span>
       </a>
       <p className={itemClass}>
         <MapPin className={iconClass} />

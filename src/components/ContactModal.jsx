@@ -1,344 +1,353 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { ArrowUpRight, Mail, X, Send, CheckCircle } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Mail, Send, Smartphone, X } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
+import { SiGmail } from 'react-icons/si';
+import { EMAIL, GITHUB_URL, PHONE_HREF } from '@/data/contact';
 
-export default function ContactModal({ isOpen, onClose }) {
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
-  const [focused, setFocused] = useState(null);
-  const [visible, setVisible] = useState(false);
+const purposes = [
+  { label: 'Un stage', subject: 'Proposition de stage', hint: 'Bonjour Anes, nous cherchons un stagiaire pour…' },
+  { label: 'Un projet freelance', subject: 'Projet freelance', hint: "Bonjour Anes, j'ai un projet de site pour…" },
+  { label: 'Une collaboration', subject: 'Proposition de collaboration', hint: "Bonjour Anes, j'aimerais travailler avec vous sur…" },
+  { label: 'Autre chose', subject: 'Prise de contact', hint: 'Bonjour Anes, …' },
+];
+
+// Au-delà, certaines messageries ignorent ou coupent le lien : le message est alors à coller
+const MAX_LINK_LENGTH = 2000;
+
+const fieldClass =
+  'block w-full px-3.5 py-3 rounded-[10px] border-2 bg-[#0b0b14] text-white text-base leading-normal placeholder:text-[#8a90a2] resize-none outline-none! focus:border-accent transition-colors duration-200';
+
+function PreviewLine({ label, value, placeholder }) {
+  return (
+    <p className="flex gap-3 py-[9px] border-b border-[#e2e6f2]">
+      <span className="shrink-0 w-11 text-[#5b6275]">{label}</span>
+      <span className={`min-w-0 truncate ${value ? 'font-bold' : 'text-[#6b7285]'}`}>{value || placeholder}</span>
+    </p>
+  );
+}
+
+// L'e-mail se compose en direct ; sur un long message, on garde la fin visible
+function EmailPreview({ name, subject, message, hint, isReady }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="hidden md:flex relative flex-1 flex-col min-h-[250px] px-5 pt-2 pb-[18px] rounded-xl bg-white text-[#05050f] text-[15px]"
+    >
+      <PreviewLine label="À" value="Anes Hannachi" />
+      <PreviewLine label="De" value={name} placeholder="Votre nom" />
+      <PreviewLine label="Objet" value={subject} />
+      <div className="flex flex-col-reverse flex-[1_1_0] min-h-[110px] mt-3 overflow-hidden">
+        <p className={`shrink-0 mb-auto leading-[1.55] whitespace-pre-wrap wrap-anywhere ${message ? '' : 'text-[#6b7285]'}`}>
+          {message || hint}
+        </p>
+      </div>
+      <span
+        className={`absolute right-4 bottom-4 px-3.5 py-1.5 rounded-lg border-3 border-btn bg-white text-btn font-bold -rotate-7 transition-[scale] duration-300 ${
+          isReady ? 'scale-100' : 'scale-0'
+        }`}
+      >
+        Prêt à partir
+      </span>
+    </div>
+  );
+}
+
+function CopyButton({ text, label, copiedLabel, failedLabel, icon, className }) {
+  const [status, setStatus] = useState(null);
 
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => setVisible(true), 10);
-    } else {
-      setVisible(false);
+    if (!status) return undefined;
+    const timer = setTimeout(() => setStatus(null), 3000);
+    return () => clearTimeout(timer);
+  }, [status]);
+
+  const handleClick = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setStatus('copied');
+    } catch {
+      setStatus('failed');
     }
-  }, [isOpen]);
+  };
 
-  useEffect(() => {
-    const handleKey = (e) => { if (e.key === 'Escape') onClose(); };
-    if (isOpen) window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [isOpen, onClose]);
+  return (
+    <button type="button" onClick={handleClick} className={className}>
+      {icon}
+      <span aria-live="polite">
+        {status === 'copied' ? copiedLabel : status === 'failed' ? failedLabel : label}
+      </span>
+    </button>
+  );
+}
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+function ContactForm({ form, setForm, onSubmit }) {
+  const [errors, setErrors] = useState({});
+  const nameRef = useRef(null);
+  const messageRef = useRef(null);
+
+  const handleChange = ({ target }) => {
+    setForm((prev) => ({ ...prev, [target.name]: target.value }));
+    if (target.value.trim()) setErrors((prev) => ({ ...prev, [target.name]: undefined }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (formData.name && formData.email && formData.subject && formData.message) {
-      setSubmitted(true);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      setTimeout(() => { setSubmitted(false); onClose(); }, 2500);
-    }
+    const nextErrors = {
+      name: form.name.trim() ? undefined : 'Indiquez votre nom.',
+      message: form.message.trim() ? undefined : 'Écrivez quelques mots.',
+    };
+    setErrors(nextErrors);
+    if (nextErrors.name) nameRef.current.focus();
+    else if (nextErrors.message) messageRef.current.focus();
+    else onSubmit();
+  };
+
+  const errorProps = (field) => ({
+    'aria-invalid': Boolean(errors[field]),
+    'aria-describedby': `contact-${field}-error`,
+    className: `${fieldClass} ${errors[field] ? 'border-red-400' : 'border-[#3a3a50]'}`,
+  });
+  const labelClass = 'block mb-2 font-bold text-white';
+  const errorClass = 'min-h-[21px] mt-1 text-sm text-red-300';
+
+  return (
+    <form onSubmit={handleSubmit} noValidate>
+      <fieldset className="mb-5">
+        <legend className={labelClass}>C&apos;est pour quoi ?</legend>
+        <div className="flex flex-wrap gap-2">
+          {purposes.map(({ label }, i) => (
+            <label key={label} className="relative cursor-pointer">
+              <input
+                type="radio"
+                name="purpose"
+                checked={form.purpose === i}
+                onChange={() => setForm((prev) => ({ ...prev, purpose: i }))}
+                className="peer absolute inset-0 opacity-0 cursor-pointer"
+              />
+              <span className="block px-4 py-[9px] rounded-[9px] bg-[#1f1f2e] text-gray-300 text-[15px] font-semibold transition-colors duration-200 peer-[:hover:not(:checked)]:bg-[#2b2b3d] peer-checked:bg-btn peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-[#93C5FD]">
+                {label}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="mb-3.5">
+        <label htmlFor="contact-name" className={labelClass}>Votre nom</label>
+        <input
+          ref={nameRef}
+          id="contact-name"
+          name="name"
+          autoComplete="name"
+          maxLength={80}
+          placeholder="Prénom et nom"
+          value={form.name}
+          onChange={handleChange}
+          {...errorProps('name')}
+        />
+        <p id="contact-name-error" className={errorClass}>{errors.name}</p>
+      </div>
+
+      <div className="mb-3.5">
+        <label htmlFor="contact-message" className={labelClass}>Votre message</label>
+        <textarea
+          ref={messageRef}
+          id="contact-message"
+          name="message"
+          rows={6}
+          maxLength={1500}
+          placeholder={purposes[form.purpose].hint}
+          value={form.message}
+          onChange={handleChange}
+          {...errorProps('message')}
+        />
+        <p id="contact-message-error" className={errorClass}>{errors.message}</p>
+      </div>
+
+      <button type="submit" className="group btn-primary w-full !flex items-center justify-center gap-2.5 min-h-[52px] !text-[1.05rem]">
+        Préparer l&apos;e-mail
+        <Send aria-hidden="true" className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-[3px] group-hover:-translate-y-[3px]" />
+      </button>
+      <p className="mt-3 text-center text-sm text-gray-400">Vous choisissez ensuite comment l&apos;envoyer.</p>
+    </form>
+  );
+}
+
+function ReadyScreen({ fullText, gmailUrl, mailtoUrl, isLong, onEdit }) {
+  const ref = useRef(null);
+  useEffect(() => ref.current.focus(), []);
+
+  const secondaryClass =
+    'flex items-center justify-center min-h-[52px] px-2 rounded-lg border-2 border-gray-600 text-[15px] max-[359px]:text-[13px] font-bold whitespace-nowrap cursor-pointer transition-colors duration-200 hover:border-accent';
+
+  return (
+    <div ref={ref} tabIndex={-1} className="outline-none!">
+      <Send aria-hidden="true" className="animate-plane w-[52px] h-[52px] text-accent" />
+      <h3 className="mt-[18px] mb-2.5 text-[1.7rem] leading-[1.15]">Votre e-mail est prêt</h3>
+      <p className="text-[#c3c8d4] leading-[1.65]">
+        {isLong
+          ? "Votre message est long : copiez-le d'abord, puis collez-le dans l'e-mail."
+          : "Ouvrez-le dans Gmail ou dans votre messagerie, puis cliquez sur «\u00a0Envoyer\u00a0»."}
+      </p>
+      <div className="grid grid-cols-2 gap-3 mt-6">
+        <a
+          href={gmailUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-primary col-span-2 !flex items-center justify-center gap-2.5 min-h-[52px] !text-[1.05rem]"
+        >
+          <SiGmail aria-hidden="true" className="w-5 h-5" />
+          Ouvrir dans Gmail
+        </a>
+        <a href={mailtoUrl} className={secondaryClass}>Autre messagerie</a>
+        <CopyButton
+          text={fullText}
+          label="Copier le message"
+          copiedLabel="Message copié"
+          failedLabel="Copie impossible"
+          className={secondaryClass}
+        />
+      </div>
+      <p className="mt-5 text-sm leading-relaxed text-gray-400">
+        Rien ne s&apos;ouvre ? Copiez le message et envoyez-le à{' '}
+        <strong className="text-white wrap-anywhere">{EMAIL}</strong>.
+      </p>
+      <button
+        type="button"
+        onClick={onEdit}
+        className="mt-2 min-h-11 font-bold text-accent cursor-pointer hover:underline underline-offset-4"
+      >
+        Modifier le message
+      </button>
+    </div>
+  );
+}
+
+/**
+ * Prépare un e-mail que le visiteur envoie depuis Gmail ou sa messagerie : le site n'envoie rien lui-même.
+ * Le brouillon est gardé si la fenêtre est fermée puis rouverte.
+ */
+export default function ContactModal({ isOpen, onClose }) {
+  const dialogRef = useRef(null);
+  const pressedBackdrop = useRef(false);
+  const [form, setForm] = useState({ purpose: 0, name: '', message: '' });
+  const [isReady, setIsReady] = useState(false);
+
+  const name = form.name.trim();
+  const message = form.message.trim();
+  const { subject: purposeSubject, hint } = purposes[form.purpose];
+  const subject = name ? `${purposeSubject} de ${name}` : purposeSubject;
+  const body = `${message}\n\n${name}`;
+  const linkSubject = encodeURIComponent(subject);
+  const linkBody = encodeURIComponent(body.replace(/\r?\n/g, '\r\n'));
+  const isLong = linkBody.length > MAX_LINK_LENGTH;
+  const mailtoUrl = `mailto:${EMAIL}?subject=${linkSubject}${isLong ? '' : `&body=${linkBody}`}`;
+  const gmailUrl =
+    `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}` +
+    `&su=${linkSubject}${isLong ? '' : `&body=${linkBody}`}`;
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const dialog = dialogRef.current;
+    const { overflow, paddingRight } = document.body.style;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = 'hidden';
+    document.body.style.paddingRight = `${scrollbar}px`;
+    dialog.showModal();
+    dialog.querySelector('input:checked')?.focus();
+
+    return () => {
+      document.body.style.overflow = overflow;
+      document.body.style.paddingRight = paddingRight;
+      dialog.close();
+    };
+  }, [isOpen]);
+
+  const close = () => dialogRef.current.close();
+
+  // Échap, croix et clic à l'extérieur passent tous par la fermeture native
+  const handleClosed = (e) => {
+    if (e.currentTarget.open) return;
+    setIsReady(false);
+    onClose();
   };
 
   if (!isOpen) return null;
 
+  const directClass = 'flex items-center gap-2 min-h-11 cursor-pointer hover:underline underline-offset-4';
+  const iconClass = 'w-5 h-5 shrink-0';
+
   return (
-    <>
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 z-40 transition-opacity duration-300"
-        style={{ backgroundColor: visible ? 'rgba(0,0,0,0.85)' : 'rgba(0,0,0,0)' }}
-        onClick={onClose}
-      />
-
-      {/* Modal wrapper */}
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
-        <div
-          className="relative w-full transition-all duration-300"
-          style={{
-            maxWidth: '900px',
-            opacity: visible ? 1 : 0,
-            transform: visible ? 'translateY(0) scale(1)' : 'translateY(24px) scale(0.97)',
-          }}
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="contact-title"
+      onClose={handleClosed}
+      onPointerDown={(e) => { pressedBackdrop.current = e.target === e.currentTarget; }}
+      onClick={(e) => { if (pressedBackdrop.current && e.target === e.currentTarget) close(); }}
+      className="open:flex w-full h-full max-w-none max-h-none md:p-5 overflow-y-auto overscroll-contain bg-transparent text-white backdrop:bg-[#03030a]/88"
+    >
+      <div className="relative md:m-auto w-full md:max-w-[1000px] min-h-full md:min-h-0 grid grid-rows-[auto_1fr_auto] md:grid-rows-none md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:rounded-[20px] overflow-hidden bg-[#12121d] transition-[opacity,translate] duration-300 starting:opacity-0 starting:translate-y-6">
+        <button
+          type="button"
+          onClick={close}
+          aria-label="Fermer la fenêtre"
+          className="absolute z-10 right-2.5 top-4 md:right-3.5 md:top-3.5 w-11 h-11 grid place-items-center rounded-[10px] text-white md:text-gray-400 cursor-pointer transition-colors duration-200 hover:bg-white/8 hover:text-white"
         >
-          {/* Close button with 44x44px touch target */}
-          <button
-            onClick={onClose}
-            className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-400 hover:text-white transition-colors duration-200"
-            aria-label="Fermer la fenêtre"
-          >
-            <X className="w-5 h-5" strokeWidth={1.8} />
-          </button>
+          <X aria-hidden="true" className="w-5 h-5" />
+        </button>
 
-          {/* ── DESKTOP: layout horizontal ── */}
-          <div
-            className="hidden md:flex rounded-2xl overflow-hidden shadow-2xl border border-white/8"
-            style={{ background: '#0d0d1a' }}
-          >
-            {/* Left panel — info */}
-            <div
-              className="w-[42%] flex-shrink-0 p-10 flex flex-col justify-between relative overflow-hidden"
-              style={{ background: '#0e0e24' }}
-            >
+        <div className="contents md:flex flex-col md:px-8 md:pt-9 md:pb-6 md:bg-btn">
+          <h2 id="contact-title" className="row-start-1 bg-btn pl-5 pr-16 pt-[26px] pb-[22px] md:p-0 text-[1.7rem] md:text-[2rem] leading-[1.1]">
+            Travaillons ensemble
+          </h2>
+          <p className="hidden md:flex items-baseline gap-2.5 mt-3 mb-6 text-[15px] leading-normal">
+            <span className="shrink-0 w-[9px] h-[9px] rounded-full bg-green-400 animate-pulse" />
+            Disponible pour un stage, du freelance ou une collaboration
+          </p>
+          <EmailPreview name={name} subject={subject} message={message} hint={hint} isReady={isReady} />
+          <ul className="row-start-3 flex flex-wrap justify-between gap-x-2 md:gap-x-3.5 gap-y-1 px-5 pt-2 pb-[18px] md:p-0 md:mt-[18px] text-sm md:text-[15px] font-semibold">
+            <li>
+              <CopyButton
+                text={EMAIL}
+                label="Copier mon e-mail"
+                copiedLabel="Adresse copiée"
+                failedLabel={EMAIL}
+                icon={<Mail aria-hidden="true" className={iconClass} />}
+                className={directClass}
+              />
+            </li>
+            <li>
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={directClass}>
+                <FaGithub aria-hidden="true" className={iconClass} />
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href={PHONE_HREF} className={directClass}>
+                <Smartphone aria-hidden="true" className={iconClass} />
+                Appeler
+              </a>
+            </li>
+          </ul>
+        </div>
 
-              <div className="relative z-10">
-                {/* Available badge */}
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 border border-blue-500/20 text-blue-400 mb-8">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-                  Disponible
-                </span>
-
-                <h2 className="text-3xl font-bold text-white mb-3 leading-tight">
-                  Travaillons<br />
-                  <span className="text-[#3B82F6]">ensemble</span>
-                </h2>
-                <p className="text-gray-400 text-sm leading-relaxed mb-10">
-                  Disponible pour des collaborations, projets freelance ou opportunités de stage. N'hésitez pas à me contacter.
-                </p>
-
-                {/* Quick links */}
-                <div className="space-y-3">
-                  <p className="text-xs text-gray-600 uppercase tracking-widest font-semibold mb-4">Contact direct</p>
-                  <a href="mailto:na_hannachi@esi.dz" className="flex items-center gap-3 group">
-                    <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-blue-500/20 group-hover:border-blue-500/30 transition-all duration-200">
-                      <Mail className="w-4 h-4 text-gray-400 group-hover:text-blue-400 transition-colors" />
-                    </div>
-                    <span className="text-sm text-gray-400 group-hover:text-white transition-colors">na_hannachi@esi.dz</span>
-                  </a>
-                  <a href="https://github.com/AnesHannachi" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 group">
-                    <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-blue-500/20 group-hover:border-blue-500/30 transition-all duration-200">
-                      <FaGithub className="w-4 h-4 text-gray-400 group-hover:text-blue-400 transition-colors" />
-                    </div>
-                    <span className="text-sm text-gray-400 group-hover:text-white transition-colors">github.com/AnesHannachi</span>
-                  </a>
-                </div>
-              </div>
-
-              {/* Bottom tag */}
-              <div className="relative z-10 mt-8">
-                <div className="inline-flex items-center gap-2 text-xs text-gray-600">
-                  <span className="w-8 h-px bg-gray-700" />
-                  ESI Alger — 2CS
-                </div>
-              </div>
-            </div>
-
-            {/* Right panel — form */}
-            <div className="flex-1 p-10" style={{ background: '#0d0d1a' }}>
-              {submitted ? (
-                <div className="h-full flex flex-col items-center justify-center text-center gap-4">
-                  <div className="w-16 h-16 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
-                    <CheckCircle className="w-8 h-8 text-blue-400" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white">Message envoyé !</h3>
-                  <p className="text-gray-400 text-sm">Merci, je vous répondrai dans les plus brefs délais.</p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5 h-full flex flex-col justify-center">
-                  <div className="grid grid-cols-2 gap-4">
-                    {/* Name */}
-                    <div>
-                      <label className="block text-xs font-semibold text-gray-400 mb-2 uppercase tracking-wide">Nom complet</label>
-                      <input
-                        type="text"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        onFocus={() => setFocused('name')}
-                        onBlur={() => setFocused(null)}
-                        className="w-full px-4 py-3 rounded-lg text-sm text-white placeholder-gray-600 outline-none transition-all duration-200"
-                        style={{
-                          background: '#12122a',
-                          border: focused === 'name' ? '1px solid #3B82F6' : '1px solid rgba(255,255,255,0.08)',
-                          boxShadow: focused === 'name' ? '0 0 0 3px rgba(59,130,246,0.1)' : 'none',
-                        }}
-                        placeholder="Votre nom"
-                        required
-                      />
-                    </div>
-                    {/* Email */}
-                    <div>
-                      <label className="block text-xs font-semibold text-gray-400 mb-2 uppercase tracking-wide">Email</label>
-                      <input
-                        type="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        onFocus={() => setFocused('email')}
-                        onBlur={() => setFocused(null)}
-                        className="w-full px-4 py-3 rounded-lg text-sm text-white placeholder-gray-600 outline-none transition-all duration-200"
-                        style={{
-                          background: '#12122a',
-                          border: focused === 'email' ? '1px solid #3B82F6' : '1px solid rgba(255,255,255,0.08)',
-                          boxShadow: focused === 'email' ? '0 0 0 3px rgba(59,130,246,0.1)' : 'none',
-                        }}
-                        placeholder="votre@email.com"
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  {/* Subject */}
-                  <div>
-                    <label className="block text-xs font-semibold text-gray-400 mb-2 uppercase tracking-wide">Sujet</label>
-                    <input
-                      type="text"
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      onFocus={() => setFocused('subject')}
-                      onBlur={() => setFocused(null)}
-                      className="w-full px-4 py-3 rounded-lg text-sm text-white placeholder-gray-600 outline-none transition-all duration-200"
-                      style={{
-                        background: '#12122a',
-                        border: focused === 'subject' ? '1px solid #3B82F6' : '1px solid rgba(255,255,255,0.08)',
-                        boxShadow: focused === 'subject' ? '0 0 0 3px rgba(59,130,246,0.1)' : 'none',
-                      }}
-                      placeholder="Sujet de votre message"
-                      required
-                    />
-                  </div>
-
-                  {/* Message */}
-                  <div>
-                    <label className="block text-xs font-semibold text-gray-400 mb-2 uppercase tracking-wide">Message</label>
-                    <textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      onFocus={() => setFocused('message')}
-                      onBlur={() => setFocused(null)}
-                      rows="5"
-                      className="w-full px-4 py-3 rounded-lg text-sm text-white placeholder-gray-600 outline-none transition-all duration-200 resize-none"
-                      style={{
-                        background: '#12122a',
-                        border: focused === 'message' ? '1px solid #3B82F6' : '1px solid rgba(255,255,255,0.08)',
-                        boxShadow: focused === 'message' ? '0 0 0 3px rgba(59,130,246,0.1)' : 'none',
-                      }}
-                      placeholder="Votre message..."
-                      required
-                    />
-                  </div>
-
-                  {/* Submit */}
-                  <button
-                    type="submit"
-                    className="group w-full flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-semibold text-sm text-white bg-[#3B82F6] hover:bg-[#2563EB] transition-all duration-200 hover:shadow-lg active:scale-[0.98] min-h-[44px]"
-                  >
-                    <Send className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    Envoyer le message
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
-
-          {/* ── MOBILE: layout vertical ── */}
-          <div
-            className="md:hidden rounded-2xl overflow-hidden shadow-2xl border border-white/8 max-h-[85vh] max-h-[85dvh] overflow-y-auto"
-            style={{ background: '#0d0d1a' }}
-          >
-            {/* Header */}
-            <div
-              className="p-5 sm:p-6 border-b border-white/8"
-              style={{ background: '#0e0e24' }}
-            >
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 border border-blue-500/20 text-blue-400 mb-3 sm:mb-4">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-                Disponible
-              </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-white mb-1">
-                Travaillons <span className="text-[#3B82F6]">ensemble</span>
-              </h2>
-              <p className="text-gray-400 text-xs sm:text-sm">Disponible pour collaborations, projets ou stages.</p>
-            </div>
-
-            {/* Form */}
-            <div className="p-5 sm:p-6">
-              {submitted ? (
-                <div className="flex flex-col items-center text-center gap-4 py-8">
-                  <div className="w-14 h-14 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
-                    <CheckCircle className="w-7 h-7 text-blue-400" />
-                  </div>
-                  <h3 className="text-lg font-bold text-white">Message envoyé !</h3>
-                  <p className="text-gray-400 text-sm">Merci, je vous répondrai rapidement.</p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  {[
-                    { name: 'name',    label: 'Nom complet', type: 'text',  placeholder: 'Votre nom'        },
-                    { name: 'email',   label: 'Email',       type: 'email', placeholder: 'votre@email.com'  },
-                    { name: 'subject', label: 'Sujet',       type: 'text',  placeholder: 'Sujet du message' },
-                  ].map((field) => (
-                    <div key={field.name}>
-                      <label className="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wide">{field.label}</label>
-                      <input
-                        type={field.type}
-                        name={field.name}
-                        value={formData[field.name]}
-                        onChange={handleChange}
-                        onFocus={() => setFocused(field.name)}
-                        onBlur={() => setFocused(null)}
-                        className="w-full px-4 py-3 rounded-lg text-base sm:text-sm text-white placeholder-gray-600 outline-none transition-all duration-200 min-h-[44px]"
-                        style={{
-                          background: '#12122a',
-                          border: focused === field.name ? '1px solid #3B82F6' : '1px solid rgba(255,255,255,0.08)',
-                          boxShadow: focused === field.name ? '0 0 0 3px rgba(59,130,246,0.1)' : 'none',
-                        }}
-                        placeholder={field.placeholder}
-                        required
-                      />
-                    </div>
-                  ))}
-
-                  <div>
-                    <label className="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wide">Message</label>
-                    <textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      onFocus={() => setFocused('message')}
-                      onBlur={() => setFocused(null)}
-                      rows="3"
-                      className="w-full px-4 py-3 rounded-lg text-base sm:text-sm text-white placeholder-gray-600 outline-none transition-all duration-200 resize-none"
-                      style={{
-                        background: '#12122a',
-                        border: focused === 'message' ? '1px solid #3B82F6' : '1px solid rgba(255,255,255,0.08)',
-                        boxShadow: focused === 'message' ? '0 0 0 3px rgba(59,130,246,0.1)' : 'none',
-                      }}
-                      placeholder="Votre message..."
-                      required
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="group w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-lg font-bold text-base text-white bg-[#3B82F6] hover:bg-[#2563EB] transition-all duration-200 active:scale-[0.98] min-h-[44px]"
-                  >
-                    <Send className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    Envoyer
-                  </button>
-                </form>
-              )}
-
-              {/* Quick links mobile */}
-              <div className="mt-6 pt-6 border-t border-white/8 space-y-3">
-                <p className="text-xs text-gray-600 uppercase tracking-widest font-semibold">Contact direct</p>
-                <a href="mailto:na_hannachi@esi.dz" className="flex items-center gap-3 group min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-blue-500/20 transition-all shrink-0">
-                    <Mail className="w-3.5 h-3.5 text-gray-400 group-hover:text-blue-400 transition-colors" />
-                  </div>
-                  <span className="text-sm text-gray-400 group-hover:text-white transition-colors truncate">na_hannachi@esi.dz</span>
-                </a>
-                <a href="https://github.com/AnesHannachi" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 group min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-blue-500/20 transition-all shrink-0">
-                    <FaGithub className="w-3.5 h-3.5 text-gray-400 group-hover:text-blue-400 transition-colors" />
-                  </div>
-                  <span className="text-sm text-gray-400 group-hover:text-white transition-colors truncate">github.com/AnesHannachi</span>
-                </a>
-              </div>
-            </div>
-          </div>
+        <div className="row-start-2 md:row-start-auto grid content-start md:content-center px-5 pt-[22px] pb-2 md:px-8 md:pt-9 md:pb-7">
+          {isReady ? (
+            <ReadyScreen
+              fullText={`Objet : ${subject}\n\n${body}`}
+              gmailUrl={gmailUrl}
+              mailtoUrl={mailtoUrl}
+              isLong={isLong}
+              onEdit={() => setIsReady(false)}
+            />
+          ) : (
+            <ContactForm form={form} setForm={setForm} onSubmit={() => setIsReady(true)} />
+          )}
         </div>
       </div>
-    </>
+    </dialog>
   );
 }
