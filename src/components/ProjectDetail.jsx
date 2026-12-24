@@ -50,6 +50,11 @@ export default function ProjectDetail({ slug }) {
     );
   }
 
+  const links = [
+    { href: project.demo, text: 'Voir le site' },
+    { href: project.github, text: 'Voir sur GitHub' },
+  ].filter(({ href }) => href);
+
   return (
     <main className="min-h-screen bg-[#05050f] text-white">
       <div className="min-h-screen py-16 md:py-28 px-4 sm:px-6 md:px-8">
@@ -141,21 +146,26 @@ export default function ProjectDetail({ slug }) {
             {/* Résumé */}
             <aside className="md:col-span-1">
               <div className="glass rounded-lg p-6 sticky top-24 space-y-6">
-                {project.github && (
+                {links.length > 0 && (
                   <div>
-                    <h3 className="text-sm font-bold text-gray-400 mb-3">Lien du projet</h3>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group btn-primary w-full !inline-flex items-center justify-center gap-1.5 text-base font-bold min-h-[44px]"
-                    >
-                      Voir sur GitHub
-                      <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2.5} />
-                    </a>
+                    <h3 className="text-sm font-bold text-gray-400 mb-3">{links.length > 1 ? 'Liens du projet' : 'Lien du projet'}</h3>
+                    <div className="space-y-3">
+                      {links.map(({ href, text }, i) => (
+                        <a
+                          key={href}
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`group ${i ? 'btn-secondary' : 'btn-primary'} w-full !inline-flex items-center justify-center gap-1.5 text-base font-bold min-h-[44px]`}
+                        >
+                          {text}
+                          <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2.5} />
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 )}
-                <div className={project.github ? 'pt-6 border-t border-[#1e1e3f]' : ''}>
+                <div className={links.length > 0 ? 'pt-6 border-t border-[#1e1e3f]' : ''}>
                   <h3 className="text-sm font-bold text-gray-400 mb-3">{project.type ? 'Type' : 'Catégorie'}</h3>
                   <p className="text-[#e2e8f0]">{project.type ?? project.category}</p>
                 </div>

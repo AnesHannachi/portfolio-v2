@@ -25,6 +25,7 @@ export const projects = [
       'Tableau de bord en temps réel pour le suivi des équipements',
     ],
     github: 'https://github.com/AnesHannachi/esi_flow_front',
+    demo: 'https://esi-flow.vercel.app', // site en ligne, facultatif
     image: null,
     previews: [],
   },

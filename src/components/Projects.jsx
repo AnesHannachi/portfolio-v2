@@ -54,7 +54,7 @@ function RightPage({ project, position, total, onStep, onTechSelect, onClear }) 
     );
   }
 
-  const actionClass = 'flex-1 flex items-center justify-center min-h-12 px-3 rounded-lg font-bold whitespace-nowrap transition-colors duration-200';
+  const actionClass = 'flex-1 lg:max-xl:flex-auto flex items-center justify-center min-h-12 px-3 lg:max-xl:px-1 lg:max-xl:text-sm rounded-lg font-bold whitespace-nowrap transition-colors duration-200';
   const stepClass = 'min-h-11 px-2.5 rounded-[7px] font-bold text-[#05050f] cursor-pointer enabled:hover:bg-[#e6e9f3] disabled:opacity-35 disabled:cursor-default';
 
   return (
@@ -69,10 +69,15 @@ function RightPage({ project, position, total, onStep, onTechSelect, onClear }) 
           </div>
         </>
       )}
-      <div className="flex gap-3 mt-6 lg:mt-auto">
+      <div className="flex flex-wrap gap-3 lg:max-xl:gap-2 mt-6 lg:mt-auto">
         <Link href={`/projects/${project.slug}`} aria-label={`Voir le détail de ${project.title}`} className={`${actionClass} bg-btn text-white hover:bg-deep`}>
           Voir le détail
         </Link>
+        {project.demo && (
+          <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Voir le site de ${project.title}`} className={`${actionClass} border-2 border-btn text-btn hover:bg-btn hover:text-white`}>
+            Voir le site
+          </a>
+        )}
         {project.github && (
           <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} sur GitHub`} className={`${actionClass} border-2 border-[#c3c9da] hover:border-btn hover:text-btn`}>
             GitHub
