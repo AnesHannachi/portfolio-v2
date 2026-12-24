@@ -11,6 +11,10 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // Transition animée entre une carte projet et sa page détail
+  experimental: {
+    viewTransition: true,
+  },
   turbopack: {
     root: __dirname,
   },

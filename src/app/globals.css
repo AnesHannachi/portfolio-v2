@@ -158,11 +158,25 @@ h1, h2, h3, h4, h5, h6, .font-display {
 
 .lit {
   position: relative;
-  transition: --lit-radius 0.3s ease;
+  transition: --lit-radius 0.3s ease, opacity 0.35s ease;
 }
 
 .lit:hover {
   --lit-radius: 170px;
+}
+
+/* Les cartes projet s'arrêtent sous la navbar */
+[id^='projet-'] {
+  scroll-margin-top: 100px;
+}
+
+/* Filtre par techno (voir Projects.jsx) */
+.lit[data-state='on'] {
+  --lit-radius: 1500px;
+}
+
+.lit[data-state='off'] {
+  opacity: 0.28;
 }
 
 .lit::after {
@@ -173,6 +187,20 @@ h1, h2, h3, h4, h5, h6, .font-display {
   border-radius: inherit;
   pointer-events: none;
   clip-path: circle(var(--lit-radius) at var(--mx, 50%) var(--my, 50%));
+}
+
+/* ── Projets : message de filtre et transition vers la page détail ── */
+@keyframes toast-in {
+  from { transform: translateY(150%); }
+}
+
+.animate-toast {
+  animation: toast-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-group(.visuel) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* ── Accueil : titre et portrait redimensionnable ── */
@@ -265,7 +293,10 @@ h1, h2, h3, h4, h5, h6, .font-display {
 
   *,
   *::before,
-  *::after {
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation: none !important;
     transition: none !important;
   }

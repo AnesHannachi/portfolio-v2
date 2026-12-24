@@ -1,0 +1,60 @@
+import { FaReact, FaNodeJs, FaPython } from 'react-icons/fa';
+import {
+  SiNextdotjs,
+  SiTailwindcss,
+  SiMongodb,
+  SiExpress,
+  SiLangchain,
+  SiLanggraph,
+  SiJavascript,
+} from 'react-icons/si';
+import { TbApi } from 'react-icons/tb';
+
+// Nom de la techno → { icon, color }
+const techIcons = {
+  'Next.js':      { icon: SiNextdotjs,   color: '#ffffff' },
+  'React.js':     { icon: FaReact,       color: '#61DAFB' },
+  'Tailwind CSS': { icon: SiTailwindcss, color: '#38BDF8' },
+  'Node.js':      { icon: FaNodeJs,      color: '#6BBF47' },
+  'Express':      { icon: SiExpress,     color: '#ffffff' },
+  'MongoDB':      { icon: SiMongodb,     color: '#47A248' },
+  'Python':       { icon: FaPython,      color: '#3B82F6' },
+  'JavaScript':   { icon: SiJavascript,  color: '#F7DF1E' },
+  'LangChain':    { icon: SiLangchain,   color: '#ffffff' },
+  'LangGraph':    { icon: SiLanggraph,   color: '#ffffff' },
+  'LLM APIs':     { icon: TbApi,         color: '#F97316' },
+  'APIs':         { icon: TbApi,         color: '#F97316' },
+  'Discord API':  { icon: TbApi,         color: '#5865F2' },
+  'Telegram API': { icon: TbApi,         color: '#26A5E4' },
+  'Claude API':   { icon: TbApi,         color: '#F97316' },
+  'GPT-4':        { icon: TbApi,         color: '#10A37F' },
+  'JWT Auth':     { icon: TbApi,         color: '#FB923C' },
+  'API REST':     { icon: TbApi,         color: '#F97316' },
+};
+
+// Avec onSelect, le badge devient un bouton qui filtre les projets
+export default function TechBadge({ tech, active = false, onSelect }) {
+  const { icon: Icon, color } = techIcons[tech] ?? {};
+  const className = `flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border text-xs font-medium whitespace-nowrap transition-colors duration-200 ${
+    active ? 'border-accent text-white' : 'border-white/10 text-gray-300'
+  }`;
+  const content = (
+    <>
+      {Icon && <Icon style={{ color }} className="w-4 h-4 shrink-0" aria-hidden="true" />}
+      {tech}
+    </>
+  );
+
+  if (!onSelect) return <span className={className}>{content}</span>;
+
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(tech)}
+      title={`Voir les projets avec ${tech}`}
+      className={`${className} cursor-pointer hover:border-accent hover:text-white`}
+    >
+      {content}
+    </button>
+  );
+}

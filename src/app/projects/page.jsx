@@ -8,6 +8,7 @@ import { useState } from 'react';
 
 export default function ProjectsPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const [techFilter, setTechFilter] = useState(null);
 
   const handleContactClick = () => {
     setIsContactOpen(true);
@@ -23,7 +24,7 @@ export default function ProjectsPage() {
       <section className="py-24 px-6">
         <div className="max-w-7xl mx-auto">
           <h1 className="text-5xl font-bold mb-8">Tous les projets</h1>
-          <Projects />
+          <Projects techFilter={techFilter} onTechFilterChange={setTechFilter} />
         </div>
       </section>
       <ContactModal isOpen={isContactOpen} onClose={handleCloseContact} />

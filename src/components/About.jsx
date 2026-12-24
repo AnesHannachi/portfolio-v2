@@ -62,18 +62,21 @@ function CodePanel({ active }) {
   );
 }
 
-function ProjectLink({ children }) {
+// Mot-clé qui met en avant les projets utilisant une techno
+function TechLink({ tech, onSelect, children }) {
   return (
-    <a
-      href="#projects"
-      className="whitespace-nowrap text-white transition-shadow duration-300 shadow-[inset_0_-2px_var(--accent)] hover:shadow-[inset_0_-1.4em_var(--btn)]"
+    <button
+      type="button"
+      onClick={() => onSelect(tech)}
+      title={`Voir les projets avec ${tech}`}
+      className="cursor-pointer whitespace-nowrap text-white transition-shadow duration-300 shadow-[inset_0_-2px_var(--accent)] hover:shadow-[inset_0_-1.4em_var(--btn)]"
     >
       {children}
-    </a>
+    </button>
   );
 }
 
-function BioCard() {
+function BioCard({ onTechSelect }) {
   const [tab, setTab] = useState(0);
   const tabRefs = useRef([]);
 
@@ -113,11 +116,11 @@ function BioCard() {
         <div role="tabpanel" id="about-panel-0" aria-labelledby="about-tab-0" className={panelClass(0)}>
           <p className="text-[clamp(1.3rem,2.2vw,1.8rem)] leading-[1.35] font-semibold text-white">
             Étudiant en 1ère année cycle ingénieur à l&apos;ESI d&apos;Alger, passionné par le{' '}
-            <ProjectLink>développement web</ProjectLink> et le design UI/UX.
+            <TechLink tech="Next.js" onSelect={onTechSelect}>développement web</TechLink> et le design UI/UX.
           </p>
           <p className="mt-4 max-w-[62ch] text-[1.08rem] leading-[1.65] text-[#b6bccb]">
             J&apos;ai une expérience pratique en front-end à travers des projets concrets, avec un intérêt marqué pour l&apos;
-            <ProjectLink>écosystème JavaScript</ProjectLink>, l&apos;architecture système et les <ProjectLink>agents IA</ProjectLink>.
+            <TechLink tech="JavaScript" onSelect={onTechSelect}>écosystème JavaScript</TechLink>, l&apos;architecture système et les <TechLink tech="LangChain" onSelect={onTechSelect}>agents IA</TechLink>.
           </p>
         </div>
         <div role="tabpanel" id="about-panel-1" aria-labelledby="about-tab-1" className={panelClass(1)}>
@@ -199,7 +202,7 @@ function ContactBar({ onContactClick }) {
   );
 }
 
-export default function About({ onContactClick }) {
+export default function About({ onContactClick, onTechSelect }) {
   return (
     <section id="about" className="py-16 md:py-24 px-6 bg-[#05050f]">
       <div className="max-w-7xl mx-auto">
@@ -226,7 +229,7 @@ export default function About({ onContactClick }) {
             </figcaption>
           </figure>
 
-          <BioCard />
+          <BioCard onTechSelect={onTechSelect} />
 
           <InfoCard label="Actuellement" title="Étudiant 1CS à l'ESI Alger">
             Cycle ingénieur en informatique, <span className="whitespace-nowrap">2023–2028</span>.
