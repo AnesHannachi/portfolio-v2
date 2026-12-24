@@ -38,7 +38,7 @@ export default function Hero() {
             {/* Main Heading */}
             
             <h1 className="text-3xl sm:text-4xl md:text-6xl leading-tight mb-6 md:mb-8">
-              <span className="gradient-text font-bold">
+              <span className="accent-text font-bold">
                 Transformer les idées en<br className="hidden sm:inline" />{' '}
                 Expériences Utilisateur.
               </span>

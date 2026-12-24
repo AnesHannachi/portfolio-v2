@@ -7,9 +7,17 @@ import { gsap } from 'gsap';
 import { GoArrowUpRight } from 'react-icons/go';
 import { ArrowUpRight } from 'lucide-react';
 
+const desktopLinks = [
+  { id: 'about', label: 'À propos' },
+  { id: 'projects', label: 'Projets' },
+  { id: 'skills', label: 'Compétences' },
+  { id: 'parcours', label: 'Parcours' },
+];
+
 export default function Navbar({ onContactClick }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeId, setActiveId] = useState(null);
   const pathname = usePathname();
   const isHome = pathname === '/';
 
@@ -18,14 +26,35 @@ export default function Navbar({ onContactClick }) {
 
   const mobileNavRef = useRef(null);
   const cardsRef = useRef([]);
+  const progressRef = useRef(null);
 
+  // Fond de la barre, progression de lecture et section active
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
+
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${scrollable > 0 ? window.scrollY / scrollable : 0})`;
+      }
+
+      let current = null;
+      if (isHome) {
+        desktopLinks.forEach(({ id }) => {
+          const section = document.getElementById(id);
+          if (section && section.getBoundingClientRect().top < window.innerHeight * 0.45) current = id;
+        });
+      }
+      setActiveId(current);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, [isHome]);
 
   const cardItems = [
     {
@@ -146,40 +175,26 @@ export default function Navbar({ onContactClick }) {
           <div className="hidden md:flex items-center justify-between w-full ">
             {/* Left: Logo */}
             <a href="/">
-              <img src="./aneslogo.png" alt="Logo" width={50} height={50} />
+              <img src="/aneslogo.png" alt="Anes Hannachi, accueil" width={50} height={50} />
             </a>
 
 
             {/* Right: Nav Links + Contact CTA */}
             <div className="flex items-center gap-8">
-              <a
-                href={sectionHref('#about')}
-                className="text-gray-300 transition-colors duration-300 text-sm font-medium relative group"
-              >
-                <span className="group-hover:gradient-text">À propos</span>
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] group-hover:w-full transition-all duration-300"></span>
-              </a>
-              <a
-                href={sectionHref('#projects')}
-                className="text-gray-300 transition-colors duration-300 text-sm font-medium relative group"
-              >
-                <span className="group-hover:gradient-text">Projets</span>
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] group-hover:w-full transition-all duration-300"></span>
-              </a>
-              <a
-                href={sectionHref('#skills')}
-                className="text-gray-300 transition-colors duration-300 text-sm font-medium relative group"
-              >
-                <span className="group-hover:gradient-text">Compétences</span>
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] group-hover:w-full transition-all duration-300"></span>
-              </a>
-              <a
-                href={sectionHref('#parcours')}
-                className="text-gray-300 transition-colors duration-300 text-sm font-medium relative group"
-              >
-                <span className="group-hover:gradient-text">Parcours</span>
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] group-hover:w-full transition-all duration-300"></span>
-              </a>
+              {desktopLinks.map(({ id, label }) => {
+                const isActive = activeId === id;
+                return (
+                  <a
+                    key={id}
+                    href={sectionHref(`#${id}`)}
+                    aria-current={isActive ? 'true' : undefined}
+                    className={`transition-colors duration-300 text-sm font-medium relative group hover:text-white ${isActive ? 'text-white' : 'text-gray-300'}`}
+                  >
+                    <span>{label}</span>
+                    <span className={`absolute bottom-0 left-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300 ${isActive ? 'w-full' : 'w-0'}`}></span>
+                  </a>
+                );
+              })}
               <a href={sectionHref('#contact')}
                 onClick={(e) => {
                   if (onContactClick) {
@@ -248,7 +263,7 @@ export default function Navbar({ onContactClick }) {
             </div>
 
             {/* Right: Logo */}
-            <Link href={sectionHref('#hero')} className="font-mono text-sm sm:text-base font-bold gradient-text -mr-1">
+            <Link href={sectionHref('#hero')} className="font-mono text-sm sm:text-base font-bold text-accent -mr-1">
               anes.dev
             </Link>
           </div>
@@ -273,21 +288,24 @@ export default function Navbar({ onContactClick }) {
                 }
                 toggleMenu();
               }}
-              className="nav-card select-none flex items-center justify-between p-3.5 min-h-[44px] rounded-xl no-underline transition-all duration-300 hover:opacity-90 active:scale-[0.98]"
-              style={{
-                background: 'linear-gradient(#13111C, #13111C) padding-box, linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%) border-box',
-                border: '1px solid transparent',
-                borderRadius: '12px',
-              }}
+              className="nav-card select-none flex items-center justify-between p-3.5 min-h-[44px] rounded-xl border border-accent bg-[#13111C] no-underline transition-all duration-300 hover:opacity-90 active:scale-[0.98]"
             >
               <div className="flex flex-col gap-0.5">
                 <span className="font-bold text-base text-white">{item.label}</span>
-                <span className="text-xs gradient-text font-medium">{item.subLabel}</span>
+                <span className="text-xs text-accent font-medium">{item.subLabel}</span>
               </div>
-              <GoArrowUpRight className="w-5 h-5 text-[#3B82F6] shrink-0" aria-hidden="true" />
+              <GoArrowUpRight className="w-5 h-5 text-accent shrink-0" aria-hidden="true" />
             </a>
           ))}
         </div>
+
+        {/* Progression de lecture */}
+        <div
+          ref={progressRef}
+          aria-hidden="true"
+          className="absolute left-0 bottom-0 w-full h-0.5 bg-accent origin-left z-[3]"
+          style={{ transform: 'scaleX(0)' }}
+        />
       </nav>
     </div>
   );

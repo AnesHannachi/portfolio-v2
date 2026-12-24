@@ -1,8 +1,18 @@
 @import "tailwindcss";
 
+/* ── Couleur de marque : trois teintes unies, modifiables à la volée ── */
+:root {
+  --accent: #3B82F6; /* textes, traits, contours */
+  --btn: #2563EB;    /* aplats portant du texte blanc */
+  --deep: #1D4ED8;   /* survol et ombres des aplats */
+}
+
 @theme inline {
   --color-background: #05050f;
   --color-foreground: #e2e8f0;
+  --color-accent: var(--accent);
+  --color-btn: var(--btn);
+  --color-deep: var(--deep);
   --font-display: var(--font-syne), 'Syne', sans-serif;
   --font-sans: var(--font-nunito), 'Nunito', sans-serif;
 }
@@ -23,39 +33,49 @@ h1, h2, h3, h4, h5, h6, .font-display {
   font-weight: 700;
 }
 
-/* ── Gradient text ── */
-.gradient-text {
-  background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+[id] {
+  scroll-margin-top: 72px;
+}
+
+:focus-visible {
+  outline: 2px solid #93C5FD;
+  outline-offset: 3px;
+}
+
+/* ── Texte accentué ── */
+.accent-text {
+  color: var(--accent);
 }
 
 /* ── Bouton principal ── */
 .btn-primary {
   display: inline-block;
   padding: 12px 28px;
-  background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+  background: var(--btn);
   color: #ffffff;
   font-weight: 700;
   font-size: 0.95rem;
   border-radius: 8px;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
   cursor: pointer;
   text-decoration: none;
 }
 
 .btn-primary:hover {
-  opacity: 0.9;
+  background: var(--deep);
   transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
 }
 
 /* ── Bouton secondaire (outlined) ── */
 .btn-secondary {
   display: inline-block;
   padding: 12px 28px;
-  border: 1px solid #3B82F6;
-  color: #3B82F6;
+  border: 1px solid var(--accent);
+  color: var(--accent);
   font-weight: 700;
   font-size: 0.95rem;
   border-radius: 8px;
@@ -90,7 +110,7 @@ h1, h2, h3, h4, h5, h6, .font-display {
 
 /* ── Timeline ── */
 .timeline-line {
-  background: linear-gradient(to bottom, #3B82F6, #8B5CF6);
+  background: var(--accent);
 }
 
 /* ── Animations ── */

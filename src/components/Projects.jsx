@@ -90,7 +90,7 @@ export default function Projects() {
         <div className="mb-10 md:mb-16">
           <h2 className="text-3xl md:text-5xl font-bold">
             Une sélection de mes projets{' '}
-            <span className="gradient-text">récents</span>
+            <span className="accent-text">récents</span>
           </h2>
         </div>
 

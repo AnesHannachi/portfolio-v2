@@ -68,7 +68,7 @@ export default function Skills() {
     <section id="skills" className="py-8 md:py-16 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 mb-10 md:mb-16">
         <h2 className="text-3xl md:text-5xl font-bold text-white">
-          Mes compétences <span className="gradient-text">techniques</span>
+          Mes compétences <span className="accent-text">techniques</span>
         </h2>
       </div>
 
