@@ -14,13 +14,25 @@ const events = [
     year: '2023',
     branch: 'etudes',
     title: 'Cycle Ingénieur Informatique',
-    description: "École Nationale Supérieure d'Informatique (ESI), Alger. 1ère année cycle ingénieur en cours.",
+    description: "École Nationale Supérieure d'Informatique (ESI), Alger. En 2e année du cycle supérieur, spécialité Systèmes Informatiques et Logiciels (SIL).",
   },
   {
     year: '2024',
     branch: 'engagement',
+    title: 'Activities Co-Manager',
+    description: "Club Scientifique de l'ESI (CSE).",
+  },
+  {
+    year: '2025',
+    branch: 'engagement',
+    title: 'HR Co-Manager',
+    description: "Club Scientifique de l'ESI (CSE).",
+  },
+  {
+    year: '2026',
+    branch: 'engagement',
     title: "Vice-Président du Club Scientifique de l'ESI (CSE)",
-    description: "Anciennement HR Manager. Organisation et coordination d'événements :",
+    description: "Organisation et coordination d'événements :",
     tags: ['HackIn', 'DataHack', 'InnovDigitale', 'CCC'],
   },
   {

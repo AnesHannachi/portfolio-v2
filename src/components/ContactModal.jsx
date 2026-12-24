@@ -116,7 +116,7 @@ export default function ContactModal({ isOpen, onClose }) {
               <div className="relative z-10 mt-8">
                 <div className="inline-flex items-center gap-2 text-xs text-gray-600">
                   <span className="w-8 h-px bg-gray-700" />
-                  ESI Alger — 1CS
+                  ESI Alger — 2CS
                 </div>
               </div>
             </div>

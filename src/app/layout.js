@@ -15,7 +15,7 @@ const syneFont = Syne({
 
 export const metadata = {
   title: 'Anes Hannachi — Développeur Web & Ingénieur Informatique',
-  description: "Portfolio personnel d'Anes Hannachi, étudiant en 1ère année cycle ingénieur à l'ESI Alger.",
+  description: "Portfolio personnel d'Anes Hannachi, étudiant en 2e année du cycle supérieur à l'ESI Alger, spécialité Systèmes Informatiques et Logiciels.",
 }
 
 export const viewport = {

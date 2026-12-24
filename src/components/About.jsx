@@ -115,12 +115,12 @@ function BioCard({ onTechSelect }) {
       <div className="grid flex-1 items-center my-[26px]">
         <div role="tabpanel" id="about-panel-0" aria-labelledby="about-tab-0" className={panelClass(0)}>
           <p className="text-[clamp(1.3rem,2.2vw,1.8rem)] leading-[1.35] font-semibold text-white">
-            Étudiant en 1ère année cycle ingénieur à l&apos;ESI d&apos;Alger, passionné par le{' '}
+            Étudiant en 2e année du cycle supérieur à l&apos;ESI d&apos;Alger, passionné par le{' '}
             <TechLink tech="Next.js" onSelect={onTechSelect}>développement web</TechLink> et le design UI/UX.
           </p>
           <p className="mt-4 max-w-[62ch] text-[1.08rem] leading-[1.65] text-[#b6bccb]">
             J&apos;ai une expérience pratique en front-end à travers des projets concrets, avec un intérêt marqué pour l&apos;
-            <TechLink tech="JavaScript" onSelect={onTechSelect}>écosystème JavaScript</TechLink>, l&apos;architecture système et les <TechLink tech="LangChain" onSelect={onTechSelect}>agents IA</TechLink>.
+            <TechLink tech="JavaScript" onSelect={onTechSelect}>écosystème JavaScript</TechLink>, l&apos;architecture système et les <span className="whitespace-nowrap"><TechLink tech="LangChain" onSelect={onTechSelect}>agents IA</TechLink>.</span>
           </p>
         </div>
         <div role="tabpanel" id="about-panel-1" aria-labelledby="about-tab-1" className={panelClass(1)}>
@@ -231,11 +231,11 @@ export default function About({ onContactClick, onTechSelect }) {
 
           <BioCard onTechSelect={onTechSelect} />
 
-          <InfoCard label="Actuellement" title="Étudiant 1CS à l'ESI Alger">
-            Cycle ingénieur en informatique, <span className="whitespace-nowrap">2023–2028</span>.
+          <InfoCard label="Actuellement" title="Étudiant 2CS à l'ESI Alger">
+            Spécialité Systèmes Informatiques et Logiciels (SIL), <span className="whitespace-nowrap">2023–2028</span>.
           </InfoCard>
           <InfoCard label="Aussi" title="Vice-Président du Club Scientifique de l'ESI">
-            Anciennement HR Manager. Événements : HackIn, DataHack, InnovDigitale, CCC.
+            Avant : HR Co-Manager, Activities Co-Manager. Événements : HackIn, DataHack, InnovDigitale, CCC.
           </InfoCard>
 
           <ContactBar onContactClick={onContactClick} />
