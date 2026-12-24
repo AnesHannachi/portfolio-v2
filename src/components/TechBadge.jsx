@@ -10,6 +10,7 @@ import {
   SiFastapi,
   SiHuggingface,
   SiPytest,
+  SiGsap,
 } from 'react-icons/si';
 import { TbApi } from 'react-icons/tb';
 
@@ -28,6 +29,7 @@ const techIcons = {
   'FastAPI':      { icon: SiFastapi,     color: '#00A393' },
   'Transformers': { icon: SiHuggingface, color: '#FFD21E' },
   'Pytest':       { icon: SiPytest,      color: '#0A9EDC' },
+  'GSAP':         { icon: SiGsap,        color: '#0AE448' },
   'LLM APIs':     { icon: TbApi,         color: '#F97316' },
   'APIs':         { icon: TbApi,         color: '#F97316' },
   'Discord API':  { icon: TbApi,         color: '#5865F2' },

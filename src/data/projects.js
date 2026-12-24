@@ -136,6 +136,31 @@ export const projects = [
     image: null,
     previews: [],
   },
+  {
+    slug: 'portfolio',
+    title: 'PORTFOLIO',
+    role: 'UI/UX Designer & Développeur Front-End',
+    category: 'Web',
+    type: 'Projet personnel',
+    description: 'Le site que vous visitez : mon portfolio interactif, avec classeur de projets, recherche et couleur au choix.',
+    fullDescription: "Ce site est mon portfolio personnel. Il présente mes projets dans un classeur dont les pages se tournent, avec une recherche par nom, techno ou mot-clé. Mon parcours prend la forme d'un historique Git, les logos des compétences s'affichent dans leurs vraies couleurs, et le visiteur peut changer la couleur du site dès l'accueil.",
+    myRole: "J'ai imaginé et développé le site : la structure des pages, les composants React, les animations et l'adaptation aux téléphones. Une fenêtre de contact montre aussi le message en direct avant de l'ouvrir dans Gmail.",
+    stack: ['Next.js', 'React.js', 'Tailwind CSS'],
+    fullStack: ['Next.js', 'React.js', 'Tailwind CSS', 'JavaScript', 'GSAP'],
+    impact: [
+      "Affichage adapté du téléphone au grand écran",
+      "Recherche instantanée parmi tous les projets, avec ou sans accents",
+      "Animations réduites pour les visiteurs qui le demandent dans leur système",
+    ],
+    github: 'https://github.com/AnesHannachi/portfolio-v2',
+    image: '/projects/portfolio.webp',
+    previews: [
+      '/projects/portfolio-classeur.webp',
+      '/projects/portfolio-a-propos.webp',
+      '/projects/portfolio-parcours.webp',
+      '/projects/portfolio-contact.webp',
+    ],
+  },
 ];
 
 export const getProject = (slug) => projects.find((project) => project.slug === slug);
