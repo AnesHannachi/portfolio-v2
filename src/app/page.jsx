@@ -13,15 +13,16 @@ import Footer from '@/components/Footer';
 export default function Home() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [techFilter, setTechFilter] = useState(null);
+  const selectTech = (tech) => setTechFilter({ tech });
 
   return (
     <main className="min-h-screen bg-[#05050f] text-white">
       <Navbar onContactClick={() => setIsContactOpen(true)} />
       <Hero onContactClick={() => setIsContactOpen(true)} />
-      <About onContactClick={() => setIsContactOpen(true)} onTechSelect={(tech) => setTechFilter({ tech })} />
+      <About onContactClick={() => setIsContactOpen(true)} onTechSelect={selectTech} />
       <Projects techFilter={techFilter} onTechFilterChange={setTechFilter} />
-      <Skills />
-      <Parcours />
+      <Skills onTechSelect={selectTech} />
+      <Parcours onContactClick={() => setIsContactOpen(true)} />
       <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
       <Footer />
     </main>

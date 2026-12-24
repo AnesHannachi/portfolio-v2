@@ -1,14 +1,6 @@
 'use client';
 
-import {
-  FaReact,
-  FaNodeJs,
-  FaPython,
-  FaGitAlt,
-  FaGithub,
-  FaDatabase,
-  FaCss3Alt,
-} from 'react-icons/fa';
+import { FaReact, FaNodeJs, FaGitAlt, FaGithub } from 'react-icons/fa';
 import {
   SiNextdotjs,
   SiTailwindcss,
@@ -16,54 +8,74 @@ import {
   SiMysql,
   SiExpress,
   SiLangchain,
+  SiLanggraph,
   SiFigma,
   SiJavascript,
   SiHtml5,
-  
+  SiPython,
 } from 'react-icons/si';
+import { IoLogoCss3 } from 'react-icons/io5';
+import { FigmaColorLogo, PythonColorLogo } from '@/components/ColorLogos';
 
-import {
-  IoLogoCss3,
-} from 'react-icons/io5';
-
-const allSkills = [
-  { name: 'HTML',         icon: SiHtml5       },
-  { name: 'CSS',          icon: IoLogoCss3    },
-  { name: 'JavaScript',   icon: SiJavascript  },
-  { name: 'React.js',     icon: FaReact       },
-  { name: 'Next.js',      icon: SiNextdotjs   },
-  { name: 'Tailwind CSS', icon: SiTailwindcss },
-  { name: 'Node.js',      icon: FaNodeJs      },
-  { name: 'Express',      icon: SiExpress     },
-  { name: 'MongoDB',      icon: SiMongodb     },
-  { name: 'MySQL',        icon: SiMysql       },
-  { name: 'Git',          icon: FaGitAlt      },
-  { name: 'GitHub',       icon: FaGithub      },
-  { name: 'Figma',        icon: SiFigma       },
-  { name: 'Python',       icon: FaPython      },
-  { name: 'LangChain',    icon: SiLangchain   },
-  { name: 'LangGraph',    icon: FaDatabase    },
+// color : couleur réelle de la marque au survol (blanc pour les marques noires, illisibles sur ce fond)
+// colorLogo : version complète pour les logos à plusieurs couleurs
+const skills = [
+  { name: 'HTML',         icon: SiHtml5,       color: '#E34F26' },
+  { name: 'CSS',          icon: IoLogoCss3,    color: '#1572B6' },
+  { name: 'JavaScript',   icon: SiJavascript,  color: '#F7DF1E' },
+  { name: 'React.js',     icon: FaReact,       color: '#61DAFB' },
+  { name: 'Next.js',      icon: SiNextdotjs,   color: '#ffffff' },
+  { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4' },
+  { name: 'Node.js',      icon: FaNodeJs,      color: '#5FA04E' },
+  { name: 'Express',      icon: SiExpress,     color: '#ffffff' },
+  { name: 'MongoDB',      icon: SiMongodb,     color: '#47A248' },
+  { name: 'MySQL',        icon: SiMysql,       color: '#4479A1' },
+  { name: 'Git',          icon: FaGitAlt,      color: '#F05032' },
+  { name: 'GitHub',       icon: FaGithub,      color: '#ffffff' },
+  { name: 'Figma',        icon: SiFigma,       colorLogo: FigmaColorLogo },
+  { name: 'Python',       icon: SiPython,      colorLogo: PythonColorLogo },
+  { name: 'LangChain',    icon: SiLangchain,   color: '#ffffff' },
+  { name: 'LangGraph',    icon: SiLanggraph,   color: '#ffffff' },
 ];
 
-// Repeat 5 times for seamless infinite loop
-const loopedSkills = [...allSkills, ...allSkills, ...allSkills, ...allSkills, ...allSkills];
+// 5 copies pour une boucle sans coupure : l'animation avance de 20 %, soit une copie
+const COPIES = 5;
 
-function SkillItem({ skill, index }) {
-  const Icon = skill.icon;
+// isCopy : répétition décorative, ignorée au clavier et par les lecteurs d'écran
+function SkillItem({ skill, isCopy, onSelect }) {
+  const { name, icon: Icon, color, colorLogo: ColorLogo } = skill;
+
   return (
-    <div
-      className="flex-shrink-0 flex flex-col items-center gap-2 sm:gap-3 mx-4 sm:mx-8 md:mx-10"
-      key={index}
+    <button
+      type="button"
+      onClick={() => onSelect?.(name)}
+      title={`Voir les projets avec ${name}`}
+      tabIndex={isCopy ? -1 : undefined}
+      aria-hidden={isCopy || undefined}
+      style={{ '--brand': color }}
+      className="group shrink-0 flex flex-col items-center gap-2 sm:gap-3 mx-4 sm:mx-8 md:mx-10 rounded-lg cursor-pointer"
     >
-      <Icon className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 text-gray-400" />
-      <p className="text-xs font-medium text-gray-500 whitespace-nowrap">
-        {skill.name}
-      </p>
-    </div>
+      <span className="relative block w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20">
+        <Icon
+          aria-hidden="true"
+          className={`w-full h-full text-gray-400 transition-[color,opacity] duration-200 ${
+            ColorLogo
+              ? 'group-hover:opacity-0 group-focus-visible:opacity-0'
+              : 'group-hover:text-(--brand) group-focus-visible:text-(--brand)'
+          }`}
+        />
+        {ColorLogo && (
+          <ColorLogo className="absolute inset-0 w-full h-full opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100" />
+        )}
+      </span>
+      <span className="text-xs font-medium text-gray-400 whitespace-nowrap transition-colors duration-200 group-hover:text-white group-focus-visible:text-white">
+        {name}
+      </span>
+    </button>
   );
 }
 
-export default function Skills() {
+export default function Skills({ onTechSelect }) {
   return (
     <section id="skills" className="py-8 md:py-16 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 mb-10 md:mb-16">
@@ -72,27 +84,14 @@ export default function Skills() {
         </h2>
       </div>
 
-      {/* Single infinite scrolling row */}
-      <div className="relative w-full overflow-hidden">
-        {/* Fade left */}
-        <div
-          className="absolute left-0 top-0 bottom-0 w-8 sm:w-20 md:w-32 z-10 pointer-events-none"
-          style={{ background: 'linear-gradient(to right, #05050f 0%, transparent 100%)' }}
-        />
-        {/* Fade right */}
-        <div
-          className="absolute right-0 top-0 bottom-0 w-8 sm:w-20 md:w-32 z-10 pointer-events-none"
-          style={{ background: 'linear-gradient(to left, #05050f 0%, transparent 100%)' }}
-        />
-
-        {/* Scrolling track */}
-        <div
-          className="flex animate-scroll-left transform-gpu touch-pan-y"
-          style={{ '--duration': '40s', width: 'max-content', willChange: 'transform' }}
-        >
-          {loopedSkills.map((skill, i) => (
-            <SkillItem key={i} skill={skill} index={i} />
-          ))}
+      {/* Bande défilante : pause au survol, clic = projets qui utilisent la techno */}
+      <div className="skills-marquee w-full overflow-hidden motion-reduce:overflow-x-auto py-2">
+        <div className="flex w-max animate-scroll-left" style={{ '--duration': '40s' }}>
+          {Array.from({ length: COPIES }, (_, copy) =>
+            skills.map((skill) => (
+              <SkillItem key={`${copy}-${skill.name}`} skill={skill} isCopy={copy > 0} onSelect={onTechSelect} />
+            ))
+          )}
         </div>
       </div>
     </section>

@@ -136,18 +136,22 @@ h1, h2, h3, h4, h5, h6, .font-display {
 @keyframes scroll-left {
   0%   { transform: translateX(0); }
   100% { transform: translateX(-20%); }
-  /* 25% because we repeat the array 4 times → 1 full loop = 25% of total width */
 }
 
 .animate-scroll-left {
   animation: scroll-left var(--duration, 40s) linear infinite;
   will-change: transform;
 }
-/* Pause au hover */
-/* .animate-scroll-left:hover,
-.animate-scroll-right:hover {
+/* Pause au survol (souris) et au clavier */
+@media (hover: hover) {
+  .skills-marquee:hover .animate-scroll-left {
+    animation-play-state: paused;
+  }
+}
+
+.skills-marquee:has(:focus-visible) .animate-scroll-left {
   animation-play-state: paused;
-} */
+}
 
 /* ── Carte : contour qui s'allume sous le curseur (voir LitCard.jsx) ── */
 @property --lit-radius {
