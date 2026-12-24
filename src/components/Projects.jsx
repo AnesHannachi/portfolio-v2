@@ -1,176 +1,280 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, ViewTransition } from 'react';
+import { useEffect, useRef, useState, ViewTransition } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
-import LitCard from '@/components/LitCard';
+import CursorPill from '@/components/CursorPill';
+import ProjectSearch from '@/components/ProjectSearch';
 import ProjectVisual from '@/components/ProjectVisual';
 import TechBadge from '@/components/TechBadge';
-import { projects } from '@/data/projects';
+import { projects, projectsView, searchProjects } from '@/data/projects';
 
-const usesTech = (project, tech) => project.stack.includes(tech) || project.fullStack.includes(tech);
+const TURN_DURATION = 620; // même durée que .binder-leaf dans globals.css
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function ProjectCard({ project, state, activeTech, onTechSelect }) {
-  const detailHref = `/projects/${project.slug}`;
+const pageClass = 'flex flex-col overflow-hidden bg-white text-[#05050f]';
+const leftClass = `${pageClass} px-4 pt-5 pb-6 sm:px-5 lg:py-[26px] lg:pl-[26px] lg:pr-10 lg:rounded-l-[10px]`;
+const rightClass = `${pageClass} px-4 pt-7 pb-5 sm:px-5 border-t lg:border-t-0 lg:border-l border-[#d5daea] rounded-b-lg lg:rounded-none lg:pt-[30px] lg:pb-6 lg:pl-[46px] lg:pr-7`;
+
+function LeftPage({ project, isCopy = false }) {
+  if (!project) return <div className={`${leftClass} max-lg:hidden`} />;
+
+  const visual = (
+    <Link
+      href={`/projects/${project.slug}`}
+      tabIndex={-1}
+      aria-hidden="true"
+      data-visuel
+      className="relative block shrink-0 aspect-video overflow-hidden rounded-lg border border-[#d5daea]"
+    >
+      <ProjectVisual project={project} />
+    </Link>
+  );
 
   return (
-    <LitCard
-      id={`projet-${project.slug}`}
-      data-state={state}
-      className="overflow-hidden group"
-    >
-      {/* Visuel : s'agrandit vers la page détail */}
-      <ViewTransition name={`visuel-${project.slug}`} share="visuel" default="none">
-        <Link
-          href={detailHref}
-          tabIndex={-1}
-          aria-hidden="true"
-          data-visuel
-          className="relative block aspect-video overflow-hidden bg-gray-950"
-        >
-          <ProjectVisual project={project} className="transition-transform duration-500 group-hover:scale-104" />
-        </Link>
-      </ViewTransition>
-
-      <div className="p-6">
-        <h3 className="text-xl font-bold mb-3">{project.title}</h3>
-        <p className="text-gray-400 text-sm mb-6">{project.description}</p>
-
-        <div className="flex flex-wrap gap-2 mb-6">
-          {project.stack.map((tech) => (
-            <TechBadge key={tech} tech={tech} active={activeTech === tech} onSelect={onTechSelect} />
-          ))}
-        </div>
-
-        <div className="flex flex-col sm:flex-row gap-3 sm:gap-5">
-          <Link
-            href={detailHref}
-            aria-label={`Voir le détail de ${project.title}`}
-            className="group/detail flex-1 btn-primary text-center text-base font-bold !inline-flex items-center justify-center gap-1.5 whitespace-nowrap min-h-[44px]"
-          >
-            Voir le détail
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover/detail:translate-x-0.5 group-hover/detail:-translate-y-0.5" strokeWidth={2.5} />
-          </Link>
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${project.title} sur GitHub`}
-            className="group/github flex-1 px-5 py-3 border border-gray-400 text-gray-300 font-bold rounded-lg hover:border-accent hover:text-accent transition-colors duration-300 text-base inline-flex items-center justify-center gap-1.5 whitespace-nowrap min-h-[44px]"
-          >
-            GitHub
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover/github:translate-x-0.5 group-hover/github:-translate-y-0.5" strokeWidth={2.5} />
-          </a>
-        </div>
-      </div>
-    </LitCard>
+    <div className={leftClass}>
+      {isCopy ? visual : (
+        <ViewTransition key={project.slug} name={`visuel-${project.slug}`} share="visuel" default="none">{visual}</ViewTransition>
+      )}
+      <h3 className="mt-[18px] lg:mt-[22px] text-[1.35rem] lg:text-[1.65rem] leading-tight lining-nums">{project.title}</h3>
+      <p className="mt-1.5 font-semibold text-[#535b70]">{project.category}</p>
+    </div>
   );
 }
 
-// Pastille « Voir » qui suit la souris au-dessus des visuels
-function useCursorPill() {
-  const pillRef = useRef(null);
-  const [visible, setVisible] = useState(false);
+function RightPage({ project, position, total, onStep, onTechSelect, onClear }) {
+  if (!project) {
+    return (
+      <div className={`${rightClass} items-start justify-center min-h-[260px]`}>
+        <h3 className="text-[1.35rem] lg:text-[1.65rem] leading-tight">Aucun projet trouvé</h3>
+        <p className="mt-2 text-[#30364a]">Essayez un autre nom ou une autre techno.</p>
+        <button type="button" onClick={onClear} className="mt-4 min-h-[46px] px-5 py-2 rounded-lg bg-btn text-white font-bold cursor-pointer transition-colors duration-200 hover:bg-deep">
+          Effacer la recherche
+        </button>
+      </div>
+    );
+  }
 
-  const handlePointerMove = useCallback((e) => {
-    const over = e.pointerType === 'mouse' && Boolean(e.target.closest('[data-visuel]'));
-    setVisible(over);
-    if (over) pillRef.current.style.translate = `${e.clientX}px ${e.clientY}px`;
-  }, []);
-  const hide = useCallback(() => setVisible(false), []);
+  const actionClass = 'flex-1 flex items-center justify-center min-h-12 px-3 rounded-lg font-bold whitespace-nowrap transition-colors duration-200';
+  const stepClass = 'min-h-11 px-2.5 rounded-[7px] font-bold text-[#05050f] cursor-pointer enabled:hover:bg-[#e6e9f3] disabled:opacity-35 disabled:cursor-default';
 
-  useEffect(() => {
-    window.addEventListener('scroll', hide, { passive: true });
-    return () => window.removeEventListener('scroll', hide);
-  }, [hide]);
-
-  return { pillRef, visible, handlePointerMove, hide };
+  return (
+    <div className={rightClass}>
+      <h4 className="mb-1.5 text-[15px] font-sans!">Le projet</h4>
+      <p className="mb-6 text-[#30364a] leading-[1.6]">{project.description}</p>
+      {project.stack.length > 0 && (
+        <>
+          <h4 className="mb-1.5 text-[15px] font-sans!">Technologies</h4>
+          <div className="flex flex-wrap gap-2">
+            {project.stack.map((tech) => <TechBadge key={tech} tech={tech} solid onSelect={onTechSelect} />)}
+          </div>
+        </>
+      )}
+      <div className="flex gap-3 mt-6 lg:mt-auto">
+        <Link href={`/projects/${project.slug}`} aria-label={`Voir le détail de ${project.title}`} className={`${actionClass} bg-btn text-white hover:bg-deep`}>
+          Voir le détail
+        </Link>
+        {project.github && (
+          <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} sur GitHub`} className={`${actionClass} border-2 border-[#c3c9da] hover:border-btn hover:text-btn`}>
+            GitHub
+          </a>
+        )}
+      </div>
+      <div className="flex items-center justify-between mt-4 pt-3 border-t border-[#d5daea] text-[15px] font-semibold text-[#535b70]">
+        <button type="button" onClick={() => onStep(-1)} disabled={total < 2} className={stepClass}>Précédent</button>
+        <span>{position} sur {total}</span>
+        <button type="button" onClick={() => onStep(1)} disabled={total < 2} className={stepClass}>Suivant</button>
+      </div>
+    </div>
+  );
 }
 
 /**
- * techFilter : { tech } ou null. Un nouvel objet à chaque sélection relance le défilement
- * vers les projets, même si la techno est identique.
+ * Classeur des projets : un onglet par projet, une recherche et des pages qui se tournent.
+ * techFilter : { tech } ou null. Un nouvel objet à chaque sélection (À propos, Compétences)
+ * remplit la recherche et ramène au classeur.
  */
-export default function Projects({ techFilter = null, onTechFilterChange }) {
-  const { pillRef, visible, handlePointerMove, hide } = useCursorPill();
-  const activeTech = techFilter?.tech ?? null;
-  const matches = activeTech ? projects.filter((project) => usesTech(project, activeTech)) : [];
-  const isFiltering = matches.length > 0;
+export default function Projects({ techFilter = null }) {
+  // projectsView garde l'onglet et la recherche quand on revient d'une page détail
+  const [query, setQuery] = useState(projectsView.query);
+  const [openSlug, setOpenSlug] = useState(projectsView.open ?? projects[0].slug);
+  // Page en train de tourner, sur grand écran : { id, from, position, total, direction }
+  const [turn, setTurn] = useState(null);
+  const inputRef = useRef(null);
+  const tabsRef = useRef(null);
+  const binderRef = useRef(null);
+  const pagesRef = useRef(null);
 
-  const selectTech = (tech) => onTechFilterChange({ tech });
-  const clearFilter = useCallback(() => onTechFilterChange?.(null), [onTechFilterChange]);
+  const hits = searchProjects(query);
+  const current = hits.find((project) => project.slug === openSlug) ?? hits[0] ?? null;
+  const position = hits.indexOf(current) + 1;
+
+  const animate = (direction) => {
+    if (prefersReducedMotion()) return;
+    if (window.matchMedia('(min-width: 1024px)').matches) {
+      setTurn({ id: Date.now(), from: current, position, total: hits.length, direction });
+      return;
+    }
+    // Petit écran : les pages sont empilées, un simple glissement suffit
+    pagesRef.current.animate(
+      [{ transform: `translateX(${direction * 28}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
+      { duration: 260, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+    );
+  };
+
+  const openProject = (slug, direction) => {
+    if (slug === current?.slug) return;
+    animate(direction);
+    setOpenSlug(slug);
+  };
+
+  const step = (direction) => openProject(hits[(position - 1 + direction + hits.length) % hits.length].slug, direction);
+
+  const changeQuery = (nextQuery) => {
+    const nextHits = searchProjects(nextQuery);
+    const next = nextHits.find((project) => project.slug === current?.slug) ?? nextHits[0] ?? null;
+    if (next !== current) animate(1);
+    if (next) setOpenSlug(next.slug);
+    setQuery(nextQuery);
+  };
+
+  const clearSearch = () => {
+    changeQuery('');
+    inputRef.current.focus();
+  };
 
   useEffect(() => {
-    if (!techFilter) return undefined;
+    if (!turn) return undefined;
+    const timer = setTimeout(() => setTurn(null), TURN_DURATION);
+    return () => clearTimeout(timer);
+  }, [turn]);
 
-    const first = projects.find((project) => usesTech(project, techFilter.tech));
-    if (first) {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      document.getElementById(`projet-${first.slug}`)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-    }
-    // Sans projet correspondant, le message disparaît seul
-    const timer = first ? null : setTimeout(clearFilter, 2800);
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') clearFilter();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [techFilter, clearFilter]);
+  useEffect(() => {
+    projectsView.query = query;
+    projectsView.open = openSlug;
+  }, [query, openSlug]);
+
+  // Lien direct /#projet-<slug> : ouvre le bon onglet
+  useEffect(() => {
+    const slug = window.location.hash.match(/^#projet-(.+)$/)?.[1];
+    if (!slug || slug === projectsView.open || !projects.some((project) => project.slug === slug)) return;
+    setQuery('');
+    setOpenSlug(slug);
+    binderRef.current.scrollIntoView({ behavior: 'instant' });
+  }, []);
+
+  useEffect(() => {
+    if (!techFilter) return;
+    changeQuery(techFilter.tech);
+    document.getElementById('projects').scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }, [techFilter]);
+
+  // Garde l'onglet ouvert visible dans la rangée d'onglets, sans bouger la page
+  useEffect(() => {
+    const tabs = tabsRef.current;
+    const tab = tabs.querySelector('[aria-current=true]');
+    if (!tab) return;
+    tabs.scrollTo({ left: tab.offsetLeft - 20, top: tab.offsetTop - 120, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }, [current]);
+
+  const handleTabKeyDown = (e) => {
+    const direction = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!direction || hits.length < 2) return;
+    e.preventDefault();
+    step(direction);
+    const tabs = [...tabsRef.current.children];
+    tabs[(position - 1 + direction + tabs.length) % tabs.length].focus({ preventScroll: true });
+  };
+
+  const isForward = turn?.direction > 0;
+  const rightProps = { onStep: step, onTechSelect: changeQuery, onClear: clearSearch };
+  const currentRight = <RightPage project={current} position={position} total={hits.length} {...rightProps} />;
+  const oldRight = turn && <RightPage project={turn.from} position={turn.position} total={turn.total} {...rightProps} />;
+  const oldLeft = turn && <LeftPage project={turn.from} isCopy />;
 
   return (
     <section id="projects" className="py-16 md:py-24 px-6 bg-[#05050f]">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-10 md:mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold">
-            Une sélection de mes projets{' '}
-            <span className="accent-text">récents</span>
-          </h2>
+        <h2 className="mb-8 text-3xl md:text-5xl font-bold">
+          Une sélection de mes projets{' '}
+          <span className="accent-text">récents</span>
+        </h2>
+
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3.5 mb-[26px]">
+          <ProjectSearch query={query} onChange={changeQuery} count={hits.length} inputRef={inputRef} />
+          <Link
+            href={query.trim() && hits.length ? `/projects?q=${encodeURIComponent(query.trim())}` : '/projects'}
+            className="w-full md:w-auto md:ml-auto inline-flex items-center justify-center min-h-[52px] px-6 py-2 rounded-lg bg-btn text-white font-bold transition-colors duration-200 hover:bg-deep"
+          >
+            {query.trim() && hits.length
+              ? hits.length > 1 ? `Voir les ${hits.length} résultats` : 'Voir le résultat'
+              : 'Voir tous les projets'}
+          </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8" onPointerMove={handlePointerMove} onPointerLeave={hide}>
-          {projects.map((project) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              state={isFiltering ? (matches.includes(project) ? 'on' : 'off') : undefined}
-              activeTech={activeTech}
-              onTechSelect={onTechFilterChange ? selectTech : undefined}
-            />
-          ))}
-        </div>
-      </div>
+        <div
+          ref={binderRef}
+          id={current ? `projet-${current.slug}` : undefined}
+          className="flex flex-col-reverse lg:grid lg:grid-cols-[minmax(0,1fr)_224px]"
+          onClickCapture={(e) => { if (e.target.closest('a')) projectsView.from = '/'; }}
+        >
+          <div className="p-3 lg:p-4 bg-btn rounded-b-[18px] lg:rounded-r-none lg:rounded-l-[20px]">
+            <div
+              ref={pagesRef}
+              className="relative lg:grid lg:grid-cols-2 lg:h-[470px] lg:perspective-[2400px]"
+            >
+              <LeftPage project={current} />
+              {currentRight}
 
-      <div
-        ref={pillRef}
-        aria-hidden="true"
-        className={`fixed left-0 top-0 z-40 w-[84px] h-[84px] -ml-[42px] -mt-[42px] grid place-items-center rounded-full bg-[#05050f] border-2 border-white text-white font-bold pointer-events-none transition-[scale] duration-300 ${visible ? 'scale-100' : 'scale-0'}`}
-      >
-        Voir
-      </div>
+              {/* La feuille tourne autour des anneaux : ancienne page au recto, nouvelle au verso */}
+              {turn && (
+                <div key={turn.id} inert aria-hidden="true" className="contents">
+                  <div className={`absolute z-1 inset-y-0 w-1/2 grid ${isForward ? 'left-0' : 'right-0'}`}>
+                    {isForward ? oldLeft : oldRight}
+                  </div>
+                  <div className={`binder-leaf absolute z-2 inset-y-0 w-1/2 transform-3d ${isForward ? 'left-1/2 origin-left' : 'left-0 origin-right'}`} style={{ '--turn': isForward ? '-180deg' : '180deg' }}>
+                    <div className="absolute inset-0 grid backface-hidden">{isForward ? oldRight : oldLeft}</div>
+                    <div className="absolute inset-0 grid backface-hidden rotate-y-180">
+                      {isForward ? <LeftPage project={current} isCopy /> : currentRight}
+                    </div>
+                  </div>
+                </div>
+              )}
 
-      <div role="status" className="fixed z-40 inset-x-4 bottom-6 flex justify-center pointer-events-none">
-        {activeTech && (
-          <div className="animate-toast pointer-events-auto flex items-center gap-4 min-h-[60px] py-2.5 pl-5 pr-3 rounded-xl bg-white text-[#05050f] font-semibold">
-            {isFiltering ? (
-              <>
-                <span>{matches.length} projet{matches.length > 1 ? 's' : ''} avec {activeTech}</span>
-                <button
-                  type="button"
-                  onClick={clearFilter}
-                  className="shrink-0 min-h-10 px-3.5 py-1.5 rounded-lg bg-btn text-white font-bold cursor-pointer hover:bg-deep transition-colors duration-200"
-                >
-                  Tout afficher
-                </button>
-              </>
-            ) : (
-              <span className="pr-2">{activeTech} : pas encore de projet affiché ici.</span>
-            )}
+              <div aria-hidden="true" className="hidden lg:flex absolute z-3 inset-y-0 left-1/2 w-11 -translate-x-1/2 flex-col justify-evenly pointer-events-none">
+                {[0, 1, 2, 3].map((ring) => <span key={ring} className="h-3 rounded-md border-2 border-[#05050f] bg-[#c3c9da]" />)}
+              </div>
+            </div>
           </div>
-        )}
+
+          <div
+            ref={tabsRef}
+            role="group"
+            aria-label="Onglets du classeur"
+            onKeyDown={handleTabKeyDown}
+            className="relative z-1 flex items-end lg:items-stretch lg:flex-col gap-1.5 px-3 lg:px-0 lg:py-4 -mb-3 lg:mb-0 lg:-ml-4 lg:max-h-[502px] overflow-x-auto lg:overflow-x-hidden overflow-y-hidden lg:overflow-y-auto [scrollbar-width:none]"
+          >
+            {hits.map((project, i) => {
+              const isOpen = project === current;
+              return (
+                <button
+                  key={project.slug}
+                  type="button"
+                  aria-current={isOpen}
+                  onClick={() => openProject(project.slug, i + 1 > position ? 1 : -1)}
+                  className={`shrink-0 text-left text-sm leading-tight font-bold max-lg:whitespace-nowrap rounded-t-[10px] lg:rounded-tl-none lg:rounded-r-[10px] cursor-pointer -outline-offset-4! transition-[margin,background-color,color] duration-200 ${
+                    isOpen
+                      ? 'min-h-[66px] px-4 pt-1.5 pb-[18px] lg:min-h-[53px] lg:py-1.5 lg:pl-8 bg-white text-[#05050f]'
+                      : 'min-h-[46px] mb-3 px-4 py-1.5 lg:min-h-[53px] lg:mb-0 lg:ml-4 lg:mr-6 lg:hover:mr-3 bg-[#1c2236] text-[#c3c9d8] hover:bg-[#2a3250] hover:text-white'
+                  }`}
+                >
+                  {project.title}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
+      <CursorPill />
     </section>
   );
 }

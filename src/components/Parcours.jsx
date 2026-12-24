@@ -198,7 +198,8 @@ export default function Parcours({ onContactClick }) {
 
   // Les branches se remplissent au défilement ; un filtre les affiche en entier
   const draw = useCallback(() => {
-    if (!graph) return;
+    // La liste peut déjà être démontée si l'on quitte la page pendant un défilement
+    if (!graph || !listRef.current) return;
     const showAll = filter !== 'tout' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // La ligne de tracé est aux deux tiers de l'écran et descend jusqu'en bas en fin de page
     const remaining = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;

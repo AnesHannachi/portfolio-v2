@@ -97,11 +97,59 @@ function RefactoringSwarmArt() {
   );
 }
 
+function MedTranslateArt() {
+  return (
+    <>
+      <rect width="640" height="400" fill="#b9c6ff" />
+      <rect x="56" y="62" width="400" height="118" rx="24" fill="#fff" />
+      <text x="86" y="106" fontSize="17" fill="#535b70" style={label}>Français</text>
+      <text x="86" y="146" fontSize="25" fill="#05050f" style={label}>Hypertension artérielle</text>
+      <rect x="184" y="220" width="400" height="118" rx="24" fill="var(--btn)" />
+      <text x="214" y="264" fontSize="17" fill="#fff" style={label}>Anglais</text>
+      <text x="214" y="304" fontSize="25" fill="#fff" style={label}>Arterial hypertension</text>
+      <path d="M118 212v64h42m-14-16 16 16-16 16" fill="none" stroke="#05050f" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  );
+}
+
+function MedExtractionArt() {
+  return (
+    <>
+      <rect width="640" height="400" fill="var(--deep)" />
+      <rect x="196" y="44" width="248" height="312" rx="16" fill="#fff" />
+      <path d="M232 84h22m-11-11v22" stroke="var(--btn)" strokeWidth="8" strokeLinecap="round" />
+      {[96, 176, 150, 176, 120, 164].map((width, i) => (
+        <rect key={i} x={i ? 232 : 280} y={i ? 98 + i * 36 : 78} width={width} height="12" rx="6" fill={i === 2 || i === 3 ? 'var(--btn)' : '#c3c9da'} />
+      ))}
+      <path d="M150 84V32h52M490 84V32h-52M150 316v52h52M490 316v52h-52" fill="none" stroke="#b9c6ff" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M130 224h380" stroke="#05050f" strokeWidth="6" strokeLinecap="round" />
+    </>
+  );
+}
+
+function DataHackArt() {
+  return (
+    <>
+      <rect width="640" height="400" fill="var(--btn)" />
+      <rect x="76" y="58" width="488" height="360" rx="18" fill="#fff" />
+      <path d="M76 76a18 18 0 0 1 18-18h452a18 18 0 0 1 18 18v28H76z" fill="#05050f" />
+      {[102, 124, 146].map((x) => <circle key={x} cx={x} cy="81" r="6" fill="#b9c6ff" />)}
+      <text x="320" y="216" textAnchor="middle" fontSize="54" fill="#05050f" style={label}>DataHack 2</text>
+      <rect x="200" y="244" width="240" height="11" rx="5" fill="#c3c9da" />
+      <rect x="244" y="282" width="152" height="46" rx="10" fill="var(--btn)" />
+      <rect x="282" y="300" width="76" height="10" rx="5" fill="#fff" />
+    </>
+  );
+}
+
 const illustrations = {
   'esiflow': EsiflowArt,
   'esi-grade': EsiGradeArt,
   'cse-bots': CseBotsArt,
   'refactoring-swarm': RefactoringSwarmArt,
+  'medtranslate-nlp': MedTranslateArt,
+  'medextraction-ocr': MedExtractionArt,
+  'datahack-2': DataHackArt,
 };
 
 export default function ProjectVisual({ project, className = '' }) {

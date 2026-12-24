@@ -162,25 +162,16 @@ h1, h2, h3, h4, h5, h6, .font-display {
 
 .lit {
   position: relative;
-  transition: --lit-radius 0.3s ease, opacity 0.35s ease;
+  transition: --lit-radius 0.3s ease;
 }
 
 .lit:hover {
   --lit-radius: 170px;
 }
 
-/* Les cartes projet s'arrêtent sous la navbar */
+/* Le classeur et les cartes projet s'arrêtent sous la navbar */
 [id^='projet-'] {
   scroll-margin-top: 100px;
-}
-
-/* Filtre par techno (voir Projects.jsx) */
-.lit[data-state='on'] {
-  --lit-radius: 1500px;
-}
-
-.lit[data-state='off'] {
-  opacity: 0.28;
 }
 
 .lit::after {
@@ -193,14 +184,15 @@ h1, h2, h3, h4, h5, h6, .font-display {
   clip-path: circle(var(--lit-radius) at var(--mx, 50%) var(--my, 50%));
 }
 
-/* ── Projets : message de filtre et transition vers la page détail ── */
-@keyframes toast-in {
-  from { transform: translateY(150%); }
+/* ── Projets : pages du classeur et transition vers la page détail ── */
+@keyframes leaf-turn {
+  to { transform: rotateY(var(--turn)); }
 }
 
-.animate-toast {
-  animation: toast-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+.binder-leaf {
+  animation: leaf-turn 0.62s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
 }
+
 
 ::view-transition-group(.visuel) {
   animation-duration: 0.45s;

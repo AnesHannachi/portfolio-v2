@@ -20,7 +20,7 @@ export default function Home() {
       <Navbar onContactClick={() => setIsContactOpen(true)} />
       <Hero onContactClick={() => setIsContactOpen(true)} />
       <About onContactClick={() => setIsContactOpen(true)} onTechSelect={selectTech} />
-      <Projects techFilter={techFilter} onTechFilterChange={setTechFilter} />
+      <Projects techFilter={techFilter} />
       <Skills onTechSelect={selectTech} />
       <Parcours onContactClick={() => setIsContactOpen(true)} />
       <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />

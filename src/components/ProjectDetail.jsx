@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react';
 import ProjectVisual from '@/components/ProjectVisual';
 import TechBadge from '@/components/TechBadge';
-import { getProject } from '@/data/projects';
+import { getProject, projectsView } from '@/data/projects';
 
 function SectionTitle({ children }) {
   return (
@@ -31,6 +31,8 @@ const zoomableClass =
 export default function ProjectDetail({ slug }) {
   const project = getProject(slug);
   const dialogRef = useRef(null);
+  // Retour au classeur, ou à la page « Tous les projets » si l'on en vient
+  const [backHref] = useState(() => `${projectsView.from}#projet-${slug}`);
   // null : fermé, 'main' : visuel principal, sinon chemin de l'aperçu
   const [zoomed, setZoomed] = useState(null);
 
@@ -52,7 +54,7 @@ export default function ProjectDetail({ slug }) {
     <main className="min-h-screen bg-[#05050f] text-white">
       <div className="min-h-screen py-16 md:py-28 px-4 sm:px-6 md:px-8">
         <div className="max-w-6xl mx-auto">
-          <BackLink href={`/#projet-${project.slug}`} className="mb-4 md:mb-6" />
+          <BackLink href={backHref} className="mb-4 md:mb-6" />
 
           {/* Visuel principal */}
           <div className="mb-8 md:mb-12">
@@ -69,8 +71,12 @@ export default function ProjectDetail({ slug }) {
 
             <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-[#e2e8f0] mb-4 leading-tight break-words">{project.title}</h1>
             <div className="flex flex-wrap gap-2.5 sm:gap-3 mb-6">
-              <span className="px-3 py-1 rounded-full text-xs sm:text-sm bg-white/5 border border-white/10 text-gray-300">{project.role}</span>
-              <span className="px-3 py-1 rounded-full text-xs sm:text-sm border border-accent text-accent">{project.type}</span>
+              {project.role && (
+                <span className="px-3 py-1 rounded-full text-xs sm:text-sm bg-white/5 border border-white/10 text-gray-300">{project.role}</span>
+              )}
+              {project.type && (
+                <span className="px-3 py-1 rounded-full text-xs sm:text-sm border border-accent text-accent">{project.type}</span>
+              )}
             </div>
           </div>
 
@@ -81,29 +87,35 @@ export default function ProjectDetail({ slug }) {
                 <p className="text-gray-400 leading-relaxed text-base md:text-lg">{project.fullDescription}</p>
               </section>
 
-              <section>
-                <SectionTitle>Mon rôle</SectionTitle>
-                <p className="text-gray-400 leading-relaxed text-base md:text-lg">{project.myRole}</p>
-              </section>
+              {project.myRole && (
+                <section>
+                  <SectionTitle>Mon rôle</SectionTitle>
+                  <p className="text-gray-400 leading-relaxed text-base md:text-lg">{project.myRole}</p>
+                </section>
+              )}
 
-              <section>
-                <SectionTitle>Stack technique</SectionTitle>
-                <div className="flex flex-wrap gap-2.5 sm:gap-3">
-                  {project.fullStack.map((tech) => <TechBadge key={tech} tech={tech} />)}
-                </div>
-              </section>
+              {project.fullStack.length > 0 && (
+                <section>
+                  <SectionTitle>Stack technique</SectionTitle>
+                  <div className="flex flex-wrap gap-2.5 sm:gap-3">
+                    {project.fullStack.map((tech) => <TechBadge key={tech} tech={tech} />)}
+                  </div>
+                </section>
+              )}
 
-              <section>
-                <SectionTitle>Résultats &amp; impact</SectionTitle>
-                <ul className="space-y-3">
-                  {project.impact.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-gray-400 text-sm md:text-base">
-                      <Check className="w-4 h-4 mt-1 shrink-0 text-accent" strokeWidth={3} aria-hidden="true" />
-                      <span className="leading-relaxed">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+              {project.impact.length > 0 && (
+                <section>
+                  <SectionTitle>Résultats &amp; impact</SectionTitle>
+                  <ul className="space-y-3">
+                    {project.impact.map((item) => (
+                      <li key={item} className="flex items-start gap-3 text-gray-400 text-sm md:text-base">
+                        <Check className="w-4 h-4 mt-1 shrink-0 text-accent" strokeWidth={3} aria-hidden="true" />
+                        <span className="leading-relaxed">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
 
               {/* La galerie apparaît dès que project.previews contient des images */}
               {project.previews.length > 0 && (
@@ -129,32 +141,38 @@ export default function ProjectDetail({ slug }) {
             {/* Résumé */}
             <aside className="md:col-span-1">
               <div className="glass rounded-lg p-6 sticky top-24 space-y-6">
-                <div>
-                  <h3 className="text-sm font-bold text-gray-400 mb-3">Lien du projet</h3>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group btn-primary w-full !inline-flex items-center justify-center gap-1.5 text-base font-bold min-h-[44px]"
-                  >
-                    Voir sur GitHub
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2.5} />
-                  </a>
-                </div>
-                <div className="pt-6 border-t border-[#1e1e3f]">
-                  <h3 className="text-sm font-bold text-gray-400 mb-3">Type</h3>
-                  <p className="text-[#e2e8f0]">{project.type}</p>
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-gray-400 mb-3">Rôle</h3>
-                  <p className="text-[#e2e8f0] text-sm">{project.role}</p>
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-gray-400 mb-3">Technologies</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {project.fullStack.map((tech) => <TechBadge key={tech} tech={tech} />)}
+                {project.github && (
+                  <div>
+                    <h3 className="text-sm font-bold text-gray-400 mb-3">Lien du projet</h3>
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group btn-primary w-full !inline-flex items-center justify-center gap-1.5 text-base font-bold min-h-[44px]"
+                    >
+                      Voir sur GitHub
+                      <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2.5} />
+                    </a>
                   </div>
+                )}
+                <div className={project.github ? 'pt-6 border-t border-[#1e1e3f]' : ''}>
+                  <h3 className="text-sm font-bold text-gray-400 mb-3">{project.type ? 'Type' : 'Catégorie'}</h3>
+                  <p className="text-[#e2e8f0]">{project.type ?? project.category}</p>
                 </div>
+                {project.role && (
+                  <div>
+                    <h3 className="text-sm font-bold text-gray-400 mb-3">Rôle</h3>
+                    <p className="text-[#e2e8f0] text-sm">{project.role}</p>
+                  </div>
+                )}
+                {project.fullStack.length > 0 && (
+                  <div>
+                    <h3 className="text-sm font-bold text-gray-400 mb-3">Technologies</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {project.fullStack.map((tech) => <TechBadge key={tech} tech={tech} />)}
+                    </div>
+                  </div>
+                )}
               </div>
             </aside>
           </div>

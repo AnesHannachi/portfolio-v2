@@ -1,4 +1,5 @@
-// Source unique des projets : cartes (Projects.jsx) et pages détail (ProjectDetail.jsx).
+// Source unique des projets : classeur (Projects.jsx), page « Tous les projets » (AllProjects.jsx)
+// et pages détail (ProjectDetail.jsx). Un champ null ou vide est simplement masqué sur le site.
 //
 // Pour ajouter les photos d'un projet :
 //   1. déposer les fichiers dans public/projects/
@@ -11,6 +12,7 @@ export const projects = [
     slug: 'esiflow',
     title: 'ESIFLOW',
     role: 'UI/UX Designer & Développeur Front-End',
+    category: 'Web',
     type: "Projet d'équipe",
     description: "Plateforme web pour optimiser la gestion des équipements et des opérations de maintenance à l'ESI.",
     fullDescription: "ESIFLOW est une plateforme web développée pour centraliser et simplifier la gestion des équipements et des opérations de maintenance au sein de l'école. Elle permet aux administrateurs de suivre l'état des équipements, de planifier les maintenances et d'améliorer les workflows organisationnels.",
@@ -22,7 +24,7 @@ export const projects = [
       "Amélioration de 30% de l'efficacité des workflows de maintenance",
       'Tableau de bord en temps réel pour le suivi des équipements',
     ],
-    github: 'https://github.com/AnesHannachi',
+    github: 'https://github.com/AnesHannachi/esi_flow_front',
     image: null,
     previews: [],
   },
@@ -30,6 +32,7 @@ export const projects = [
     slug: 'esi-grade',
     title: 'ESI GRADE',
     role: 'Développeur Full-Stack (solo)',
+    category: 'Web',
     type: 'Projet personnel',
     description: 'Plateforme permettant aux étudiants ESI de calculer leurs moyennes et suivre leur progression via un dashboard avancé.',
     fullDescription: 'ESI GRADE est une application complète permettant aux étudiants de gérer leurs notes académiques. Elle offre un système de calcul automatisé des moyennes, un historique détaillé et des visualisations graphiques pour suivre la progression académique.',
@@ -41,7 +44,7 @@ export const projects = [
       'Calcul automatisé des moyennes avec précision',
       'Dashboard personnalisé pour chaque étudiant',
     ],
-    github: 'https://github.com/AnesHannachi',
+    github: 'https://github.com/AnesHannachi/esi-grade',
     image: null,
     previews: [],
   },
@@ -49,6 +52,7 @@ export const projects = [
     slug: 'cse-bots',
     title: 'CSE EVENTS BOTS',
     role: 'Développeur (solo)',
+    category: 'IA & bots',
     type: 'Projet personnel',
     description: 'Chatbots pour les événements du CSE (DataHack, InnovDigitale, CCC) pour guider les participants et automatiser les flux de travail.',
     fullDescription: 'Ensemble de chatbots intelligents développés pour automatiser la gestion des événements du Club Scientifique. Ces bots guident les participants, répondent aux questions fréquentes et collectent les inscriptions.',
@@ -68,6 +72,7 @@ export const projects = [
     slug: 'refactoring-swarm',
     title: 'THE REFACTORING SWARM',
     role: 'Développeur des fonctions agents',
+    category: 'IA & bots',
     type: 'Projet académique',
     description: 'Architecture multi-agents IA basée sur des LLMs capable de réparer et maintenir du code de manière autonome.',
     fullDescription: 'The Refactoring Swarm est un système innovant utilisant une architecture multi-agents IA. Chaque agent spécialisé (analyseur, refactoriseur, testeur) travaille ensemble pour améliorer et maintenir du code source de manière autonome.',
@@ -79,10 +84,77 @@ export const projects = [
       'Analyse et refactorisation automatisée de 1000+ lignes de code',
       'Démonstration réussie lors de présentations académiques',
     ],
-    github: 'https://github.com/AnesHannachi',
+    github: 'https://github.com/AnesHannachi/refactoring-swarm-equipe-19',
+    image: null,
+    previews: [],
+  },
+  {
+    slug: 'medtranslate-nlp',
+    title: 'MEDTRANSLATE NLP',
+    role: null,
+    category: 'IA & bots',
+    type: null,
+    description: 'Microservice de traduction médicale en Python et FastAPI, qui préserve les dosages, les dates et les termes médicaux.',
+    fullDescription: "MedTranslate est un microservice de traduction médicale intégré à une application mobile de santé, qui permet le partage sécurisé de dossiers via QR Code. Il s'appuie sur le modèle NLLB-200 pour traduire du texte, des données structurées et des profils médicaux, sans modifier les dosages, les dates ni les codes ICD-10.",
+    myRole: null,
+    stack: ['Python', 'FastAPI', 'NLLB-200'],
+    fullStack: ['Python', 'FastAPI', 'NLLB-200', 'Transformers', 'Pytest'],
+    impact: [],
+    github: 'https://github.com/AnesHannachi/medtranslate-service-NLP',
+    image: null,
+    previews: [],
+  },
+  {
+    slug: 'medextraction-ocr',
+    title: 'MEDEXTRACTION OCR',
+    role: null,
+    category: 'IA & bots',
+    type: null,
+    description: "Projet d'OCR qui extrait le texte de documents médicaux scannés.",
+    fullDescription: "MedExtraction est un projet d'OCR (reconnaissance de caractères) qui extrait le texte de documents médicaux scannés.",
+    myRole: null,
+    stack: [],
+    fullStack: [],
+    impact: [],
+    github: null,
+    image: null,
+    previews: [],
+  },
+  {
+    slug: 'datahack-2',
+    title: 'DATAHACK 2',
+    role: 'Développeur Front-End',
+    category: 'Web',
+    type: "Projet d'équipe",
+    description: "Participation à la création du site web de DataHack 2, un événement du Club Scientifique de l'ESI (CSE).",
+    fullDescription: "Site web de DataHack 2, un événement organisé par le Club Scientifique de l'ESI (CSE). Il présente l'événement, les ateliers, les mentors, le programme et les partenaires, avec une FAQ et un formulaire d'inscription en plusieurs étapes.",
+    myRole: "Au sein de l'équipe du club, j'ai développé l'écran de confirmation d'inscription, affiché au participant à la fin du formulaire.",
+    stack: ['Next.js', 'React.js', 'Tailwind CSS'],
+    fullStack: ['Next.js', 'React.js', 'Tailwind CSS', 'JavaScript'],
+    impact: [],
+    github: 'https://github.com/ScientificClubofESI/datahack_2.0-website',
     image: null,
     previews: [],
   },
 ];
 
 export const getProject = (slug) => projects.find((project) => project.slug === slug);
+
+// Vue à retrouver en revenant d'une page détail (en mémoire, remise à zéro au rechargement)
+export const projectsView = { from: '/', open: null, query: '' };
+
+const normalize = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const toWords = (text) => normalize(text).split(/[^a-z0-9]+/).filter(Boolean);
+
+// Chaque mot cherché doit apparaître dans le titre, ou commencer un mot des autres champs
+// (sinon « git » trouverait « InnovDigitale »).
+export function searchProjects(query) {
+  const terms = toWords(query);
+  if (!terms.length) return query.trim() ? [] : projects;
+
+  return projects.filter((project) => {
+    const title = normalize(project.title);
+    const words = toWords([project.category, project.type, project.description, ...project.stack, ...project.fullStack].filter(Boolean).join(' '));
+    return terms.every((term) => title.includes(term) || words.some((word) => word.startsWith(term)));
+  });
+}

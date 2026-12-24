@@ -7,6 +7,9 @@ import {
   SiLangchain,
   SiLanggraph,
   SiJavascript,
+  SiFastapi,
+  SiHuggingface,
+  SiPytest,
 } from 'react-icons/si';
 import { TbApi } from 'react-icons/tb';
 
@@ -22,6 +25,9 @@ const techIcons = {
   'JavaScript':   { icon: SiJavascript,  color: '#F7DF1E' },
   'LangChain':    { icon: SiLangchain,   color: '#ffffff' },
   'LangGraph':    { icon: SiLanggraph,   color: '#ffffff' },
+  'FastAPI':      { icon: SiFastapi,     color: '#00A393' },
+  'Transformers': { icon: SiHuggingface, color: '#FFD21E' },
+  'Pytest':       { icon: SiPytest,      color: '#0A9EDC' },
   'LLM APIs':     { icon: TbApi,         color: '#F97316' },
   'APIs':         { icon: TbApi,         color: '#F97316' },
   'Discord API':  { icon: TbApi,         color: '#5865F2' },
@@ -32,11 +38,11 @@ const techIcons = {
   'API REST':     { icon: TbApi,         color: '#F97316' },
 };
 
-// Avec onSelect, le badge devient un bouton qui filtre les projets
-export default function TechBadge({ tech, active = false, onSelect }) {
+// Avec onSelect, le badge devient un bouton qui cherche les projets liés ; solid : fond plein, pour les pages blanches
+export default function TechBadge({ tech, solid = false, onSelect }) {
   const { icon: Icon, color } = techIcons[tech] ?? {};
-  const className = `flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border text-xs font-medium whitespace-nowrap transition-colors duration-200 ${
-    active ? 'border-accent text-white' : 'border-white/10 text-gray-300'
+  const className = `flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap transition-colors duration-200 ${
+    solid ? 'bg-[#12121d] border-[#12121d] text-[#e2e8f0]' : 'bg-white/5 border-white/10 text-gray-300'
   }`;
   const content = (
     <>
