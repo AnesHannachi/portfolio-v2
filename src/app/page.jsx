@@ -16,7 +16,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#05050f] text-white">
       <Navbar onContactClick={() => setIsContactOpen(true)} />
-      <Hero />
+      <Hero onContactClick={() => setIsContactOpen(true)} />
       <About onContactClick={() => setIsContactOpen(true)} />
       <Projects />
       <Skills />

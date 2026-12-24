@@ -148,3 +148,125 @@ h1, h2, h3, h4, h5, h6, .font-display {
 .animate-scroll-right:hover {
   animation-play-state: paused;
 } */
+
+/* ── Carte : contour qui s'allume sous le curseur (voir LitCard.jsx) ── */
+@property --lit-radius {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+.lit {
+  position: relative;
+  transition: --lit-radius 0.3s ease;
+}
+
+.lit:hover {
+  --lit-radius: 170px;
+}
+
+.lit::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--accent);
+  border-radius: inherit;
+  pointer-events: none;
+  clip-path: circle(var(--lit-radius) at var(--mx, 50%) var(--my, 50%));
+}
+
+/* ── Accueil : titre et portrait redimensionnable ── */
+@keyframes word-in {
+  from { transform: translateY(0.5em); opacity: 0; }
+}
+
+.animate-word {
+  display: inline-block;
+  animation: word-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.portrait-box {
+  width: min(78%, 330px);
+  min-width: 230px;
+  aspect-ratio: 1 / 1.24;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+@media (min-width: 901px) {
+  .portrait-box {
+    width: min(100%, 390px, calc((100svh - 270px) / 1.24));
+  }
+}
+
+.portrait-frame {
+  position: relative;
+  width: calc(var(--zoom, 0.88) * 100%);
+  aspect-ratio: 1 / 1.24;
+  container-type: inline-size;
+  border: 2px solid var(--accent);
+}
+
+.portrait-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 0 0 50cqw 50cqw;
+}
+
+.portrait-clip img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 104%;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 612 / 408;
+  transform: translateX(-49%);
+  translate: var(--px, 0) var(--py, 0);
+  transition: translate 0.35s ease-out;
+}
+
+.portrait-handle,
+.portrait-grip {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+  border: 2px solid var(--accent);
+}
+
+.portrait-grip {
+  right: -11px;
+  bottom: -11px;
+  width: 20px;
+  height: 20px;
+  cursor: nwse-resize;
+  touch-action: none;
+  transition: background-color 0.2s ease;
+}
+
+.portrait-grip::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+}
+
+.portrait-grip:hover,
+.portrait-grip:active {
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

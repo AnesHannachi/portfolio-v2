@@ -1,100 +1,283 @@
 'use client';
 
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 
-export default function Hero() {
+const titleLines = [
+  { words: ['Transformer', 'les', 'idées', 'en'], accent: false },
+  { words: ['Expériences', 'Utilisateur.'], accent: true },
+];
+
+// accent : textes et traits / btn : aplats sous texte blanc / deep : survol
+const palettes = [
+  { name: 'Bleu', accent: '#3B82F6', btn: '#2563EB', deep: '#1D4ED8' },
+  { name: 'Orange', accent: '#FB923C', btn: '#C2410C', deep: '#9A3412' },
+  { name: 'Vert', accent: '#34D399', btn: '#047857', deep: '#065F46' },
+  { name: 'Rose', accent: '#F472B6', btn: '#BE185D', deep: '#9D174D' },
+];
+
+const MIN_ZOOM = 0.6;
+const MAX_ZOOM = 1;
+const DOT_GAP = 34;
+const DOT_RADIUS = 190;
+
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Grille de points : ceux proches du curseur grossissent et prennent la couleur d'accent
+function DotGrid({ sectionRef }) {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const section = sectionRef.current;
+    const ctx = canvas.getContext('2d');
+    let pointer = null;
+    let last = null;
+    let power = 0;
+    let frame = 0;
+
+    const draw = () => {
+      frame = 0;
+      const width = section.clientWidth;
+      const height = section.clientHeight;
+      const ratio = window.devicePixelRatio || 1;
+      if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+      }
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+      const target = pointer ? 1 : 0;
+      power += (target - power) * 0.14;
+
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+      for (let y = 18; y < height; y += DOT_GAP) {
+        for (let x = 18; x < width; x += DOT_GAP) {
+          const near = last ? Math.max(0, 1 - Math.hypot(x - last.x, y - last.y) / DOT_RADIUS) * power : 0;
+          ctx.fillStyle = near > 0.03 ? accent : '#1a1d33';
+          ctx.beginPath();
+          ctx.arc(x, y, 1.3 + near * 4.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      if (Math.abs(target - power) > 0.01) requestDraw();
+    };
+    const requestDraw = () => {
+      if (!frame) frame = requestAnimationFrame(draw);
+    };
+    const handleMove = (e) => {
+      const rect = section.getBoundingClientRect();
+      pointer = last = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      requestDraw();
+    };
+    const handleLeave = () => {
+      pointer = null;
+      requestDraw();
+    };
+
+    const observer = new ResizeObserver(requestDraw);
+    observer.observe(section);
+    if (!prefersReducedMotion()) {
+      section.addEventListener('pointermove', handleMove);
+      section.addEventListener('pointerleave', handleLeave);
+    }
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      section.removeEventListener('pointermove', handleMove);
+      section.removeEventListener('pointerleave', handleLeave);
+    };
+  }, [sectionRef]);
+
+  return <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none" />;
+}
+
+// Portrait présenté comme dans un outil de design : coin à tirer et taille en direct
+function Portrait() {
+  const boxRef = useRef(null);
+  const frameRef = useRef(null);
+  const dragRef = useRef(null);
+  const [zoom, setZoom] = useState(0.88);
+  const [size, setSize] = useState(null);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    const observer = new ResizeObserver(() => {
+      setSize({ width: frame.offsetWidth, height: frame.offsetHeight });
+    });
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
+
+  const applyZoom = (value) => setZoom(Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, value)));
+
+  const handlePointerDown = (e) => {
+    e.preventDefault();
+    e.currentTarget.focus({ preventScroll: true });
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragRef.current = { x: e.clientX, zoom };
+  };
+  const handlePointerMove = (e) => {
+    const drag = dragRef.current;
+    if (drag) applyZoom(drag.zoom + ((e.clientX - drag.x) * 2) / boxRef.current.offsetWidth);
+  };
+  const handlePointerEnd = () => {
+    dragRef.current = null;
+  };
+  const handleKeyDown = (e) => {
+    const step = { ArrowRight: 0.04, ArrowUp: 0.04, ArrowLeft: -0.04, ArrowDown: -0.04 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    applyZoom(zoom + step);
+  };
+
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center px-6 pt-24 pb-14 sm:py-20 overflow-hidden bg-[#05050f]">
-      {/* Ambient light blobs */}
-      <div
-        className="absolute top-0 -left-40 w-96 h-96 rounded-full pointer-events-none opacity-35"
-        style={{
-          background: 'radial-gradient(circle, #3b0dab 0%, transparent 60%)',
-        }}
-      />
-      <div
-        className="absolute top-20 -right-32 w-80 h-80 rounded-full pointer-events-none opacity-25"
-        style={{
-          background: 'radial-gradient(circle, #1a3adb 0%, transparent 60%)',
-        }}
-      />
-      <div
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full pointer-events-none opacity-20"
-        style={{
-          background: 'radial-gradient(circle, #6b21a8 0%, transparent 60%)',
-        }}
-      />
+    <div ref={boxRef} className="portrait-box">
+      <div ref={frameRef} className="portrait-frame" style={{ '--zoom': zoom }}>
+        <span aria-hidden="true" className="absolute -left-0.5 bottom-[calc(100%+8px)] text-sm font-semibold text-accent">
+          portrait
+        </span>
+        <div className="absolute left-0 bottom-0 w-full aspect-square rounded-full bg-btn transition-colors duration-300" />
+        <div className="portrait-clip">
+          <Image src="/aneshannachi.png" alt="Anes Hannachi, souriant, bras croisés" width={612} height={408} priority />
+        </div>
+        <span className="portrait-handle -left-[7px] -top-[7px]" />
+        <span className="portrait-handle -right-[7px] -top-[7px]" />
+        <span className="portrait-handle -left-[7px] -bottom-[7px]" />
+        <div
+          role="slider"
+          tabIndex={0}
+          aria-label="Taille du portrait"
+          aria-valuemin={MIN_ZOOM * 100}
+          aria-valuemax={MAX_ZOOM * 100}
+          aria-valuenow={Math.round(zoom * 100)}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerEnd}
+          onPointerCancel={handlePointerEnd}
+          onKeyDown={handleKeyDown}
+          className="portrait-grip"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute left-1/2 -translate-x-1/2 top-[calc(100%+10px)] px-2.5 py-px rounded-[5px] bg-btn text-white text-[13px] font-bold whitespace-nowrap tabular-nums"
+        >
+          {size ? `${size.width} × ${size.height}` : '\u00a0'}
+        </span>
+      </div>
+    </div>
+  );
+}
 
-      <div className="max-w-6xl mx-auto w-full relative z-10">
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-          {/* Left: Text */}
-          <div>
-            {/* Label */}
-            <p className="text-xs sm:text-sm font-mono text-gray-400 mb-4 md:mb-6 mt-8 sm:mt-12 md:mt-20">
-              // Développeur Web basé en Algérie
-            </p>
+function ColorPicker() {
+  const [selected, setSelected] = useState(palettes[0].name);
 
-            {/* Main Heading */}
-            
-            <h1 className="text-3xl sm:text-4xl md:text-6xl leading-tight mb-6 md:mb-8">
-              <span className="accent-text font-bold">
-                Transformer les idées en<br className="hidden sm:inline" />{' '}
-                Expériences Utilisateur.
+  // La couleur reste active quand on revient d'une autre page
+  useEffect(() => {
+    const current = document.documentElement.style.getPropertyValue('--accent').trim();
+    const palette = palettes.find((p) => p.accent === current);
+    if (palette) setSelected(palette.name);
+  }, []);
+
+  const applyPalette = ({ name, accent, btn, deep }) => {
+    const root = document.documentElement.style;
+    root.setProperty('--accent', accent);
+    root.setProperty('--btn', btn);
+    root.setProperty('--deep', deep);
+    setSelected(name);
+  };
+
+  return (
+    <div
+      role="group"
+      aria-label="Couleur du site"
+      className="flex items-center gap-1 py-1.5 pr-2.5 pl-3.5 sm:pl-[18px] rounded-xl bg-[#12121d] border border-white/10 text-[15px] font-semibold"
+    >
+      <span className="mr-2">Changez la couleur</span>
+      {palettes.map((palette) => (
+        <button
+          key={palette.name}
+          type="button"
+          aria-label={palette.name}
+          aria-pressed={selected === palette.name}
+          onClick={() => applyPalette(palette)}
+          className="group w-10 h-10 grid place-items-center rounded-full cursor-pointer"
+        >
+          <span
+            className="block w-[22px] h-[22px] rounded-full transition-transform duration-200 group-hover:scale-120 group-aria-pressed:outline-2 group-aria-pressed:outline-offset-3 group-aria-pressed:outline-white"
+            style={{ backgroundColor: palette.accent }}
+          />
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default function Hero({ onContactClick }) {
+  const sectionRef = useRef(null);
+
+  // La photo suit légèrement le curseur
+  const handlePointerMove = useCallback((e) => {
+    if (prefersReducedMotion()) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--px', `${((e.clientX - rect.left) / rect.width - 0.5) * 18}px`);
+    e.currentTarget.style.setProperty('--py', `${((e.clientY - rect.top) / rect.height) * 8}px`);
+  }, []);
+
+  let wordIndex = 0;
+
+  return (
+    <section
+      id="hero"
+      ref={sectionRef}
+      onPointerMove={handlePointerMove}
+      className="relative px-6 overflow-hidden bg-[#05050f]"
+    >
+      <DotGrid sectionRef={sectionRef} />
+
+      <div className="relative z-10 max-w-6xl mx-auto w-full grid min-[901px]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-14 min-[901px]:gap-10 items-center min-[901px]:min-h-svh pt-[120px] pb-14 min-[901px]:pt-[100px] min-[901px]:pb-12">
+        {/* Texte */}
+        <div>
+          <p className="text-sm font-mono text-gray-400">{'// Développeur Web basé en Algérie'}</p>
+
+          <h1 className="mt-5 mb-6 text-[clamp(1.9rem,9vw,4rem)] min-[901px]:text-[clamp(2.1rem,5.3vw,4.6rem)] leading-[1.08]">
+            {titleLines.map((line) => (
+              <span key={line.words[0]} className={`block ${line.accent ? 'accent-text' : ''}`}>
+                {line.words.map((word) => (
+                  <span key={word}>
+                    <span className="animate-word" style={{ animationDelay: `${wordIndex++ * 70}ms` }}>
+                      {word}
+                    </span>{' '}
+                  </span>
+                ))}
               </span>
-            </h1>
+            ))}
+          </h1>
 
-            {/* Subtext */}
-            <p className="text-base md:text-lg text-gray-300 mb-8 md:mb-10 leading-relaxed max-w-md">
-              Salut, je suis Anes Hannachi, étudiant ingénieur à l&apos;ESI et développeur web passionné par le front-end et l&apos;UI/UX.
-            </p>
+          <p className="max-w-[33em] text-lg leading-[1.65] text-gray-300">
+            Salut, je suis Anes Hannachi, étudiant ingénieur à l&apos;ESI et développeur web passionné par le front-end et l&apos;UI/UX.
+          </p>
 
-            {/* CTA Button */}
-            <a href="#projects" className="group btn-primary min-h-[44px] text-base sm:text-lg font-bold px-7 py-3.5 inline-flex items-center justify-center">
-              <span className="inline-flex items-center justify-center w-0 opacity-0 -translate-x-2 group-hover:w-6 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 overflow-hidden">
-                <ArrowUpRight className="w-5 h-5" strokeWidth={2.5} />
-              </span>
-              <span>Voir mes projets</span>
-              <span className="inline-flex items-center justify-center w-6 opacity-100 translate-x-0 group-hover:w-0 group-hover:opacity-0 group-hover:translate-x-2 transition-all duration-300 overflow-hidden">
-                <ArrowUpRight className="w-5 h-5" strokeWidth={2.5} />
-              </span>
+          <div className="flex flex-col min-[421px]:flex-row flex-wrap gap-3 mt-[34px]">
+            <a href="#projects" className="group btn-primary !inline-flex items-center justify-center gap-2.5 min-h-[52px] !text-[1.05rem]">
+              Voir mes projets
+              <ArrowDown className="w-5 h-5 transition-transform duration-300 group-hover:translate-y-1" strokeWidth={2.5} />
             </a>
+            <button
+              type="button"
+              onClick={onContactClick}
+              className="min-h-[52px] px-[26px] py-3 rounded-lg border-2 border-gray-600 text-[1.05rem] font-bold cursor-pointer transition-colors duration-200 hover:border-accent hover:text-accent"
+            >
+              Me contacter
+            </button>
           </div>
+        </div>
 
-          {/* Right: Photo Card */}
-          <div className="flex justify-center md:justify-end">
-            <div className="relative">
-              {/* Glow ring */}
-              <div
-                className="absolute rounded-full pointer-events-none animate-pulse-glow"
-                style={{
-                  background: 'radial-gradient(circle, rgba(59, 130, 246, 0.35) 0%, transparent 70%)',
-                  width: '140%',
-                  height: '140%',
-                  left: '-20%',
-                  top: '-20%',
-                  zIndex: -1,
-                }}
-              />
-              {/* Photo card with Pop-out & Float Effect */}
-              <div className="relative w-48 h-52 md:w-64 md:h-72 flex items-end justify-center animate-float">
-                {/* The Circle Background & Border */}
-                <div className="absolute bottom-0 w-48 h-48 md:w-64 md:h-64 rounded-full border-2 border-blue-500 bg-gray-900/80 backdrop-blur-sm shadow-[0_0_50px_rgba(59,130,246,0.15)] hover:border-purple-500 transition-colors duration-500" />
-
-                {/* The Image (pops out at the top, clipped at the bottom) */}
-                <div className="relative w-48 h-52 md:w-64 md:h-72 overflow-hidden rounded-b-full flex items-end justify-center">
-                  <Image
-                    src="/aneshannachi.png"
-                    alt="Anes Hannachi"
-                    width={256}
-                    height={288}
-                    className="object-cover object-top w-full h-full transform scale-110 transition-all duration-300 hover: origin-bottom filter drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)]"
-                    priority
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
+        {/* Portrait + couleur du site */}
+        <div className="flex flex-col items-center gap-11">
+          <Portrait />
+          <ColorPicker />
         </div>
       </div>
     </section>
