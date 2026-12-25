@@ -17,8 +17,30 @@
   --font-sans: var(--font-nunito), 'Nunito', sans-serif;
 }
 
+/* Grands écrans : au-delà de 1920px, tout le site grandit en douceur (20px à 2560px, 28px à 3840px).
+   Les tailles des composants sont en rem : elles suivent. */
 html {
   scroll-behavior: smooth;
+  font-size: calc(100% + clamp(0px, (100vw - 1920px) * 0.00625, 14px));
+}
+
+/* ── Mise en page souple : même largeur et mêmes bords pour la navbar et toutes les sections ── */
+.wrap {
+  width: min(92%, 80rem);
+  margin-inline: auto;
+}
+
+.section-y {
+  padding-block: clamp(3.5rem, 9vw, 6rem);
+}
+
+.title-section {
+  font-size: clamp(1.75rem, 1.1rem + 2.9vw, 3rem);
+  line-height: 1.12;
+}
+
+.title-page {
+  font-size: clamp(1.75rem, 1rem + 4.4vw, 3.75rem);
 }
 
 body {
@@ -34,7 +56,7 @@ h1, h2, h3, h4, h5, h6, .font-display {
 }
 
 [id] {
-  scroll-margin-top: 72px;
+  scroll-margin-top: 4.5rem;
 }
 
 :focus-visible {
@@ -50,7 +72,7 @@ h1, h2, h3, h4, h5, h6, .font-display {
 /* ── Bouton principal ── */
 .btn-primary {
   display: inline-block;
-  padding: 12px 28px;
+  padding: 0.75rem 1.75rem;
   background: var(--btn);
   color: #ffffff;
   font-weight: 700;
@@ -73,7 +95,7 @@ h1, h2, h3, h4, h5, h6, .font-display {
 /* ── Bouton secondaire (outlined) ── */
 .btn-secondary {
   display: inline-block;
-  padding: 12px 28px;
+  padding: 0.75rem 1.75rem;
   border: 1px solid var(--accent);
   color: var(--accent);
   font-weight: 700;
@@ -171,7 +193,7 @@ h1, h2, h3, h4, h5, h6, .font-display {
 
 /* Le classeur et les cartes projet s'arrêtent sous la navbar */
 [id^='projet-'] {
-  scroll-margin-top: 100px;
+  scroll-margin-top: 6.25rem;
 }
 
 .lit::after {
@@ -219,8 +241,8 @@ h1, h2, h3, h4, h5, h6, .font-display {
 }
 
 .portrait-box {
-  width: min(78%, 330px);
-  min-width: 230px;
+  width: min(78%, 20.625rem);
+  min-width: 14.375rem;
   aspect-ratio: 1 / 1.24;
   display: flex;
   align-items: flex-end;
@@ -229,7 +251,7 @@ h1, h2, h3, h4, h5, h6, .font-display {
 
 @media (min-width: 901px) {
   .portrait-box {
-    width: min(100%, 390px, calc((100svh - 270px) / 1.24));
+    width: min(100%, 24.375rem, calc((100svh - 16.875rem) / 1.24));
   }
 }
 

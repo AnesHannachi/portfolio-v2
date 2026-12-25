@@ -76,7 +76,7 @@ export default function TechBadge({ tech, solid = false, onSelect }) {
       type="button"
       onClick={() => onSelect(tech)}
       title={`Voir les projets avec ${tech}`}
-      className={`${className} cursor-pointer hover:border-accent hover:text-white`}
+      className={`${className} cursor-pointer pointer-coarse:min-h-10 hover:border-accent hover:text-white`}
     >
       {content}
     </button>

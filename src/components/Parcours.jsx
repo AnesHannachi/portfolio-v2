@@ -65,14 +65,18 @@ const branchLabels = { etudes: 'études', engagement: 'engagement' };
 // Position des points et tracé des deux branches, d'après la place réelle des lignes
 function measure(list) {
   const small = window.innerWidth < 768;
-  const mainX = small ? 10 : 46;
-  const sideX = small ? 38 : 104;
-  const top = list.getBoundingClientRect().top;
+  const { top, left } = list.getBoundingClientRect();
+  // Les branches occupent l'espace libre avant les cartes, quelle que soit sa largeur
+  const [year, card] = list.firstElementChild.children;
+  const rail = card.getBoundingClientRect().left - (small ? left : year.getBoundingClientRect().right);
+  const mainX = Math.round(rail * (small ? 0.16 : 0.31));
+  const sideX = Math.round(rail * (small ? 0.61 : 0.69));
   const ys = [...list.children].map((row) => {
     const rect = (small ? row.firstElementChild : row).getBoundingClientRect();
     return rect.top - top + rect.height / 2;
   });
 
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
   const start = ys[FORK];
   const end = ys[NOW];
   const up = Math.min(70, (start - ys[FORK - 1]) * 0.7);
@@ -86,7 +90,7 @@ function measure(list) {
     sidePath:
       `M${mainX} ${start - up}C${mainX} ${start - up * 0.35} ${sideX} ${start - up * 0.65} ${sideX} ${start}` +
       `V${end - down}C${sideX} ${end - down * 0.35} ${mainX} ${end - down * 0.65} ${mainX} ${end}`,
-    nextPath: `M${mainX} ${end + 18}V${ys[NEXT] - 14}`,
+    nextPath: `M${mainX} ${end + rem * 1.125}V${ys[NEXT] - rem * 0.875}`,
   };
 }
 
@@ -96,18 +100,18 @@ function Graph({ graph, reached, isDimmed, clipRef }) {
   return (
     <svg
       aria-hidden="true"
-      className="absolute top-0 left-0 md:left-[170px] w-[62px] md:w-[150px] h-full overflow-visible pointer-events-none"
+      className="absolute top-0 left-0 md:left-(--year) w-[3.875rem] md:w-(--rail) h-full overflow-visible pointer-events-none"
       fill="none"
-      strokeWidth="4"
+      strokeWidth="0.25rem"
       strokeLinecap="round"
     >
       <defs>
         <clipPath id="parcours-clip">
-          <rect ref={clipRef} x="-20" y="-20" width="400" height="0" />
+          <rect ref={clipRef} x="-20" y="-20" width="1000" height="0" />
         </clipPath>
       </defs>
 
-      <path d={graph.nextPath} stroke="#374151" strokeDasharray="1 11" className={fade('etudes')} />
+      <path d={graph.nextPath} stroke="#374151" strokeDasharray="0.0625rem 0.6875rem" className={fade('etudes')} />
       <path d={graph.sidePath} stroke="#252a3d" className={fade('engagement')} />
       <path d={graph.mainPath} stroke="#252a3d" className={fade('etudes')} />
       <g clipPath="url(#parcours-clip)">
@@ -128,8 +132,8 @@ function Graph({ graph, reached, isDimmed, clipRef }) {
             key={event.title}
             cx={side ? graph.sideX : graph.mainX}
             cy={graph.ys[i]}
-            r={isNow ? 12 : 9}
-            strokeWidth={isOn && isNow ? 6 : 4}
+            r={isNow ? '0.75rem' : '0.5625rem'}
+            strokeWidth={isOn && isNow ? '0.375rem' : '0.25rem'}
             className={`transition-[fill,stroke,opacity] duration-300 ${colors} ${isDimmed(event.branch) ? 'opacity-20' : ''}`}
           />
         );
@@ -141,7 +145,7 @@ function Graph({ graph, reached, isDimmed, clipRef }) {
 function EventCard({ event, onContactClick }) {
   if (event.kind === 'now') {
     return (
-      <div className="rounded-2xl bg-btn px-5 py-[18px] md:px-7 md:py-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 transition-colors duration-300">
+      <div className="rounded-2xl bg-btn px-5 py-[1.125rem] md:px-7 md:py-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 transition-colors duration-300">
         <div>
           <h3 className="text-lg md:text-xl leading-snug mb-1.5">{event.title}</h3>
           <p className="text-white leading-relaxed">{event.description}</p>
@@ -149,7 +153,7 @@ function EventCard({ event, onContactClick }) {
         <button
           type="button"
           onClick={onContactClick}
-          className="w-full md:w-auto min-h-[46px] px-[22px] py-2 rounded-lg bg-white text-[#05050f] font-bold cursor-pointer transition-transform duration-150 active:scale-97"
+          className="w-full md:w-auto min-h-[2.875rem] px-[1.375rem] py-2 rounded-lg bg-white text-[#05050f] font-bold cursor-pointer transition-transform duration-150 active:scale-97"
         >
           Contactez-moi
         </button>
@@ -163,8 +167,8 @@ function EventCard({ event, onContactClick }) {
   else if (event.branch === 'engagement') labelColors = 'bg-[#e2e8f0] text-[#05050f]';
 
   return (
-    <div className={`rounded-2xl px-5 py-[18px] md:px-7 md:py-6 ${isNext ? 'border-2 border-dashed border-gray-700' : 'glass'}`}>
-      <span className={`inline-block px-2.5 py-px rounded-[5px] text-[13px] font-bold ${labelColors}`}>
+    <div className={`rounded-2xl px-5 py-[1.125rem] md:px-7 md:py-6 ${isNext ? 'border-2 border-dashed border-gray-700' : 'glass'}`}>
+      <span className={`inline-block px-2.5 py-px rounded-[5px] text-[0.8125rem] font-bold ${labelColors}`}>
         {isNext ? 'à venir' : branchLabels[event.branch]}
       </span>
       <h3 className="text-lg md:text-xl leading-snug mt-2 mb-1.5">{event.title}</h3>
@@ -220,18 +224,18 @@ export default function Parcours({ onContactClick }) {
   }, [draw]);
 
   return (
-    <section id="parcours" className="py-16 md:py-24 px-6 bg-[#05050f]">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex flex-wrap items-center justify-between gap-5 mb-9 md:mb-[60px]">
-          <h2 className="text-3xl md:text-5xl font-bold">Mon parcours</h2>
-          <div role="group" aria-label="Filtrer le parcours" className="flex gap-1 p-1 rounded-[10px] bg-[#12121d]">
+    <section id="parcours" className="section-y bg-[#05050f]">
+      <div className="wrap">
+        <div className="flex flex-wrap items-center justify-between gap-5 mb-9 md:mb-[3.75rem]">
+          <h2 className="title-section font-bold">Mon parcours</h2>
+          <div role="group" aria-label="Filtrer le parcours" className="flex gap-1 p-1 rounded-[0.625rem] bg-[#12121d]">
             {filters.map(({ id, label }) => (
               <button
                 key={id}
                 type="button"
                 aria-pressed={filter === id}
                 onClick={() => setFilter(id)}
-                className={`min-h-10 px-3.5 md:px-[18px] py-1.5 rounded-[7px] font-bold cursor-pointer transition-colors duration-200 ${
+                className={`min-h-10 px-3.5 md:px-[1.125rem] py-1.5 rounded-[7px] font-bold cursor-pointer transition-colors duration-200 ${
                   filter === id ? 'bg-btn text-white' : 'text-gray-400 hover:text-white'
                 }`}
               >
@@ -241,13 +245,13 @@ export default function Parcours({ onContactClick }) {
           </div>
         </div>
 
-        <div className="relative">
+        <div className="relative [--year:10.625rem] [--rail:clamp(6rem,12%,9.375rem)]">
           {graph && <Graph graph={graph} reached={reached} isDimmed={isDimmed} clipRef={clipRef} />}
-          <ol ref={listRef} className="grid gap-[22px]">
+          <ol ref={listRef} className="grid gap-[1.375rem]">
             {events.map((event, i) => (
               <li
                 key={event.title}
-                className={`grid grid-cols-[minmax(0,1fr)] md:grid-cols-[170px_minmax(0,1fr)] gap-y-2 md:gap-x-[150px] items-center pl-[62px] md:pl-0 transition-opacity duration-300 ${
+                className={`grid grid-cols-[minmax(0,1fr)] md:grid-cols-[var(--year)_minmax(0,1fr)] gap-y-2 md:gap-x-(--rail) items-center pl-[3.875rem] md:pl-0 transition-opacity duration-300 ${
                   isDimmed(event.branch) ? 'opacity-25' : ''
                 }`}
               >

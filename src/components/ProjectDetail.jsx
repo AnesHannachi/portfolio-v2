@@ -58,8 +58,8 @@ export default function ProjectDetail({ slug }) {
 
   return (
     <main className="min-h-screen bg-[#05050f] text-white">
-      <div className="min-h-screen py-16 md:py-28 px-4 sm:px-6 md:px-8">
-        <div className="max-w-6xl mx-auto">
+      <div className="min-h-screen py-16 md:py-28">
+        <div className="wrap">
           <BackLink href={backHref} className="mb-4 md:mb-6" />
 
           {/* Visuel principal */}
@@ -75,7 +75,7 @@ export default function ProjectDetail({ slug }) {
               </button>
             </ViewTransition>
 
-            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-[#e2e8f0] mb-4 leading-tight break-words">{project.title}</h1>
+            <h1 className="title-page font-bold text-[#e2e8f0] mb-4 leading-tight break-words">{project.title}</h1>
             <div className="flex flex-wrap gap-2.5 sm:gap-3 mb-6">
               {project.role && (
                 <span className="px-3 py-1 rounded-full text-xs sm:text-sm bg-white/5 border border-white/10 text-gray-300">{project.role}</span>
@@ -86,8 +86,8 @@ export default function ProjectDetail({ slug }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-            <div className="md:col-span-2 space-y-8 md:space-y-12">
+          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_clamp(15rem,30%,24rem)] gap-8 md:gap-[4%]">
+            <div className="min-w-0 space-y-8 md:space-y-12">
               <section>
                 <SectionTitle>À propos du projet</SectionTitle>
                 <p className="text-gray-400 leading-relaxed text-base md:text-lg">{project.fullDescription}</p>
@@ -133,7 +133,7 @@ export default function ProjectDetail({ slug }) {
             </div>
 
             {/* Résumé */}
-            <aside className="md:col-span-1">
+            <aside>
               <div className="glass rounded-lg p-6 sticky top-24 space-y-6">
                 {links.length > 0 && (
                   <div>
@@ -145,7 +145,7 @@ export default function ProjectDetail({ slug }) {
                           href={href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`group ${i ? 'btn-secondary' : 'btn-primary'} w-full !inline-flex items-center justify-center gap-1.5 text-base font-bold min-h-[44px]`}
+                          className={`group ${i ? 'btn-secondary' : 'btn-primary'} w-full !inline-flex items-center justify-center gap-1.5 text-base font-bold min-h-[2.75rem]`}
                         >
                           {text}
                           <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2.5} />
@@ -185,7 +185,7 @@ export default function ProjectDetail({ slug }) {
         onClick={() => dialogRef.current.close()}
         onClose={() => setZoomed(null)}
         className={`m-auto p-0 max-w-none max-h-[92vh] overflow-hidden rounded-xl bg-[#0f0f23] cursor-zoom-out backdrop:bg-black/90 ${
-          zoomed?.phone ? 'w-[min(94vw,42.5vh)] aspect-[390/844]' : 'w-[min(1200px,94vw)] aspect-video'
+          zoomed?.phone ? 'w-[min(94vw,42.5vh)] aspect-[390/844]' : 'w-[min(75rem,94vw)] aspect-video'
         }`}
       >
         {zoomed === 'main' && <ProjectVisual project={project} />}

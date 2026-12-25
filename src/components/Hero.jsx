@@ -161,7 +161,7 @@ function Portrait() {
         />
         <span
           aria-hidden="true"
-          className="absolute left-1/2 -translate-x-1/2 top-[calc(100%+10px)] px-2.5 py-px rounded-[5px] bg-btn text-white text-[13px] font-bold whitespace-nowrap tabular-nums"
+          className="absolute left-1/2 -translate-x-1/2 top-[calc(100%+10px)] px-2.5 py-px rounded-[5px] bg-btn text-white text-[0.8125rem] font-bold whitespace-nowrap tabular-nums"
         >
           {size ? `${size.width} × ${size.height}` : '\u00a0'}
         </span>
@@ -192,7 +192,7 @@ function ColorPicker() {
     <div
       role="group"
       aria-label="Couleur du site"
-      className="flex items-center gap-1 py-1.5 pr-2.5 pl-3.5 sm:pl-[18px] rounded-xl bg-[#12121d] border border-white/10 text-[15px] font-semibold"
+      className="flex items-center gap-1 py-1.5 pr-2.5 pl-3.5 sm:pl-[1.125rem] rounded-xl bg-[#12121d] border border-white/10 text-[0.9375rem] font-semibold"
     >
       <span className="mr-2">Changez la couleur</span>
       {palettes.map((palette) => (
@@ -205,7 +205,7 @@ function ColorPicker() {
           className="group w-10 h-10 grid place-items-center rounded-full cursor-pointer"
         >
           <span
-            className="block w-[22px] h-[22px] rounded-full transition-transform duration-200 group-hover:scale-120 group-aria-pressed:outline-2 group-aria-pressed:outline-offset-3 group-aria-pressed:outline-white"
+            className="block w-[1.375rem] h-[1.375rem] rounded-full transition-transform duration-200 group-hover:scale-120 group-aria-pressed:outline-2 group-aria-pressed:outline-offset-3 group-aria-pressed:outline-white"
             style={{ backgroundColor: palette.accent }}
           />
         </button>
@@ -232,18 +232,18 @@ export default function Hero({ onContactClick }) {
       id="hero"
       ref={sectionRef}
       onPointerMove={handlePointerMove}
-      className="relative px-6 overflow-hidden bg-[#05050f]"
+      className="relative overflow-hidden bg-[#05050f]"
     >
       <DotGrid sectionRef={sectionRef} />
 
-      <div className="relative z-10 max-w-6xl mx-auto w-full grid min-[901px]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-14 min-[901px]:gap-10 items-center min-[901px]:min-h-svh pt-[120px] pb-14 min-[901px]:pt-[100px] min-[901px]:pb-12">
+      <div className="relative z-10 wrap grid min-[901px]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-14 min-[901px]:gap-[4%] items-center min-[901px]:min-h-svh pt-[7.5rem] pb-14 min-[901px]:pt-[6.25rem] min-[901px]:pb-12">
         {/* Texte */}
         <div>
           <p className="text-sm font-mono text-gray-400">{'// Développeur Web basé en Algérie'}</p>
 
           <h1 className="mt-5 mb-6 text-[clamp(1.9rem,9vw,4rem)] min-[901px]:text-[clamp(2.1rem,5.3vw,4.6rem)] leading-[1.08]">
             {titleLines.map((line) => (
-              <span key={line.words[0]} className={`block ${line.accent ? 'accent-text' : ''}`}>
+              <span key={line.words[0]} className={`block max-[900px]:text-balance ${line.accent ? 'accent-text' : ''}`}>
                 {line.words.map((word) => (
                   <span key={word}>
                     <span className="animate-word" style={{ animationDelay: `${wordIndex++ * 70}ms` }}>
@@ -259,15 +259,15 @@ export default function Hero({ onContactClick }) {
             Salut, je suis Anes Hannachi, étudiant ingénieur à l&apos;ESI et développeur web passionné par le front-end et l&apos;UI/UX.
           </p>
 
-          <div className="flex flex-col min-[421px]:flex-row flex-wrap gap-3 mt-[34px]">
-            <a href="#projects" className="group btn-primary !inline-flex items-center justify-center gap-2.5 min-h-[52px] !text-[1.05rem]">
+          <div className="flex flex-col min-[421px]:flex-row flex-wrap gap-3 mt-[2.125rem]">
+            <a href="#projects" className="group btn-primary !inline-flex items-center justify-center gap-2.5 min-h-[3.25rem] !text-[1.05rem]">
               Voir mes projets
               <ArrowDown className="w-5 h-5 transition-transform duration-300 group-hover:translate-y-1" strokeWidth={2.5} />
             </a>
             <button
               type="button"
               onClick={onContactClick}
-              className="min-h-[52px] px-[26px] py-3 rounded-lg border-2 border-gray-600 text-[1.05rem] font-bold cursor-pointer transition-colors duration-200 hover:border-accent hover:text-accent"
+              className="min-h-[3.25rem] px-[1.625rem] py-3 rounded-lg border-2 border-gray-600 text-[1.05rem] font-bold cursor-pointer transition-colors duration-200 hover:border-accent hover:text-accent"
             >
               Me contacter
             </button>

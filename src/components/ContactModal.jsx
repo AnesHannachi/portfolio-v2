@@ -17,11 +17,11 @@ const purposes = [
 const MAX_LINK_LENGTH = 2000;
 
 const fieldClass =
-  'block w-full px-3.5 py-3 rounded-[10px] border-2 bg-[#0b0b14] text-white text-base leading-normal placeholder:text-[#8a90a2] resize-none outline-none! focus:border-accent transition-colors duration-200';
+  'block w-full px-3.5 py-3 rounded-[0.625rem] border-2 bg-[#0b0b14] text-white text-base leading-normal placeholder:text-[#8a90a2] resize-none outline-none! focus:border-accent transition-colors duration-200';
 
 function PreviewLine({ label, value, placeholder }) {
   return (
-    <p className="flex gap-3 py-[9px] border-b border-[#e2e6f2]">
+    <p className="flex gap-3 py-[0.5625rem] border-b border-[#e2e6f2]">
       <span className="shrink-0 w-11 text-[#5b6275]">{label}</span>
       <span className={`min-w-0 truncate ${value ? 'font-bold' : 'text-[#6b7285]'}`}>{value || placeholder}</span>
     </p>
@@ -33,12 +33,12 @@ function EmailPreview({ name, subject, message, hint, isReady }) {
   return (
     <div
       aria-hidden="true"
-      className="hidden md:flex relative flex-1 flex-col min-h-[250px] px-5 pt-2 pb-[18px] rounded-xl bg-white text-[#05050f] text-[15px]"
+      className="hidden md:flex relative flex-1 flex-col min-h-[15.625rem] px-5 pt-2 pb-[1.125rem] rounded-xl bg-white text-[#05050f] text-[0.9375rem]"
     >
       <PreviewLine label="À" value="Anes Hannachi" />
       <PreviewLine label="De" value={name} placeholder="Votre nom" />
       <PreviewLine label="Objet" value={subject} />
-      <div className="flex flex-col-reverse flex-[1_1_0] min-h-[110px] mt-3 overflow-hidden">
+      <div className="flex flex-col-reverse flex-[1_1_0] min-h-[6.875rem] mt-3 overflow-hidden">
         <p className={`shrink-0 mb-auto leading-[1.55] whitespace-pre-wrap wrap-anywhere ${message ? '' : 'text-[#6b7285]'}`}>
           {message || hint}
         </p>
@@ -110,7 +110,7 @@ function ContactForm({ form, setForm, onSubmit }) {
     className: `${fieldClass} ${errors[field] ? 'border-red-400' : 'border-[#3a3a50]'}`,
   });
   const labelClass = 'block mb-2 font-bold text-white';
-  const errorClass = 'min-h-[21px] mt-1 text-sm text-red-300';
+  const errorClass = 'min-h-[1.3125rem] mt-1 text-sm text-red-300';
 
   return (
     <form onSubmit={handleSubmit} noValidate>
@@ -126,7 +126,7 @@ function ContactForm({ form, setForm, onSubmit }) {
                 onChange={() => setForm((prev) => ({ ...prev, purpose: i }))}
                 className="peer absolute inset-0 opacity-0 cursor-pointer"
               />
-              <span className="block px-4 py-[9px] rounded-[9px] bg-[#1f1f2e] text-gray-300 text-[15px] font-semibold transition-colors duration-200 peer-[:hover:not(:checked)]:bg-[#2b2b3d] peer-checked:bg-btn peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-[#93C5FD]">
+              <span className="block px-4 py-[0.5625rem] rounded-[0.5625rem] bg-[#1f1f2e] text-gray-300 text-[0.9375rem] font-semibold transition-colors duration-200 peer-[:hover:not(:checked)]:bg-[#2b2b3d] peer-checked:bg-btn peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-[#93C5FD]">
                 {label}
               </span>
             </label>
@@ -166,7 +166,7 @@ function ContactForm({ form, setForm, onSubmit }) {
         <p id="contact-message-error" className={errorClass}>{errors.message}</p>
       </div>
 
-      <button type="submit" className="group btn-primary w-full !flex items-center justify-center gap-2.5 min-h-[52px] !text-[1.05rem]">
+      <button type="submit" className="group btn-primary w-full !flex items-center justify-center gap-2.5 min-h-[3.25rem] !text-[1.05rem]">
         Préparer l&apos;e-mail
         <Send aria-hidden="true" className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-[3px] group-hover:-translate-y-[3px]" />
       </button>
@@ -180,12 +180,12 @@ function ReadyScreen({ fullText, gmailUrl, mailtoUrl, isLong, onEdit }) {
   useEffect(() => ref.current.focus(), []);
 
   const secondaryClass =
-    'flex items-center justify-center min-h-[52px] px-2 rounded-lg border-2 border-gray-600 text-[15px] max-[359px]:text-[13px] font-bold whitespace-nowrap cursor-pointer transition-colors duration-200 hover:border-accent';
+    'flex items-center justify-center min-h-[3.25rem] px-2 rounded-lg border-2 border-gray-600 text-[0.9375rem] max-[359px]:text-[0.8125rem] font-bold whitespace-nowrap cursor-pointer transition-colors duration-200 hover:border-accent';
 
   return (
     <div ref={ref} tabIndex={-1} className="outline-none!">
-      <Send aria-hidden="true" className="animate-plane w-[52px] h-[52px] text-accent" />
-      <h3 className="mt-[18px] mb-2.5 text-[1.7rem] leading-[1.15]">Votre e-mail est prêt</h3>
+      <Send aria-hidden="true" className="animate-plane w-[3.25rem] h-[3.25rem] text-accent" />
+      <h3 className="mt-[1.125rem] mb-2.5 text-[1.7rem] leading-[1.15]">Votre e-mail est prêt</h3>
       <p className="text-[#c3c8d4] leading-[1.65]">
         {isLong
           ? "Votre message est long : copiez-le d'abord, puis collez-le dans l'e-mail."
@@ -196,7 +196,7 @@ function ReadyScreen({ fullText, gmailUrl, mailtoUrl, isLong, onEdit }) {
           href={gmailUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-primary col-span-2 !flex items-center justify-center gap-2.5 min-h-[52px] !text-[1.05rem]"
+          className="btn-primary col-span-2 !flex items-center justify-center gap-2.5 min-h-[3.25rem] !text-[1.05rem]"
         >
           <SiGmail aria-hidden="true" className="w-5 h-5" />
           Ouvrir dans Gmail
@@ -289,26 +289,26 @@ export default function ContactModal({ isOpen, onClose }) {
       onClick={(e) => { if (pressedBackdrop.current && e.target === e.currentTarget) close(); }}
       className="open:flex w-full h-full max-w-none max-h-none md:p-5 overflow-y-auto overscroll-contain bg-transparent text-white backdrop:bg-[#03030a]/88"
     >
-      <div className="relative md:m-auto w-full md:max-w-[1000px] min-h-full md:min-h-0 grid grid-rows-[auto_1fr_auto] md:grid-rows-none md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:rounded-[20px] overflow-hidden bg-[#12121d] transition-[opacity,translate] duration-300 starting:opacity-0 starting:translate-y-6">
+      <div className="relative md:m-auto w-full md:max-w-[62.5rem] min-h-full md:min-h-0 grid grid-rows-[auto_1fr_auto] md:grid-rows-none md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:rounded-[1.25rem] overflow-hidden bg-[#12121d] transition-[opacity,translate] duration-300 starting:opacity-0 starting:translate-y-6">
         <button
           type="button"
           onClick={close}
           aria-label="Fermer la fenêtre"
-          className="absolute z-10 right-2.5 top-4 md:right-3.5 md:top-3.5 w-11 h-11 grid place-items-center rounded-[10px] text-white md:text-gray-400 cursor-pointer transition-colors duration-200 hover:bg-white/8 hover:text-white"
+          className="absolute z-10 right-2.5 top-4 md:right-3.5 md:top-3.5 w-11 h-11 grid place-items-center rounded-[0.625rem] text-white md:text-gray-400 cursor-pointer transition-colors duration-200 hover:bg-white/8 hover:text-white"
         >
           <X aria-hidden="true" className="w-5 h-5" />
         </button>
 
         <div className="contents md:flex flex-col md:px-8 md:pt-9 md:pb-6 md:bg-btn">
-          <h2 id="contact-title" className="row-start-1 bg-btn pl-5 pr-16 pt-[26px] pb-[22px] md:p-0 text-[1.7rem] md:text-[2rem] leading-[1.1]">
+          <h2 id="contact-title" className="row-start-1 bg-btn pl-5 pr-16 pt-[1.625rem] pb-[1.375rem] md:p-0 text-[1.7rem] md:text-[2rem] leading-[1.1]">
             Travaillons ensemble
           </h2>
-          <p className="hidden md:flex items-baseline gap-2.5 mt-3 mb-6 text-[15px] leading-normal">
-            <span className="shrink-0 w-[9px] h-[9px] rounded-full bg-green-400 animate-pulse" />
+          <p className="hidden md:flex items-baseline gap-2.5 mt-3 mb-6 text-[0.9375rem] leading-normal">
+            <span className="shrink-0 w-[0.5625rem] h-[0.5625rem] rounded-full bg-green-400 animate-pulse" />
             Disponible pour un stage, du freelance ou une collaboration
           </p>
           <EmailPreview name={name} subject={subject} message={message} hint={hint} isReady={isReady} />
-          <ul className="row-start-3 flex flex-wrap justify-between gap-x-2 md:gap-x-3.5 gap-y-1 px-5 pt-2 pb-[18px] md:p-0 md:mt-[18px] text-sm md:text-[15px] font-semibold">
+          <ul className="row-start-3 flex flex-wrap justify-between gap-x-2 md:gap-x-3.5 gap-y-1 px-5 pt-2 pb-[1.125rem] md:p-0 md:mt-[1.125rem] text-sm md:text-[0.9375rem] font-semibold">
             <li>
               <CopyButton
                 text={EMAIL}
@@ -334,7 +334,7 @@ export default function ContactModal({ isOpen, onClose }) {
           </ul>
         </div>
 
-        <div className="row-start-2 md:row-start-auto grid content-start md:content-center px-5 pt-[22px] pb-2 md:px-8 md:pt-9 md:pb-7">
+        <div className="row-start-2 md:row-start-auto grid content-start md:content-center px-5 pt-[1.375rem] pb-2 md:px-8 md:pt-9 md:pb-7">
           {isReady ? (
             <ReadyScreen
               fullText={`Objet : ${subject}\n\n${body}`}

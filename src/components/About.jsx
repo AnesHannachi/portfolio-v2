@@ -91,7 +91,7 @@ function BioCard({ onTechSelect }) {
 
   return (
     <LitCard className="col-span-12 lg:col-span-8 flex flex-col pt-5 px-5 sm:pt-7 sm:px-8">
-      <div role="tablist" aria-label="Présentation" className="self-start flex gap-1 p-1 rounded-[10px] bg-[#05050f]">
+      <div role="tablist" aria-label="Présentation" className="self-start flex gap-1 p-1 rounded-[0.625rem] bg-[#05050f]">
         {['En clair', 'En code'].map((label, i) => (
           <button
             key={label}
@@ -104,14 +104,14 @@ function BioCard({ onTechSelect }) {
             tabIndex={tab === i ? 0 : -1}
             onClick={() => setTab(i)}
             onKeyDown={handleKeyDown}
-            className={`min-h-10 px-[18px] py-1.5 rounded-[7px] font-bold cursor-pointer transition-colors duration-200 ${tab === i ? 'bg-btn text-white' : 'text-gray-400 hover:text-white'}`}
+            className={`min-h-10 px-[1.125rem] py-1.5 rounded-[7px] font-bold cursor-pointer transition-colors duration-200 ${tab === i ? 'bg-btn text-white' : 'text-gray-400 hover:text-white'}`}
           >
             {label}
           </button>
         ))}
       </div>
 
-      <div className="grid flex-1 items-center my-[26px]">
+      <div className="grid flex-1 items-center my-[1.625rem]">
         <div role="tabpanel" id="about-panel-0" aria-labelledby="about-tab-0" className={panelClass(0)}>
           <p className="text-[clamp(1.3rem,2.2vw,1.8rem)] leading-[1.35] font-semibold text-white">
             Étudiant en 2e année du cycle supérieur à l&apos;ESI d&apos;Alger, passionné par le{' '}
@@ -131,7 +131,7 @@ function BioCard({ onTechSelect }) {
         {languages.map(({ name, level }) => (
           <div key={name} className="py-3.5 pl-3 pr-1.5 first:pl-5 sm:py-4 sm:px-8 sm:first:pl-8">
             <dt className="font-bold">{name}</dt>
-            <dd className="text-sm sm:text-[15px] text-gray-400">{level}</dd>
+            <dd className="text-sm sm:text-[0.9375rem] text-gray-400">{level}</dd>
           </div>
         ))}
       </dl>
@@ -142,9 +142,9 @@ function BioCard({ onTechSelect }) {
 function InfoCard({ label, title, children }) {
   return (
     <LitCard className="col-span-12 sm:col-span-6 lg:col-span-4 p-5 sm:py-6 sm:px-7">
-      <p className="text-[15px] text-gray-400">{label}</p>
+      <p className="text-[0.9375rem] text-gray-400">{label}</p>
       <h3 className="mt-1.5 mb-2 text-[1.2rem] leading-[1.3] lining-nums">{title}</h3>
-      <p className="text-[15px] leading-[1.55] text-gray-400">{children}</p>
+      <p className="text-[0.9375rem] leading-[1.55] text-gray-400">{children}</p>
     </LitCard>
   );
 }
@@ -169,12 +169,12 @@ function ContactBar({ onContactClick }) {
     }
   };
 
-  const itemClass = 'flex items-center gap-2.5 min-h-11 text-[15px] font-semibold';
+  const itemClass = 'flex items-center gap-2.5 min-h-11 text-[0.9375rem] font-semibold';
   const linkClass = `${itemClass} transition-colors duration-200 hover:text-accent`;
   const iconClass = 'w-5 h-5 shrink-0 text-accent';
 
   return (
-    <LitCard className="col-span-12 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-x-6 gap-y-0.5 sm:gap-y-2.5 px-5 pt-3.5 pb-5 sm:px-7 sm:py-[18px]">
+    <LitCard className="col-span-12 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-x-6 gap-y-0.5 sm:gap-y-2.5 px-5 pt-3.5 pb-5 sm:px-7 sm:py-[1.125rem]">
       <a href={`mailto:${EMAIL}`} onClick={handleEmailClick} title="Copier l'adresse" className={linkClass}>
         <Mail className={iconClass} />
         <span className="grid" aria-live="polite">
@@ -194,7 +194,7 @@ function ContactBar({ onContactClick }) {
         <MapPin className={iconClass} />
         <span>Bordj Bou Arréridj, Algérie</span>
       </p>
-      <button type="button" onClick={onContactClick} className="btn-primary min-h-12 sm:min-h-0 mt-2.5 sm:mt-0">
+      <button type="button" onClick={onContactClick} className="btn-primary min-h-12 sm:min-h-0 mt-2.5 sm:mt-0 sm:max-xl:ml-auto">
         Contactez-moi
       </button>
     </LitCard>
@@ -203,13 +203,13 @@ function ContactBar({ onContactClick }) {
 
 export default function About({ onContactClick, onTechSelect }) {
   return (
-    <section id="about" className="py-16 md:py-24 px-6 bg-[#05050f]">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl md:text-5xl font-extrabold mb-10 md:mb-16">À propos</h2>
+    <section id="about" className="section-y bg-[#05050f]">
+      <div className="wrap">
+        <h2 className="title-section font-extrabold mb-10 md:mb-16">À propos</h2>
 
         <div className="grid grid-cols-12 gap-3.5 sm:gap-5">
           {/* Photo sur aplat, logo en fond */}
-          <figure className="group relative overflow-hidden col-span-12 lg:col-span-4 lg:row-span-2 min-h-[380px] sm:min-h-[420px] lg:min-h-[480px] rounded-2xl bg-btn transition-colors duration-300">
+          <figure className="group relative overflow-hidden col-span-12 lg:col-span-4 lg:row-span-2 min-h-[23.75rem] sm:min-h-[26.25rem] lg:min-h-[30rem] rounded-2xl bg-btn transition-colors duration-300">
             <svg
               viewBox="0 0 500 500"
               aria-hidden="true"
@@ -222,8 +222,8 @@ export default function About({ onContactClick, onTechSelect }) {
               alt="Anes Hannachi, bras croisés"
               className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[92%] w-auto max-w-none aspect-[230/408] object-cover origin-bottom transition-transform duration-700 group-hover:scale-104"
             />
-            <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-center gap-2.5 px-4 py-[11px] rounded-xl bg-[#05050f] text-[15px] font-semibold">
-              <span className="w-[9px] h-[9px] shrink-0 rounded-full bg-green-400 animate-pulse" />
+            <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-center gap-2.5 px-4 py-[0.6875rem] rounded-xl bg-[#05050f] text-[0.9375rem] font-semibold">
+              <span className="w-[0.5625rem] h-[0.5625rem] shrink-0 rounded-full bg-green-400 animate-pulse" />
               Disponible pour des projets à distance
             </figcaption>
           </figure>

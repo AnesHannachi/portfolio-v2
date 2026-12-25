@@ -14,6 +14,9 @@ const desktopLinks = [
   { id: 'parcours', label: 'Parcours' },
 ];
 
+// Hauteur de la barre fermée (60px, suit la taille de base du site)
+const BAR_HEIGHT = '3.75rem';
+
 export default function Navbar({ onContactClick }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -87,7 +90,7 @@ export default function Navbar({ onContactClick }) {
 
   const calculateHeight = () => {
     const navEl = mobileNavRef.current;
-    if (!navEl) return 60;
+    if (!navEl) return BAR_HEIGHT;
 
     const contentEl = navEl.querySelector('.card-nav-content');
     if (contentEl) {
@@ -103,7 +106,7 @@ export default function Navbar({ onContactClick }) {
 
       contentEl.offsetHeight;
 
-      const topBar = 60;
+      const topBar = navEl.firstElementChild.offsetHeight;
       const padding = 16;
       const contentHeight = contentEl.scrollHeight;
 
@@ -112,7 +115,9 @@ export default function Navbar({ onContactClick }) {
       contentEl.style.position = wasPosition;
       contentEl.style.height = wasHeight;
 
-      return topBar + contentHeight + padding;
+      // Téléphone à l'horizontale : le menu s'arrête en bas de l'écran et défile
+      const available = window.innerHeight - navEl.getBoundingClientRect().top * 2;
+      return Math.min(topBar + contentHeight + padding, available);
     }
     return 400;
   };
@@ -144,7 +149,7 @@ export default function Navbar({ onContactClick }) {
         ease: 'power3.in',
       });
       gsap.to(navEl, {
-        height: 60,
+        height: BAR_HEIGHT,
         duration: 0.3,
         ease: 'power3.inOut',
       });
@@ -160,16 +165,16 @@ export default function Navbar({ onContactClick }) {
   };
 
   return (
-    <div className="fixed top-4 left-1/2 -translate-x-1/2 w-[92%] max-w-6xl z-50 mb-10">
+    <div className="wrap fixed top-4 inset-x-0 z-50">
       {/* Floating Pill Nav Bar */}
       <nav
         ref={mobileNavRef}
         className={`card-nav ${isOpen ? 'open' : ''} block rounded-2xl shadow-2xl relative overflow-hidden transition-all duration-300 border border-white/10 ${isScrolled ? 'bg-[#0a0a1a]/95 backdrop-blur-xl' : 'bg-[#0a0a1a]/90 backdrop-blur-md'
           }`}
-        style={{ height: '60px' }}
+        style={{ height: BAR_HEIGHT }}
       >
         {/* Top Header Bar */}
-        <div className="h-[60px] flex items-center justify-between px-5 z-[2] relative">
+        <div className="h-[3.75rem] flex items-center justify-between px-5 z-[2] relative">
 
           {/* DESKTOP HEADER (md:flex) */}
           <div className="hidden md:flex items-center justify-between w-full ">
@@ -180,7 +185,7 @@ export default function Navbar({ onContactClick }) {
 
 
             {/* Right: Nav Links + Contact CTA */}
-            <div className="flex items-center gap-8">
+            <div className="flex items-center gap-[clamp(1rem,3vw,2rem)]">
               {desktopLinks.map(({ id, label }) => {
                 const isActive = activeId === id;
                 return (
@@ -188,10 +193,10 @@ export default function Navbar({ onContactClick }) {
                     key={id}
                     href={sectionHref(`#${id}`)}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`transition-colors duration-300 text-sm font-medium relative group hover:text-white ${isActive ? 'text-white' : 'text-gray-300'}`}
+                    className={`inline-flex items-center min-h-11 transition-colors duration-300 text-sm font-medium relative group hover:text-white ${isActive ? 'text-white' : 'text-gray-300'}`}
                   >
                     <span>{label}</span>
-                    <span className={`absolute bottom-0 left-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300 ${isActive ? 'w-full' : 'w-0'}`}></span>
+                    <span className={`absolute bottom-3 left-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300 ${isActive ? 'w-full' : 'w-0'}`}></span>
                   </a>
                 );
               })}
@@ -218,7 +223,7 @@ export default function Navbar({ onContactClick }) {
           <div className="flex md:hidden items-center justify-between w-full relative h-full">
             {/* Left: Hamburger Menu Icon with 44x44px touch target */}
             <div
-              className={`hamburger-menu ${isOpen ? 'open' : ''} group min-w-[44px] min-h-[44px] flex flex-col items-center justify-center cursor-pointer gap-[6px] -ml-2`}
+              className={`hamburger-menu ${isOpen ? 'open' : ''} group min-w-[2.75rem] min-h-[2.75rem] flex flex-col items-center justify-center cursor-pointer gap-[6px] -ml-2`}
               onClick={toggleMenu}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -233,11 +238,11 @@ export default function Navbar({ onContactClick }) {
               style={{ color: '#fff' }}
             >
               <div
-                className={`hamburger-line w-[22px] h-[2px] bg-current transition-[transform,opacity,margin] duration-300 ease-linear [transform-origin:50%_50%] ${isOpen ? 'translate-y-[4px] rotate-45' : ''
+                className={`hamburger-line w-[1.375rem] h-[2px] bg-current transition-[transform,opacity,margin] duration-300 ease-linear [transform-origin:50%_50%] ${isOpen ? 'translate-y-[4px] rotate-45' : ''
                   } group-hover:opacity-75`}
               />
               <div
-                className={`hamburger-line w-[22px] h-[2px] bg-current transition-[transform,opacity,margin] duration-300 ease-linear [transform-origin:50%_50%] ${isOpen ? '-translate-y-[4px] -rotate-45' : ''
+                className={`hamburger-line w-[1.375rem] h-[2px] bg-current transition-[transform,opacity,margin] duration-300 ease-linear [transform-origin:50%_50%] ${isOpen ? '-translate-y-[4px] -rotate-45' : ''
                   } group-hover:opacity-75`}
               />
             </div>
@@ -251,7 +256,7 @@ export default function Navbar({ onContactClick }) {
                     onContactClick();
                   }
                 }}
-                className="group btn-primary !text-sm !font-bold !px-3.5 !py-1.5 !gap-1 inline-flex items-center justify-center min-h-[38px]">
+                className="group btn-primary !text-sm !font-bold !px-3.5 !py-3 !gap-1 inline-flex items-center justify-center">
                 <span className="hidden sm:inline-flex items-center justify-center w-0 opacity-0 -translate-x-2 group-hover:w-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 overflow-hidden">
                   <ArrowUpRight className="w-4 h-4" strokeWidth={2.5} />
                 </span>
@@ -263,7 +268,7 @@ export default function Navbar({ onContactClick }) {
             </div>
 
             {/* Right: Logo */}
-            <Link href={sectionHref('#hero')} className="font-mono text-sm sm:text-base font-bold text-accent -mr-1">
+            <Link href={sectionHref('#hero')} className="inline-flex items-center min-h-11 font-mono text-sm sm:text-base font-bold text-accent -mr-1">
               anes.dev
             </Link>
           </div>
@@ -272,7 +277,7 @@ export default function Navbar({ onContactClick }) {
 
         {/* Mobile Expandable Cards Container */}
         <div
-          className={`card-nav-content md:hidden absolute left-0 right-0 top-[60px] p-2.5 flex flex-col gap-2 justify-start z-[1] transition-opacity duration-300 ${isOpen ? 'visible pointer-events-auto opacity-100' : 'invisible pointer-events-none opacity-0'
+          className={`card-nav-content md:hidden absolute inset-x-0 top-[3.75rem] max-h-[calc(100dvh-5.75rem)] overflow-y-auto overscroll-contain p-2.5 flex flex-col gap-2 justify-start z-[1] transition-opacity duration-300 ${isOpen ? 'visible pointer-events-auto opacity-100' : 'invisible pointer-events-none opacity-0'
             }`}
           aria-hidden={!isOpen}
         >
@@ -288,7 +293,7 @@ export default function Navbar({ onContactClick }) {
                 }
                 toggleMenu();
               }}
-              className="nav-card select-none flex items-center justify-between p-3.5 min-h-[44px] rounded-xl border border-accent bg-[#13111C] no-underline transition-all duration-300 hover:opacity-90 active:scale-[0.98]"
+              className="nav-card select-none shrink-0 flex items-center justify-between p-3.5 min-h-[2.75rem] rounded-xl border border-accent bg-[#13111C] no-underline transition-all duration-300 hover:opacity-90 active:scale-[0.98]"
             >
               <div className="flex flex-col gap-0.5">
                 <span className="font-bold text-base text-white">{item.label}</span>

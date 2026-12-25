@@ -12,8 +12,8 @@ const TURN_DURATION = 620; // même durée que .binder-leaf dans globals.css
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const pageClass = 'flex flex-col overflow-hidden bg-white text-[#05050f]';
-const leftClass = `${pageClass} px-4 pt-5 pb-6 sm:px-5 lg:py-[26px] lg:pl-[26px] lg:pr-10 lg:rounded-l-[10px]`;
-const rightClass = `${pageClass} px-4 pt-7 pb-5 sm:px-5 border-t lg:border-t-0 lg:border-l border-[#d5daea] rounded-b-lg lg:rounded-none lg:pt-[30px] lg:pb-6 lg:pl-[46px] lg:pr-7`;
+const leftClass = `${pageClass} px-4 pt-5 pb-6 sm:px-5 lg:py-[1.625rem] lg:pl-[1.625rem] lg:pr-10 lg:rounded-l-[0.625rem]`;
+const rightClass = `${pageClass} px-4 pt-7 pb-5 sm:px-5 border-t lg:border-t-0 lg:border-l border-[#d5daea] rounded-b-lg lg:rounded-none lg:pt-[1.875rem] lg:pb-6 lg:pl-[2.875rem] lg:pr-7`;
 
 function LeftPage({ project, isCopy = false }) {
   if (!project) return <div className={`${leftClass} max-lg:hidden`} />;
@@ -35,7 +35,7 @@ function LeftPage({ project, isCopy = false }) {
       {isCopy ? visual : (
         <ViewTransition key={project.slug} name={`visuel-${project.slug}`} share="visuel" default="none">{visual}</ViewTransition>
       )}
-      <h3 className="mt-[18px] lg:mt-[22px] text-[1.35rem] lg:text-[1.65rem] leading-tight lining-nums">{project.title}</h3>
+      <h3 className="mt-[1.125rem] lg:mt-[1.375rem] text-[1.35rem] lg:text-[1.65rem] leading-tight lining-nums">{project.title}</h3>
       <p className="mt-1.5 font-semibold text-[#535b70]">{project.category}</p>
     </div>
   );
@@ -44,10 +44,10 @@ function LeftPage({ project, isCopy = false }) {
 function RightPage({ project, position, total, onStep, onTechSelect, onClear }) {
   if (!project) {
     return (
-      <div className={`${rightClass} items-start justify-center min-h-[260px]`}>
+      <div className={`${rightClass} items-start justify-center min-h-[16.25rem]`}>
         <h3 className="text-[1.35rem] lg:text-[1.65rem] leading-tight">Aucun projet trouvé</h3>
         <p className="mt-2 text-[#30364a]">Essayez un autre nom ou une autre techno.</p>
-        <button type="button" onClick={onClear} className="mt-4 min-h-[46px] px-5 py-2 rounded-lg bg-btn text-white font-bold cursor-pointer transition-colors duration-200 hover:bg-deep">
+        <button type="button" onClick={onClear} className="mt-4 min-h-[2.875rem] px-5 py-2 rounded-lg bg-btn text-white font-bold cursor-pointer transition-colors duration-200 hover:bg-deep">
           Effacer la recherche
         </button>
       </div>
@@ -59,11 +59,11 @@ function RightPage({ project, position, total, onStep, onTechSelect, onClear }) 
 
   return (
     <div className={rightClass}>
-      <h4 className="mb-1.5 text-[15px] font-sans!">Le projet</h4>
+      <h4 className="mb-1.5 text-[0.9375rem] font-sans!">Le projet</h4>
       <p className="mb-6 text-[#30364a] leading-[1.6]">{project.description}</p>
       {project.stack.length > 0 && (
         <>
-          <h4 className="mb-1.5 text-[15px] font-sans!">Technologies</h4>
+          <h4 className="mb-1.5 text-[0.9375rem] font-sans!">Technologies</h4>
           <div className="flex flex-wrap gap-2">
             {project.stack.map((tech) => <TechBadge key={tech} tech={tech} solid onSelect={onTechSelect} />)}
           </div>
@@ -84,7 +84,7 @@ function RightPage({ project, position, total, onStep, onTechSelect, onClear }) 
           </a>
         )}
       </div>
-      <div className="flex items-center justify-between mt-4 pt-3 border-t border-[#d5daea] text-[15px] font-semibold text-[#535b70]">
+      <div className="flex items-center justify-between mt-4 pt-3 border-t border-[#d5daea] text-[0.9375rem] font-semibold text-[#535b70]">
         <button type="button" onClick={() => onStep(-1)} disabled={total < 2} className={stepClass}>Précédent</button>
         <span>{position} sur {total}</span>
         <button type="button" onClick={() => onStep(1)} disabled={total < 2} className={stepClass}>Suivant</button>
@@ -197,18 +197,18 @@ export default function Projects({ techFilter = null }) {
   const oldLeft = turn && <LeftPage project={turn.from} isCopy />;
 
   return (
-    <section id="projects" className="py-16 md:py-24 px-6 bg-[#05050f]">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="mb-8 text-3xl md:text-5xl font-bold">
+    <section id="projects" className="section-y bg-[#05050f]">
+      <div className="wrap">
+        <h2 className="mb-8 title-section font-bold">
           Une sélection de mes projets{' '}
           <span className="accent-text">récents</span>
         </h2>
 
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3.5 mb-[26px]">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3.5 mb-[1.625rem]">
           <ProjectSearch query={query} onChange={changeQuery} count={hits.length} inputRef={inputRef} />
           <Link
             href={query.trim() && hits.length ? `/projects?q=${encodeURIComponent(query.trim())}` : '/projects'}
-            className="w-full md:w-auto md:ml-auto inline-flex items-center justify-center min-h-[52px] px-6 py-2 rounded-lg bg-btn text-white font-bold transition-colors duration-200 hover:bg-deep"
+            className="w-full md:w-auto md:ml-auto inline-flex items-center justify-center min-h-[3.25rem] px-6 py-2 rounded-lg bg-btn text-white font-bold transition-colors duration-200 hover:bg-deep"
           >
             {query.trim() && hits.length
               ? hits.length > 1 ? `Voir les ${hits.length} résultats` : 'Voir le résultat'
@@ -219,13 +219,13 @@ export default function Projects({ techFilter = null }) {
         <div
           ref={binderRef}
           id={current ? `projet-${current.slug}` : undefined}
-          className="flex flex-col-reverse lg:grid lg:grid-cols-[minmax(0,1fr)_224px]"
+          className="flex flex-col-reverse lg:grid lg:grid-cols-[minmax(0,1fr)_clamp(13rem,19%,14rem)]"
           onClickCapture={(e) => { if (e.target.closest('a')) projectsView.from = '/'; }}
         >
-          <div className="p-3 lg:p-4 bg-btn rounded-b-[18px] lg:rounded-r-none lg:rounded-l-[20px]">
+          <div className="p-3 lg:p-4 bg-btn rounded-b-[1.125rem] lg:rounded-r-none lg:rounded-l-[1.25rem]">
             <div
               ref={pagesRef}
-              className="relative lg:grid lg:grid-cols-2 lg:h-[470px] lg:perspective-[2400px]"
+              className="relative lg:grid lg:grid-cols-2 lg:min-h-[29.375rem] lg:perspective-[2400px]"
             >
               <LeftPage project={current} />
               {currentRight}
@@ -256,7 +256,7 @@ export default function Projects({ techFilter = null }) {
             role="group"
             aria-label="Onglets du classeur"
             onKeyDown={handleTabKeyDown}
-            className="relative z-1 flex items-end lg:items-stretch lg:flex-col gap-1.5 px-3 lg:px-0 lg:py-4 -mb-3 lg:mb-0 lg:-ml-4 lg:max-h-[502px] overflow-x-auto lg:overflow-x-hidden overflow-y-hidden lg:overflow-y-auto [scrollbar-width:none]"
+            className="relative z-1 flex items-end lg:items-stretch lg:flex-col gap-1.5 px-3 lg:px-0 lg:py-4 -mb-3 lg:mb-0 lg:-ml-4 lg:max-h-[31.375rem] overflow-x-auto lg:overflow-x-hidden overflow-y-hidden lg:overflow-y-auto [scrollbar-width:none]"
           >
             {hits.map((project, i) => {
               const isOpen = project === current;
@@ -266,10 +266,10 @@ export default function Projects({ techFilter = null }) {
                   type="button"
                   aria-current={isOpen}
                   onClick={() => openProject(project.slug, i + 1 > position ? 1 : -1)}
-                  className={`shrink-0 text-left text-sm leading-tight font-bold max-lg:whitespace-nowrap rounded-t-[10px] lg:rounded-tl-none lg:rounded-r-[10px] cursor-pointer -outline-offset-4! transition-[margin,background-color,color] duration-200 ${
+                  className={`shrink-0 text-left text-sm leading-tight font-bold max-lg:whitespace-nowrap rounded-t-[0.625rem] lg:rounded-tl-none lg:rounded-r-[0.625rem] cursor-pointer -outline-offset-4! transition-[margin,background-color,color] duration-200 ${
                     isOpen
-                      ? 'min-h-[66px] px-4 pt-1.5 pb-[18px] lg:min-h-[53px] lg:py-1.5 lg:pl-8 bg-white text-[#05050f]'
-                      : 'min-h-[46px] mb-3 px-4 py-1.5 lg:min-h-[53px] lg:mb-0 lg:ml-4 lg:mr-6 lg:hover:mr-3 bg-[#1c2236] text-[#c3c9d8] hover:bg-[#2a3250] hover:text-white'
+                      ? 'min-h-[4.125rem] px-4 pt-1.5 pb-[1.125rem] lg:min-h-[3.3125rem] lg:py-1.5 lg:pl-8 bg-white text-[#05050f]'
+                      : 'min-h-[2.875rem] mb-3 px-4 py-1.5 lg:min-h-[3.3125rem] lg:mb-0 lg:ml-4 lg:mr-6 lg:hover:mr-3 bg-[#1c2236] text-[#c3c9d8] hover:bg-[#2a3250] hover:text-white'
                   }`}
                 >
                   {project.title}
