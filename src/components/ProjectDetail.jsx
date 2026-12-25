@@ -3,6 +3,7 @@
 import { useRef, useState, ViewTransition } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react';
+import ProjectGallery from '@/components/ProjectGallery';
 import ProjectVisual from '@/components/ProjectVisual';
 import TechBadge from '@/components/TechBadge';
 import { getProject, projectsView } from '@/data/projects';
@@ -33,7 +34,7 @@ export default function ProjectDetail({ slug }) {
   const dialogRef = useRef(null);
   // Retour au classeur, ou à la page « Tous les projets » si l'on en vient
   const [backHref] = useState(() => `${projectsView.from}#projet-${slug}`);
-  // null : fermé, 'main' : visuel principal, sinon chemin de l'aperçu
+  // null : fermé, 'main' : visuel principal, sinon { src, phone } de l'aperçu
   const [zoomed, setZoomed] = useState(null);
 
   const openZoom = (target) => {
@@ -126,19 +127,7 @@ export default function ProjectDetail({ slug }) {
               {project.previews.length > 0 && (
                 <section>
                   <SectionTitle>Aperçus</SectionTitle>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {project.previews.map((src, i) => (
-                      <button
-                        key={src}
-                        type="button"
-                        onClick={() => openZoom(src)}
-                        aria-label={`Agrandir l'aperçu ${i + 1}`}
-                        className={`${zoomableClass} border rounded-lg`}
-                      >
-                        <img src={src} alt={`${project.title}, aperçu ${i + 1}`} loading="lazy" className="w-full h-full object-cover object-top" />
-                      </button>
-                    ))}
-                  </div>
+                  <ProjectGallery title={project.title} groups={project.previews} onZoom={(src, phone) => openZoom({ src, phone })} />
                 </section>
               )}
             </div>
@@ -195,10 +184,12 @@ export default function ProjectDetail({ slug }) {
         aria-label="Image agrandie"
         onClick={() => dialogRef.current.close()}
         onClose={() => setZoomed(null)}
-        className="m-auto p-0 w-[min(1200px,94vw)] max-w-none max-h-[92vh] aspect-video overflow-hidden rounded-xl bg-[#0f0f23] cursor-zoom-out backdrop:bg-black/90"
+        className={`m-auto p-0 max-w-none max-h-[92vh] overflow-hidden rounded-xl bg-[#0f0f23] cursor-zoom-out backdrop:bg-black/90 ${
+          zoomed?.phone ? 'w-[min(94vw,42.5vh)] aspect-[390/844]' : 'w-[min(1200px,94vw)] aspect-video'
+        }`}
       >
         {zoomed === 'main' && <ProjectVisual project={project} />}
-        {zoomed && zoomed !== 'main' && <img src={zoomed} alt={`${project.title}, aperçu agrandi`} className="w-full h-full object-contain" />}
+        {zoomed?.src && <img src={zoomed.src} alt={`${project.title}, aperçu agrandi`} className="w-full h-full object-contain" />}
       </dialog>
     </main>
   );

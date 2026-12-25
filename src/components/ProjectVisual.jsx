@@ -1,4 +1,4 @@
-// Image d'un projet, ou illustration provisoire tant que project.image est vide.
+// Image d'un projet, ou illustration dessinée si project.image est vide.
 
 const label = { fontFamily: 'var(--font-nunito), sans-serif', fontWeight: 700 };
 
@@ -161,13 +161,8 @@ export default function ProjectVisual({ project, className = '' }) {
   if (!Illustration) return null;
 
   return (
-    <>
-      <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={`w-full h-full ${className}`}>
-        <Illustration />
-      </svg>
-      <span className="absolute left-3 bottom-2.5 px-2.5 py-0.5 rounded-full bg-[#05050f] text-[#e2e8f0] text-xs">
-        Illustration provisoire
-      </span>
-    </>
+    <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={`w-full h-full ${className}`}>
+      <Illustration />
+    </svg>
   );
 }

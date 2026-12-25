@@ -4,8 +4,9 @@
 // Pour ajouter les photos d'un projet :
 //   1. déposer les fichiers dans public/projects/
 //   2. image: '/projects/esiflow.png'                 → image principale, en 16:9
-//   3. previews: ['/projects/esiflow-1.png', ...]     → galerie « Aperçus »
-// Sans image, une illustration provisoire s'affiche (ProjectVisual.jsx).
+//   3. previews: [{ label: 'Ordinateur', images: ['/projects/esiflow-1.png', ...] }]
+//      → galerie « Aperçus », un onglet par groupe ; phone: true pour des captures de téléphone
+// Sans image, une illustration dessinée s'affiche (ProjectVisual.jsx).
 
 export const projects = [
   {
@@ -32,22 +33,52 @@ export const projects = [
   {
     slug: 'esi-grade',
     title: 'ESI GRADE',
-    role: 'Développeur Full-Stack (solo)',
+    role: 'Développeur Front-End (solo)',
     category: 'Web',
     type: 'Projet personnel',
-    description: 'Plateforme permettant aux étudiants ESI de calculer leurs moyennes et suivre leur progression via un dashboard avancé.',
-    fullDescription: 'ESI GRADE est une application complète permettant aux étudiants de gérer leurs notes académiques. Elle offre un système de calcul automatisé des moyennes, un historique détaillé et des visualisations graphiques pour suivre la progression académique.',
-    myRole: "J'ai développé l'application de bout en bout, du backend (Node.js + Express) à la base de données (MongoDB) et le frontend (Next.js), implémentant des algorithmes de calcul complexes et une interface responsive.",
-    stack: ['Next.js', 'Node.js', 'Express', 'MongoDB'],
-    fullStack: ['Next.js', 'Node.js', 'Express', 'MongoDB', 'JWT Auth'],
+    description: "Calculateur de moyennes pour les étudiants de l'ESI : par module, par UE et par semestre, avec graphiques et export.",
+    fullDescription: "ESI GRADE permet aux étudiants de l'ESI de calculer leurs moyennes selon le programme officiel, de la 1CP à la 1CS. On choisit son semestre, on saisit ses notes, puis on obtient sa moyenne générale, les UE validées et des graphiques. Les notes restent dans le navigateur : elles ne sont jamais envoyées.",
+    myRole: "J'ai conçu et développé l'application seul : l'interface en mode sombre et clair, le calcul des moyennes et des UE, la validation des notes, les graphiques et l'export des résultats.",
+    stack: ['Next.js', 'React.js', 'Tailwind CSS'],
+    fullStack: ['Next.js', 'React.js', 'Tailwind CSS', 'JavaScript'],
     impact: [
-      'Plus de 50 étudiants utilisant la plateforme',
-      'Calcul automatisé des moyennes avec précision',
-      'Dashboard personnalisé pour chaque étudiant',
+      'Calcul automatique des moyennes par module, par UE et par semestre',
+      "Sauvegarde automatique des notes sur l'appareil",
+      'Export des résultats en PDF et en Excel',
+      'Utilisable sur téléphone comme sur ordinateur',
     ],
     github: 'https://github.com/AnesHannachi/esi-grade',
-    image: null,
-    previews: [],
+    image: '/projects/esi-grade.webp',
+    previews: [
+      {
+        label: 'Mode sombre',
+        images: [
+          '/projects/esi-grade-niveau.webp',
+          '/projects/esi-grade-notes.webp',
+          '/projects/esi-grade-resultats.webp',
+          '/projects/esi-grade-graphiques.webp',
+        ],
+      },
+      {
+        label: 'Mode clair',
+        images: [
+          '/projects/esi-grade-clair-accueil.webp',
+          '/projects/esi-grade-clair-notes.webp',
+          '/projects/esi-grade-clair-resultats.webp',
+          '/projects/esi-grade-clair-graphiques.webp',
+        ],
+      },
+      {
+        label: 'Mobile',
+        phone: true,
+        images: [
+          '/projects/esi-grade-mobile-accueil.webp',
+          '/projects/esi-grade-mobile-notes.webp',
+          '/projects/esi-grade-mobile-resultats.webp',
+          '/projects/esi-grade-mobile-resultats-clair.webp',
+        ],
+      },
+    ],
   },
   {
     slug: 'cse-bots',
@@ -127,15 +158,35 @@ export const projects = [
     role: 'Développeur Front-End',
     category: 'Web',
     type: "Projet d'équipe",
-    description: "Participation à la création du site web de DataHack 2, un événement du Club Scientifique de l'ESI (CSE).",
-    fullDescription: "Site web de DataHack 2, un événement organisé par le Club Scientifique de l'ESI (CSE). Il présente l'événement, les ateliers, les mentors, le programme et les partenaires, avec une FAQ et un formulaire d'inscription en plusieurs étapes.",
+    description: "Participation à la création du site web de DataHack 2, un datathon du Club Scientifique de l'ESI (CSE).",
+    fullDescription: "Site web de DataHack 2, un datathon de trois jours organisé par le Club Scientifique de l'ESI (CSE) en février 2025. Il présente l'événement, les ateliers, les mentors, le programme et les partenaires, avec une FAQ et un formulaire d'inscription en plusieurs étapes.",
     myRole: "Au sein de l'équipe du club, j'ai développé l'écran de confirmation d'inscription, affiché au participant à la fin du formulaire.",
     stack: ['Next.js', 'React.js', 'Tailwind CSS'],
     fullStack: ['Next.js', 'React.js', 'Tailwind CSS', 'JavaScript'],
     impact: [],
     github: 'https://github.com/ScientificClubofESI/datahack_2.0-website',
-    image: null,
-    previews: [],
+    demo: 'https://datahack-2k25.cse.club',
+    image: '/projects/datahack.webp',
+    previews: [
+      {
+        label: 'Ordinateur',
+        images: [
+          '/projects/datahack-inscription.webp',
+          '/projects/datahack-agenda.webp',
+          '/projects/datahack-faq.webp',
+        ],
+      },
+      {
+        label: 'Mobile',
+        phone: true,
+        images: [
+          '/projects/datahack-mobile-accueil.webp',
+          '/projects/datahack-mobile-agenda.webp',
+          '/projects/datahack-mobile-faq.webp',
+          '/projects/datahack-mobile-inscription.webp',
+        ],
+      },
+    ],
   },
   {
     slug: 'portfolio',
@@ -156,10 +207,25 @@ export const projects = [
     github: 'https://github.com/AnesHannachi/portfolio-v2',
     image: '/projects/portfolio.webp',
     previews: [
-      '/projects/portfolio-classeur.webp',
-      '/projects/portfolio-a-propos.webp',
-      '/projects/portfolio-parcours.webp',
-      '/projects/portfolio-contact.webp',
+      {
+        label: 'Ordinateur',
+        images: [
+          '/projects/portfolio-classeur.webp',
+          '/projects/portfolio-a-propos.webp',
+          '/projects/portfolio-parcours.webp',
+          '/projects/portfolio-contact.webp',
+        ],
+      },
+      {
+        label: 'Mobile',
+        phone: true,
+        images: [
+          '/projects/portfolio-mobile-accueil.webp',
+          '/projects/portfolio-mobile-classeur.webp',
+          '/projects/portfolio-mobile-parcours.webp',
+          '/projects/portfolio-mobile-contact.webp',
+        ],
+      },
     ],
   },
 ];
