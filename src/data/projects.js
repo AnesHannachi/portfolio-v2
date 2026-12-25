@@ -116,7 +116,7 @@ export const projects = [
       'Analyse et refactorisation automatisée de 1000+ lignes de code',
       'Démonstration réussie lors de présentations académiques',
     ],
-    github: 'https://github.com/AnesHannachi/refactoring-swarm-equipe-19',
+    github: 'https://github.com/RootAccessX/refactoring-swarm-equipe-19',
     image: null,
     previews: [],
   },
