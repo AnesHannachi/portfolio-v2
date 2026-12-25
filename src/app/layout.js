@@ -1,16 +1,19 @@
-import { Nunito, Syne } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 
-const interFont = Nunito({
-  subsets: ['latin'],
+// Polices hébergées dans le projet : aucun appel à Google pendant la compilation.
+const nunitoFont = localFont({
+  src: './fonts/nunito-latin.woff2',
   variable: '--font-nunito',
-  weight: ['400', '500', '600', '700'],
+  weight: '400 700',
+  style: 'normal',
 })
 
-const syneFont = Syne({
-  subsets: ['latin'],
+const syneFont = localFont({
+  src: './fonts/syne-latin.woff2',
   variable: '--font-syne',
-  weight: ['700', '800'],
+  weight: '700 800',
+  style: 'normal',
 })
 
 export const metadata = {
@@ -25,7 +28,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" data-scroll-behavior="smooth" className={`${interFont.variable} ${syneFont.variable} scroll-smooth`}>
+    <html lang="fr" data-scroll-behavior="smooth" className={`${nunitoFont.variable} ${syneFont.variable} scroll-smooth`}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
