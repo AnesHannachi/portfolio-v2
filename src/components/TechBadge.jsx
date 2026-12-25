@@ -1,3 +1,4 @@
+import { FileText, ScanText } from 'lucide-react';
 import { FaReact, FaNodeJs, FaPython } from 'react-icons/fa';
 import {
   SiNextdotjs,
@@ -10,6 +11,11 @@ import {
   SiFastapi,
   SiHuggingface,
   SiPytest,
+  SiPydantic,
+  SiPytorch,
+  SiMeta,
+  SiOpencv,
+  SiUv,
   SiGsap,
 } from 'react-icons/si';
 import { TbApi } from 'react-icons/tb';
@@ -27,7 +33,17 @@ const techIcons = {
   'LangChain':    { icon: SiLangchain,   color: '#ffffff' },
   'LangGraph':    { icon: SiLanggraph,   color: '#ffffff' },
   'FastAPI':      { icon: SiFastapi,     color: '#00A393' },
-  'Transformers': { icon: SiHuggingface, color: '#FFD21E' },
+  'Hugging Face': { icon: SiHuggingface, color: '#FFD21E' },
+  'Pydantic':     { icon: SiPydantic,    color: '#E92063' },
+  'PyTorch':      { icon: SiPytorch,     color: '#EE4C2C' },
+  'NLLB-200':     { icon: SiMeta,        color: '#0082FB' },
+  'OpenCV':       { icon: SiOpencv,      color: '#5C9DFF' },
+  'Astral uv':    { icon: SiUv,          color: '#DE5FE9' },
+  // Sans logo officiel dans react-icons : pictogramme
+  'Tesseract OCR': { icon: ScanText,     color: '#5C9DFF' },
+  'EasyOCR':      { icon: ScanText,      color: '#5C9DFF' },
+  'PyMuPDF':      { icon: FileText,      color: '#F97316' },
+  'pdfplumber':   { icon: FileText,      color: '#F97316' },
   'Pytest':       { icon: SiPytest,      color: '#0A9EDC' },
   'GSAP':         { icon: SiGsap,        color: '#0AE448' },
   'LLM APIs':     { icon: TbApi,         color: '#F97316' },

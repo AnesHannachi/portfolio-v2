@@ -1,5 +1,6 @@
 'use client';
 
+import { FileText, ScanText } from 'lucide-react';
 import { FaReact, FaNodeJs, FaGitAlt, FaGithub } from 'react-icons/fa';
 import {
   SiNextdotjs,
@@ -13,9 +14,17 @@ import {
   SiJavascript,
   SiHtml5,
   SiPython,
+  SiFastapi,
+  SiPydantic,
+  SiPytorch,
+  SiHuggingface,
+  SiMeta,
+  SiOpencv,
+  SiUv,
+  SiPytest,
 } from 'react-icons/si';
 import { IoLogoCss3 } from 'react-icons/io5';
-import { FigmaColorLogo, PythonColorLogo } from '@/components/ColorLogos';
+import { FigmaColorLogo, OpenCvColorLogo, PytestColorLogo, PythonColorLogo } from '@/components/ColorLogos';
 
 // color : couleur réelle de la marque au survol (blanc pour les marques noires, illisibles sur ce fond)
 // colorLogo : version complète pour les logos à plusieurs couleurs
@@ -36,7 +45,23 @@ const skills = [
   { name: 'Python',       icon: SiPython,      colorLogo: PythonColorLogo },
   { name: 'LangChain',    icon: SiLangchain,   color: '#ffffff' },
   { name: 'LangGraph',    icon: SiLanggraph,   color: '#ffffff' },
+  { name: 'FastAPI',      icon: SiFastapi,     color: '#009688' },
+  { name: 'Pydantic',     icon: SiPydantic,    color: '#E92063' },
+  { name: 'PyTorch',      icon: SiPytorch,     color: '#EE4C2C' },
+  { name: 'Hugging Face', icon: SiHuggingface, color: '#FFD21E' },
+  { name: 'NLLB-200',     icon: SiMeta,        color: '#0082FB' },
+  { name: 'OpenCV',       icon: SiOpencv,      colorLogo: OpenCvColorLogo },
+  // Sans logo officiel dans react-icons : pictogramme
+  { name: 'Tesseract OCR', icon: ScanText,     color: '#5C9DFF' },
+  { name: 'EasyOCR',      icon: ScanText,      color: '#5C9DFF' },
+  { name: 'PyMuPDF',      icon: FileText,      color: '#F97316' },
+  { name: 'pdfplumber',   icon: FileText,      color: '#F97316' },
+  { name: 'Astral uv',    icon: SiUv,          color: '#DE5FE9' },
+  { name: 'Pytest',       icon: SiPytest,      colorLogo: PytestColorLogo },
 ];
+
+// Durée d'un tour : 2,5 s par logo, pour garder la même vitesse si la liste change
+const DURATION = `${skills.length * 2.5}s`;
 
 // 5 copies pour une boucle sans coupure : l'animation avance de 20 %, soit une copie
 const COPIES = 5;
@@ -86,7 +111,7 @@ export default function Skills({ onTechSelect }) {
 
       {/* Bande défilante : pause au survol, clic = projets qui utilisent la techno */}
       <div className="skills-marquee w-full overflow-hidden motion-reduce:overflow-x-auto py-2">
-        <div className="flex w-max animate-scroll-left" style={{ '--duration': '40s' }}>
+        <div className="flex w-max animate-scroll-left" style={{ '--duration': DURATION }}>
           {Array.from({ length: COPIES }, (_, copy) =>
             skills.map((skill) => (
               <SkillItem key={`${copy}-${skill.name}`} skill={skill} isCopy={copy > 0} onSelect={onTechSelect} />
