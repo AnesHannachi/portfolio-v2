@@ -28,7 +28,8 @@ import { FigmaColorLogo, OpenCvColorLogo, PytestColorLogo, PythonColorLogo } fro
 
 // color : couleur réelle de la marque au survol (blanc pour les marques noires, illisibles sur ce fond)
 // colorLogo : version complète pour les logos à plusieurs couleurs
-const skills = [
+// Ligne du haut : web et outils
+const webSkills = [
   { name: 'HTML',         icon: SiHtml5,       color: '#E34F26' },
   { name: 'CSS',          icon: IoLogoCss3,    color: '#1572B6' },
   { name: 'JavaScript',   icon: SiJavascript,  color: '#F7DF1E' },
@@ -42,6 +43,10 @@ const skills = [
   { name: 'Git',          icon: FaGitAlt,      color: '#F05032' },
   { name: 'GitHub',       icon: FaGithub,      color: '#ffffff' },
   { name: 'Figma',        icon: SiFigma,       colorLogo: FigmaColorLogo },
+];
+
+// Ligne du bas : Python et IA
+const aiSkills = [
   { name: 'Python',       icon: SiPython,      colorLogo: PythonColorLogo },
   { name: 'LangChain',    icon: SiLangchain,   color: '#ffffff' },
   { name: 'LangGraph',    icon: SiLanggraph,   color: '#ffffff' },
@@ -59,9 +64,6 @@ const skills = [
   { name: 'Astral uv',    icon: SiUv,          color: '#DE5FE9' },
   { name: 'Pytest',       icon: SiPytest,      colorLogo: PytestColorLogo },
 ];
-
-// Durée d'un tour : 2,5 s par logo, pour garder la même vitesse si la liste change
-const DURATION = `${skills.length * 2.5}s`;
 
 // 5 copies pour une boucle sans coupure : l'animation avance de 20 %, soit une copie
 const COPIES = 5;
@@ -100,6 +102,25 @@ function SkillItem({ skill, isCopy, onSelect }) {
   );
 }
 
+// Bande défilante : pause au survol, clic = projets qui utilisent la techno
+// Durée d'un tour : 2,5 s par logo, pour garder la même vitesse sur les deux lignes
+function SkillRow({ skills, reverse = false, onSelect }) {
+  return (
+    <div className="skills-marquee w-full overflow-hidden motion-reduce:overflow-x-auto py-2">
+      <div
+        className="flex w-max animate-scroll-left"
+        style={{ '--duration': `${skills.length * 2.5}s`, animationDirection: reverse ? 'reverse' : undefined }}
+      >
+        {Array.from({ length: COPIES }, (_, copy) =>
+          skills.map((skill) => (
+            <SkillItem key={`${copy}-${skill.name}`} skill={skill} isCopy={copy > 0} onSelect={onSelect} />
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function Skills({ onTechSelect }) {
   return (
     <section id="skills" className="py-8 md:py-16 overflow-hidden">
@@ -109,15 +130,10 @@ export default function Skills({ onTechSelect }) {
         </h2>
       </div>
 
-      {/* Bande défilante : pause au survol, clic = projets qui utilisent la techno */}
-      <div className="skills-marquee w-full overflow-hidden motion-reduce:overflow-x-auto py-2">
-        <div className="flex w-max animate-scroll-left" style={{ '--duration': DURATION }}>
-          {Array.from({ length: COPIES }, (_, copy) =>
-            skills.map((skill) => (
-              <SkillItem key={`${copy}-${skill.name}`} skill={skill} isCopy={copy > 0} onSelect={onTechSelect} />
-            ))
-          )}
-        </div>
+      {/* Deux lignes qui défilent en sens inverse */}
+      <div className="space-y-6 md:space-y-10">
+        <SkillRow skills={webSkills} onSelect={onTechSelect} />
+        <SkillRow skills={aiSkills} reverse onSelect={onTechSelect} />
       </div>
     </section>
   );
