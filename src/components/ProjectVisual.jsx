@@ -97,16 +97,50 @@ function RefactoringSwarmArt() {
   );
 }
 
+// Drapeaux dessinés en 60 × 40, coins arrondis et contour blanc
+function Flag({ x, y, children }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <svg width="66" height="44" viewBox="0 0 60 40">{children}</svg>
+      <rect width="66" height="44" rx="7" fill="none" stroke="#fff" strokeWidth="6" />
+      <rect x="-3" y="-3" width="72" height="50" rx="10" fill="none" stroke="#cfd4e6" />
+    </g>
+  );
+}
+
+function SpainFlag(props) {
+  return (
+    <Flag {...props}>
+      <rect width="60" height="40" fill="#AA151B" />
+      <rect y="10" width="60" height="20" fill="#F1BF00" />
+    </Flag>
+  );
+}
+
+function UkFlag(props) {
+  return (
+    <Flag {...props}>
+      <rect width="60" height="40" fill="#012169" />
+      <path d="M0 0 60 40M60 0 0 40" stroke="#fff" strokeWidth="8" />
+      <path d="M0 0 60 40M60 0 0 40" stroke="#C8102E" strokeWidth="3" />
+      <path d="M30 0v40M0 20h60" stroke="#fff" strokeWidth="13" />
+      <path d="M30 0v40M0 20h60" stroke="#C8102E" strokeWidth="8" />
+    </Flag>
+  );
+}
+
 function MedTranslateArt() {
   return (
     <>
       <rect width="640" height="400" fill="#b9c6ff" />
       <rect x="56" y="62" width="400" height="118" rx="24" fill="#fff" />
-      <text x="86" y="106" fontSize="17" fill="#535b70" style={label}>Français</text>
-      <text x="86" y="146" fontSize="25" fill="#05050f" style={label}>Hypertension artérielle</text>
+      <text x="86" y="106" fontSize="17" fill="#535b70" style={label}>Espagnol</text>
+      <text x="86" y="146" fontSize="25" fill="#05050f" style={label}>Hipertensión arterial</text>
+      <SpainFlag x={362} y={99} />
       <rect x="184" y="220" width="400" height="118" rx="24" fill="var(--btn)" />
       <text x="214" y="264" fontSize="17" fill="#fff" style={label}>Anglais</text>
       <text x="214" y="304" fontSize="25" fill="#fff" style={label}>Arterial hypertension</text>
+      <UkFlag x={490} y={257} />
       <path d="M118 212v64h42m-14-16 16 16-16 16" fill="none" stroke="#05050f" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
     </>
   );
