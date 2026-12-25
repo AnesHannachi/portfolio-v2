@@ -27,8 +27,37 @@ export const projects = [
     ],
     github: 'https://github.com/AnesHannachi/esi_flow_front',
     demo: 'https://esi-flow.vercel.app', // site en ligne, facultatif
-    image: null,
-    previews: [],
+    image: '/projects/esiflow.webp',
+    previews: [
+      {
+        label: 'Mode clair',
+        images: [
+          '/projects/esiflow-connexion.webp',
+          '/projects/esiflow-tableau-de-bord.webp',
+          '/projects/esiflow-demandes.webp',
+          '/projects/esiflow-parametres.webp',
+        ],
+      },
+      {
+        label: 'Mode sombre',
+        images: [
+          '/projects/esiflow-connexion-sombre.webp',
+          '/projects/esiflow-taches.webp',
+          '/projects/esiflow-demande.webp',
+          '/projects/esiflow-notifications.webp',
+        ],
+      },
+      {
+        label: 'Mobile',
+        phone: true,
+        images: [
+          '/projects/esiflow-mobile-accueil.webp',
+          '/projects/esiflow-mobile-connexion.webp',
+          '/projects/esiflow-mobile-accueil-sombre.webp',
+          '/projects/esiflow-mobile-connexion-sombre.webp',
+        ],
+      },
+    ],
   },
   {
     slug: 'esi-grade',
