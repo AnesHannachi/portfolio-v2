@@ -266,6 +266,17 @@ export const projects = [
         ],
       },
       {
+        label: 'Couleurs',
+        images: [
+          '/projects/portfolio-cyan-accueil.webp',
+          '/projects/portfolio-cyan-classeur.webp',
+          '/projects/portfolio-turquoise-accueil.webp',
+          '/projects/portfolio-turquoise-a-propos.webp',
+          '/projects/portfolio-petrole-accueil.webp',
+          '/projects/portfolio-petrole-parcours.webp',
+        ],
+      },
+      {
         label: 'Mobile',
         phone: true,
         images: [
