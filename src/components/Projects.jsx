@@ -197,7 +197,7 @@ export default function Projects({ techFilter = null }) {
   const oldLeft = turn && <LeftPage project={turn.from} isCopy />;
 
   return (
-    <section id="projects" className="section-y bg-[#05050f]">
+    <section id="projects" className="section-y bg-page">
       <div className="wrap">
         <h2 className="mb-8 title-section font-bold">
           Une sélection de mes projets{' '}
@@ -268,8 +268,8 @@ export default function Projects({ techFilter = null }) {
                   onClick={() => openProject(project.slug, i + 1 > position ? 1 : -1)}
                   className={`shrink-0 text-left text-sm leading-tight font-bold max-lg:whitespace-nowrap rounded-t-[0.625rem] lg:rounded-tl-none lg:rounded-r-[0.625rem] cursor-pointer -outline-offset-4! transition-[margin,background-color,color] duration-200 ${
                     isOpen
-                      ? 'min-h-[4.125rem] px-4 pt-1.5 pb-[1.125rem] lg:min-h-[3.3125rem] lg:py-1.5 lg:pl-8 bg-white text-[#05050f]'
-                      : 'min-h-[2.875rem] mb-3 px-4 py-1.5 lg:min-h-[3.3125rem] lg:mb-0 lg:ml-4 lg:mr-6 lg:hover:mr-3 bg-[#1c2236] text-[#c3c9d8] hover:bg-[#2a3250] hover:text-white'
+                      ? 'binder-tab-open min-h-[4.125rem] px-4 pt-1.5 pb-[1.125rem] lg:min-h-[3.3125rem] lg:py-1.5 lg:pl-8 bg-white text-[#05050f]'
+                      : 'min-h-[2.875rem] mb-3 px-4 py-1.5 lg:min-h-[3.3125rem] lg:mb-0 lg:ml-4 lg:mr-6 lg:hover:mr-3 bg-tab text-tab-ink hover:bg-tab-hover hover:text-ink'
                   }`}
                 >
                   {project.title}

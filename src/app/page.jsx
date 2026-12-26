@@ -16,7 +16,7 @@ export default function Home() {
   const selectTech = (tech) => setTechFilter({ tech });
 
   return (
-    <main className="min-h-screen bg-[#05050f] text-white">
+    <main className="min-h-screen bg-page text-ink">
       <Navbar onContactClick={() => setIsContactOpen(true)} />
       <Hero onContactClick={() => setIsContactOpen(true)} />
       <About onContactClick={() => setIsContactOpen(true)} onTechSelect={selectTech} />

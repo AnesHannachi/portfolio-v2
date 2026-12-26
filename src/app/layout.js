@@ -1,6 +1,9 @@
 import localFont from 'next/font/local'
 import './globals.css'
 
+// Avant le premier affichage, pour éviter un éclair sombre quand le mode clair est choisi
+const themeScript = "try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch{}";
+
 // Polices hébergées dans le projet : aucun appel à Google pendant la compilation.
 const nunitoFont = localFont({
   src: './fonts/nunito-latin.woff2',
@@ -22,19 +25,20 @@ export const metadata = {
 }
 
 export const viewport = {
-  colorScheme: 'dark',
+  colorScheme: 'dark light',
   themeColor: '#05050f',
 }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" data-scroll-behavior="smooth" className={`${nunitoFont.variable} ${syneFont.variable} scroll-smooth`}>
+    <html lang="fr" suppressHydrationWarning data-scroll-behavior="smooth" className={`${nunitoFont.variable} ${syneFont.variable} scroll-smooth`}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/icon.png" type="image/png" sizes="any" />
       </head>
-      <body className="antialiased bg-[#05050f] text-[#e2e8f0]">
+      <body className="antialiased bg-page text-foreground">
         {children}
       </body>
     </html>

@@ -14,7 +14,7 @@ export default function ProjectGallery({ title, groups, onZoom }) {
   return (
     <>
       {groups.length > 1 && (
-        <div role="group" aria-label="Choisir les aperçus" className="inline-flex flex-wrap gap-1 p-1 mb-4 rounded-lg bg-[#0f0f1a]">
+        <div role="group" aria-label="Choisir les aperçus" className="inline-flex flex-wrap gap-1 p-1 mb-4 rounded-lg bg-panel">
           {groups.map((group, i) => (
             <button
               key={group.label}
@@ -22,7 +22,7 @@ export default function ProjectGallery({ title, groups, onZoom }) {
               aria-pressed={i === open}
               onClick={() => setOpen(i)}
               className={`min-h-11 px-3 sm:px-4 rounded-md text-sm sm:text-base font-semibold cursor-pointer transition-colors duration-200 ${
-                i === open ? 'bg-btn text-white' : 'text-gray-400 hover:text-white'
+                i === open ? 'bg-btn text-white' : 'text-muted hover:text-ink'
               }`}
             >
               {group.label}
@@ -38,7 +38,7 @@ export default function ProjectGallery({ title, groups, onZoom }) {
             type="button"
             onClick={() => onZoom(src, phone)}
             aria-label={`Agrandir l'aperçu ${i + 1} (${label})`}
-            className={`block w-full overflow-hidden bg-[#0f0f23] border-[#1e1e3f] cursor-zoom-in transition-colors duration-200 hover:border-accent ${
+            className={`block w-full overflow-hidden bg-[#0f0f23] border-frame cursor-zoom-in transition-colors duration-200 hover:border-accent ${
               phone ? 'aspect-[390/844] border-4 rounded-[20px]' : 'aspect-video border rounded-lg'
             }`}
           >

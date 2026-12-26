@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { gsap } from 'gsap';
 import { GoArrowUpRight } from 'react-icons/go';
 import { ArrowUpRight } from 'lucide-react';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const desktopLinks = [
   { id: 'about', label: 'À propos' },
@@ -169,7 +170,7 @@ export default function Navbar({ onContactClick }) {
       {/* Floating Pill Nav Bar */}
       <nav
         ref={mobileNavRef}
-        className={`card-nav ${isOpen ? 'open' : ''} block rounded-2xl shadow-2xl relative overflow-hidden transition-all duration-300 border border-white/10 ${isScrolled ? 'bg-[#0a0a1a]/95 backdrop-blur-xl' : 'bg-[#0a0a1a]/90 backdrop-blur-md'
+        className={`card-nav ${isOpen ? 'open' : ''} block rounded-2xl shadow-2xl relative overflow-hidden transition-all duration-300 border border-nav-line ${isScrolled ? 'bg-nav/95 backdrop-blur-xl' : 'bg-nav/90 backdrop-blur-md'
           }`}
         style={{ height: BAR_HEIGHT }}
       >
@@ -200,6 +201,7 @@ export default function Navbar({ onContactClick }) {
                   </a>
                 );
               })}
+              <ThemeToggle className="-mx-2" />
               <a href={sectionHref('#contact')}
                 onClick={(e) => {
                   if (onContactClick) {
@@ -247,6 +249,8 @@ export default function Navbar({ onContactClick }) {
               />
             </div>
 
+            <ThemeToggle className="-ml-1.5 mr-auto" />
+
             {/* Center: Contact CTA Button (Centered, compact on 320px) */}
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ">
               <a href={sectionHref('#contact')}
@@ -293,7 +297,7 @@ export default function Navbar({ onContactClick }) {
                 }
                 toggleMenu();
               }}
-              className="nav-card select-none shrink-0 flex items-center justify-between p-3.5 min-h-[2.75rem] rounded-xl border border-accent bg-[#13111C] no-underline transition-all duration-300 hover:opacity-90 active:scale-[0.98]"
+              className="nav-card select-none shrink-0 flex items-center justify-between p-3.5 min-h-[2.75rem] rounded-xl border border-accent bg-nav-card no-underline transition-all duration-300 hover:opacity-90 active:scale-[0.98]"
             >
               <div className="flex flex-col gap-0.5">
                 <span className="font-bold text-base text-white">{item.label}</span>

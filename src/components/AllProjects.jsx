@@ -23,10 +23,10 @@ function ProjectCard({ project }) {
         </div>
       </ViewTransition>
       <div className="flex flex-col flex-1 min-w-0 px-3.5 sm:px-4 py-3.5 md:px-[1.375rem] md:pt-5 md:pb-[1.375rem]">
-        <h2 className="mb-2 text-[clamp(0.94rem,4.4vw,1.06rem)] leading-tight wrap-anywhere text-white lining-nums">
+        <h2 className="mb-2 text-[clamp(0.94rem,4.4vw,1.06rem)] leading-tight wrap-anywhere text-ink lining-nums">
           <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 after:z-1">{project.title}</Link>
         </h2>
-        <p className="md:mb-[1.125rem] text-sm text-[#a3aab8] max-md:line-clamp-2">{project.description}</p>
+        <p className="md:mb-[1.125rem] text-sm text-soft max-md:line-clamp-2">{project.description}</p>
         <div className="hidden md:flex flex-wrap gap-2 mt-auto">
           {project.stack.map((tech) => <TechBadge key={tech} tech={tech} />)}
         </div>
@@ -48,7 +48,7 @@ export default function AllProjects({ initialQuery = '' }) {
   };
 
   return (
-    <main className="min-h-screen bg-[#05050f] text-white">
+    <main className="min-h-screen bg-page text-ink">
       <Navbar onContactClick={() => setIsContactOpen(true)} />
       <section
         className="pt-32 pb-16 md:pt-36 md:pb-24"

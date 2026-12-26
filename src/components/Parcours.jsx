@@ -111,11 +111,11 @@ function Graph({ graph, reached, isDimmed, clipRef }) {
         </clipPath>
       </defs>
 
-      <path d={graph.nextPath} stroke="#374151" strokeDasharray="0.0625rem 0.6875rem" className={fade('etudes')} />
-      <path d={graph.sidePath} stroke="#252a3d" className={fade('engagement')} />
-      <path d={graph.mainPath} stroke="#252a3d" className={fade('etudes')} />
+      <path d={graph.nextPath} stroke="var(--dash)" strokeDasharray="0.0625rem 0.6875rem" className={fade('etudes')} />
+      <path d={graph.sidePath} stroke="var(--rail-line)" className={fade('engagement')} />
+      <path d={graph.mainPath} stroke="var(--rail-line)" className={fade('etudes')} />
       <g clipPath="url(#parcours-clip)">
-        <path d={graph.sidePath} stroke="#e2e8f0" className={fade('engagement')} />
+        <path d={graph.sidePath} stroke="var(--side)" className={fade('engagement')} />
         <path d={graph.mainPath} className={`stroke-accent ${fade('etudes')}`} />
       </g>
 
@@ -123,9 +123,9 @@ function Graph({ graph, reached, isDimmed, clipRef }) {
         const isOn = i < reached;
         const side = event.branch === 'engagement';
         const isNow = event.kind === 'now';
-        let colors = 'fill-[#05050f] stroke-[#374151]';
-        if (isOn && isNow) colors = 'fill-[#05050f] stroke-accent';
-        else if (isOn) colors = side ? 'fill-[#e2e8f0] stroke-[#e2e8f0]' : 'fill-accent stroke-accent';
+        let colors = 'fill-page stroke-dash';
+        if (isOn && isNow) colors = 'fill-page stroke-accent';
+        else if (isOn) colors = side ? 'fill-side stroke-side' : 'fill-accent stroke-accent';
 
         return (
           <circle
@@ -145,10 +145,10 @@ function Graph({ graph, reached, isDimmed, clipRef }) {
 function EventCard({ event, onContactClick }) {
   if (event.kind === 'now') {
     return (
-      <div className="rounded-2xl bg-btn px-5 py-[1.125rem] md:px-7 md:py-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 transition-colors duration-300">
+      <div className="rounded-2xl bg-btn text-white px-5 py-[1.125rem] md:px-7 md:py-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 transition-colors duration-300">
         <div>
           <h3 className="text-lg md:text-xl leading-snug mb-1.5">{event.title}</h3>
-          <p className="text-white leading-relaxed">{event.description}</p>
+          <p className="leading-relaxed">{event.description}</p>
         </div>
         <button
           type="button"
@@ -164,19 +164,19 @@ function EventCard({ event, onContactClick }) {
   const isNext = event.kind === 'next';
   let labelColors = 'bg-btn text-white';
   if (isNext) labelColors = 'bg-gray-700 text-white';
-  else if (event.branch === 'engagement') labelColors = 'bg-[#e2e8f0] text-[#05050f]';
+  else if (event.branch === 'engagement') labelColors = 'bg-side text-page';
 
   return (
-    <div className={`rounded-2xl px-5 py-[1.125rem] md:px-7 md:py-6 ${isNext ? 'border-2 border-dashed border-gray-700' : 'glass'}`}>
+    <div className={`rounded-2xl px-5 py-[1.125rem] md:px-7 md:py-6 ${isNext ? 'border-2 border-dashed border-field-line' : 'glass'}`}>
       <span className={`inline-block px-2.5 py-px rounded-[5px] text-[0.8125rem] font-bold ${labelColors}`}>
         {isNext ? 'à venir' : branchLabels[event.branch]}
       </span>
       <h3 className="text-lg md:text-xl leading-snug mt-2 mb-1.5">{event.title}</h3>
-      {event.description && <p className="text-[#aeb4c2] leading-relaxed">{event.description}</p>}
+      {event.description && <p className="text-soft leading-relaxed">{event.description}</p>}
       {event.tags && (
         <ul className="flex flex-wrap gap-2 mt-3.5">
           {event.tags.map((tag) => (
-            <li key={tag} className="px-3 py-1 rounded-[7px] bg-white/7 text-sm font-semibold">{tag}</li>
+            <li key={tag} className="px-3 py-1 rounded-[7px] bg-tag text-sm font-semibold">{tag}</li>
           ))}
         </ul>
       )}
@@ -224,11 +224,11 @@ export default function Parcours({ onContactClick }) {
   }, [draw]);
 
   return (
-    <section id="parcours" className="section-y bg-[#05050f]">
+    <section id="parcours" className="section-y bg-page">
       <div className="wrap">
         <div className="flex flex-wrap items-center justify-between gap-5 mb-9 md:mb-[3.75rem]">
           <h2 className="title-section font-bold">Mon parcours</h2>
-          <div role="group" aria-label="Filtrer le parcours" className="flex gap-1 p-1 rounded-[0.625rem] bg-[#12121d]">
+          <div role="group" aria-label="Filtrer le parcours" className="flex gap-1 p-1 rounded-[0.625rem] bg-panel">
             {filters.map(({ id, label }) => (
               <button
                 key={id}
@@ -236,7 +236,7 @@ export default function Parcours({ onContactClick }) {
                 aria-pressed={filter === id}
                 onClick={() => setFilter(id)}
                 className={`min-h-10 px-3.5 md:px-[1.125rem] py-1.5 rounded-[7px] font-bold cursor-pointer transition-colors duration-200 ${
-                  filter === id ? 'bg-btn text-white' : 'text-gray-400 hover:text-white'
+                  filter === id ? 'bg-btn text-white' : 'text-muted hover:text-ink'
                 }`}
               >
                 {label}
@@ -258,7 +258,7 @@ export default function Parcours({ onContactClick }) {
                 <p
                   className={`font-display leading-[1.1] lining-nums transition-colors duration-300 ${
                     event.kind === 'now' ? 'text-xl md:text-2xl' : 'text-xl md:text-[2.1rem]'
-                  } ${i < reached ? 'text-white' : 'text-[#7b8494]'}`}
+                  } ${i < reached ? 'text-ink' : 'text-faint'}`}
                 >
                   {event.year}
                 </p>

@@ -128,7 +128,7 @@ function SkillRow({ skills, reverse = false, onSelect }) {
 
 export default function Skills({ onTechSelect }) {
   return (
-    <section id="skills" className="py-[clamp(2rem,6vw,4rem)] overflow-hidden">
+    <section id="skills" className="dark-band py-[clamp(2rem,6vw,4rem)] overflow-hidden">
       <div className="wrap mb-10 md:mb-16">
         <h2 className="title-section font-bold text-white">
           Mes compétences <span className="accent-text">techniques</span>

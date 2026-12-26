@@ -22,7 +22,7 @@ const codeParts = [
   ['', '],\n  disponible: '], ['k', 'true'], ['', ',\n};'],
 ];
 const codeLength = codeParts.reduce((total, [, text]) => total + text.length, 0);
-const codeColors = { k: 'text-accent', s: 'text-blue-300', '': '' };
+const codeColors = { k: 'text-accent', s: 'text-code', '': '' };
 
 function CodePanel({ active }) {
   const [typed, setTyped] = useState(0);
@@ -68,7 +68,7 @@ function TechLink({ tech, onSelect, children }) {
       type="button"
       onClick={() => onSelect(tech)}
       title={`Voir les projets avec ${tech}`}
-      className="cursor-pointer whitespace-nowrap text-white transition-shadow duration-300 shadow-[inset_0_-2px_var(--accent)] hover:shadow-[inset_0_-1.4em_var(--btn)]"
+      className="cursor-pointer whitespace-nowrap text-ink hover:text-white transition-shadow duration-300 shadow-[inset_0_-2px_var(--accent)] hover:shadow-[inset_0_-1.4em_var(--btn)]"
     >
       {children}
     </button>
@@ -91,7 +91,7 @@ function BioCard({ onTechSelect }) {
 
   return (
     <LitCard className="col-span-12 lg:col-span-8 flex flex-col pt-5 px-5 sm:pt-7 sm:px-8">
-      <div role="tablist" aria-label="Présentation" className="self-start flex gap-1 p-1 rounded-[0.625rem] bg-[#05050f]">
+      <div role="tablist" aria-label="Présentation" className="self-start flex gap-1 p-1 rounded-[0.625rem] bg-well">
         {['En clair', 'En code'].map((label, i) => (
           <button
             key={label}
@@ -104,7 +104,7 @@ function BioCard({ onTechSelect }) {
             tabIndex={tab === i ? 0 : -1}
             onClick={() => setTab(i)}
             onKeyDown={handleKeyDown}
-            className={`min-h-10 px-[1.125rem] py-1.5 rounded-[7px] font-bold cursor-pointer transition-colors duration-200 ${tab === i ? 'bg-btn text-white' : 'text-gray-400 hover:text-white'}`}
+            className={`min-h-10 px-[1.125rem] py-1.5 rounded-[7px] font-bold cursor-pointer transition-colors duration-200 ${tab === i ? 'bg-btn text-white' : 'text-muted hover:text-ink'}`}
           >
             {label}
           </button>
@@ -113,11 +113,11 @@ function BioCard({ onTechSelect }) {
 
       <div className="grid flex-1 items-center my-[1.625rem]">
         <div role="tabpanel" id="about-panel-0" aria-labelledby="about-tab-0" className={panelClass(0)}>
-          <p className="text-[clamp(1.3rem,2.2vw,1.8rem)] leading-[1.35] font-semibold text-white">
+          <p className="text-[clamp(1.3rem,2.2vw,1.8rem)] leading-[1.35] font-semibold text-ink">
             Étudiant en 2e année du cycle supérieur à l&apos;ESI d&apos;Alger, passionné par le{' '}
             <TechLink tech="Next.js" onSelect={onTechSelect}>développement web</TechLink> et le design UI/UX.
           </p>
-          <p className="mt-4 max-w-[62ch] text-[1.08rem] leading-[1.65] text-[#b6bccb]">
+          <p className="mt-4 max-w-[62ch] text-[1.08rem] leading-[1.65] text-soft">
             J&apos;ai une expérience pratique en front-end à travers des projets concrets, avec un intérêt marqué pour l&apos;
             <TechLink tech="JavaScript" onSelect={onTechSelect}>écosystème JavaScript</TechLink>, l&apos;architecture système et les <span className="whitespace-nowrap"><TechLink tech="LangChain" onSelect={onTechSelect}>agents IA</TechLink>.</span>
           </p>
@@ -127,11 +127,11 @@ function BioCard({ onTechSelect }) {
         </div>
       </div>
 
-      <dl className="grid grid-cols-[1fr_1fr_1.25fr] sm:grid-cols-3 -mx-5 sm:-mx-8 border-t border-white/8 divide-x divide-white/8">
+      <dl className="grid grid-cols-[1fr_1fr_1.25fr] sm:grid-cols-3 -mx-5 sm:-mx-8 border-t border-line divide-x divide-line">
         {languages.map(({ name, level }) => (
           <div key={name} className="py-3.5 pl-3 pr-1.5 first:pl-5 sm:py-4 sm:px-8 sm:first:pl-8">
             <dt className="font-bold">{name}</dt>
-            <dd className="text-sm sm:text-[0.9375rem] text-gray-400">{level}</dd>
+            <dd className="text-sm sm:text-[0.9375rem] text-muted">{level}</dd>
           </div>
         ))}
       </dl>
@@ -142,9 +142,9 @@ function BioCard({ onTechSelect }) {
 function InfoCard({ label, title, children }) {
   return (
     <LitCard className="col-span-12 sm:col-span-6 lg:col-span-4 p-5 sm:py-6 sm:px-7">
-      <p className="text-[0.9375rem] text-gray-400">{label}</p>
+      <p className="text-[0.9375rem] text-muted">{label}</p>
       <h3 className="mt-1.5 mb-2 text-[1.2rem] leading-[1.3] lining-nums">{title}</h3>
-      <p className="text-[0.9375rem] leading-[1.55] text-gray-400">{children}</p>
+      <p className="text-[0.9375rem] leading-[1.55] text-muted">{children}</p>
     </LitCard>
   );
 }
@@ -203,7 +203,7 @@ function ContactBar({ onContactClick }) {
 
 export default function About({ onContactClick, onTechSelect }) {
   return (
-    <section id="about" className="section-y bg-[#05050f]">
+    <section id="about" className="section-y bg-page">
       <div className="wrap">
         <h2 className="title-section font-extrabold mb-10 md:mb-16">À propos</h2>
 
@@ -222,7 +222,7 @@ export default function About({ onContactClick, onTechSelect }) {
               alt="Anes Hannachi, bras croisés"
               className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[92%] w-auto max-w-none aspect-[230/408] object-cover origin-bottom transition-transform duration-700 group-hover:scale-104"
             />
-            <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-center gap-2.5 px-4 py-[0.6875rem] rounded-xl bg-[#05050f] text-[0.9375rem] font-semibold">
+            <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-center gap-2.5 px-4 py-[0.6875rem] rounded-xl bg-caption text-white text-[0.9375rem] font-semibold">
               <span className="w-[0.5625rem] h-[0.5625rem] shrink-0 rounded-full bg-green-400 animate-pulse" />
               Disponible pour des projets à distance
             </figcaption>

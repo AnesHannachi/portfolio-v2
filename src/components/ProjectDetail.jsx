@@ -10,7 +10,7 @@ import { getProject, projectsView } from '@/data/projects';
 
 function SectionTitle({ children }) {
   return (
-    <h2 className="text-xl md:text-2xl font-bold text-[#e2e8f0] mb-3 md:mb-4 flex items-center gap-2">
+    <h2 className="text-xl md:text-2xl font-bold text-foreground mb-3 md:mb-4 flex items-center gap-2">
       <span className="w-1 h-6 md:h-8 bg-accent rounded-full" />
       {children}
     </h2>
@@ -27,7 +27,7 @@ function BackLink({ href, className = '' }) {
 }
 
 const zoomableClass =
-  'relative block w-full aspect-video overflow-hidden bg-[#0f0f23] border-[#1e1e3f] cursor-zoom-in transition-colors duration-200 hover:border-accent';
+  'relative block w-full aspect-video overflow-hidden bg-[#0f0f23] border-frame cursor-zoom-in transition-colors duration-200 hover:border-accent';
 
 export default function ProjectDetail({ slug }) {
   const project = getProject(slug);
@@ -44,8 +44,8 @@ export default function ProjectDetail({ slug }) {
 
   if (!project) {
     return (
-      <main className="min-h-screen bg-[#05050f] text-white pt-32 px-6 text-center">
-        <h1 className="text-4xl font-bold text-[#e2e8f0] mb-4">Projet non trouvé</h1>
+      <main className="min-h-screen bg-page text-ink pt-32 px-6 text-center">
+        <h1 className="text-4xl font-bold text-foreground mb-4">Projet non trouvé</h1>
         <BackLink href="/#projects" />
       </main>
     );
@@ -57,7 +57,7 @@ export default function ProjectDetail({ slug }) {
   ].filter(({ href }) => href);
 
   return (
-    <main className="min-h-screen bg-[#05050f] text-white">
+    <main className="min-h-screen bg-page text-ink">
       <div className="min-h-screen py-16 md:py-28">
         <div className="wrap">
           <BackLink href={backHref} className="mb-4 md:mb-6" />
@@ -75,10 +75,10 @@ export default function ProjectDetail({ slug }) {
               </button>
             </ViewTransition>
 
-            <h1 className="title-page font-bold text-[#e2e8f0] mb-4 leading-tight break-words">{project.title}</h1>
+            <h1 className="title-page font-bold text-foreground mb-4 leading-tight break-words">{project.title}</h1>
             <div className="flex flex-wrap gap-2.5 sm:gap-3 mb-6">
               {project.role && (
-                <span className="px-3 py-1 rounded-full text-xs sm:text-sm bg-white/5 border border-white/10 text-gray-300">{project.role}</span>
+                <span className="px-3 py-1 rounded-full text-xs sm:text-sm bg-tag border border-line text-body">{project.role}</span>
               )}
               {project.type && (
                 <span className="px-3 py-1 rounded-full text-xs sm:text-sm border border-accent text-accent">{project.type}</span>
@@ -90,13 +90,13 @@ export default function ProjectDetail({ slug }) {
             <div className="min-w-0 space-y-8 md:space-y-12">
               <section>
                 <SectionTitle>À propos du projet</SectionTitle>
-                <p className="text-gray-400 leading-relaxed text-base md:text-lg">{project.fullDescription}</p>
+                <p className="text-muted leading-relaxed text-base md:text-lg">{project.fullDescription}</p>
               </section>
 
               {project.myRole && (
                 <section>
                   <SectionTitle>Mon rôle</SectionTitle>
-                  <p className="text-gray-400 leading-relaxed text-base md:text-lg">{project.myRole}</p>
+                  <p className="text-muted leading-relaxed text-base md:text-lg">{project.myRole}</p>
                 </section>
               )}
 
@@ -114,7 +114,7 @@ export default function ProjectDetail({ slug }) {
                   <SectionTitle>Résultats &amp; impact</SectionTitle>
                   <ul className="space-y-3">
                     {project.impact.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-gray-400 text-sm md:text-base">
+                      <li key={item} className="flex items-start gap-3 text-muted text-sm md:text-base">
                         <Check className="w-4 h-4 mt-1 shrink-0 text-accent" strokeWidth={3} aria-hidden="true" />
                         <span className="leading-relaxed">{item}</span>
                       </li>
@@ -137,7 +137,7 @@ export default function ProjectDetail({ slug }) {
               <div className="glass rounded-lg p-6 sticky top-24 space-y-6">
                 {links.length > 0 && (
                   <div>
-                    <h3 className="text-sm font-bold text-gray-400 mb-3">{links.length > 1 ? 'Liens du projet' : 'Lien du projet'}</h3>
+                    <h3 className="text-sm font-bold text-muted mb-3">{links.length > 1 ? 'Liens du projet' : 'Lien du projet'}</h3>
                     <div className="space-y-3">
                       {links.map(({ href, text }, i) => (
                         <a
@@ -154,19 +154,19 @@ export default function ProjectDetail({ slug }) {
                     </div>
                   </div>
                 )}
-                <div className={links.length > 0 ? 'pt-6 border-t border-[#1e1e3f]' : ''}>
-                  <h3 className="text-sm font-bold text-gray-400 mb-3">{project.type ? 'Type' : 'Catégorie'}</h3>
-                  <p className="text-[#e2e8f0]">{project.type ?? project.category}</p>
+                <div className={links.length > 0 ? 'pt-6 border-t border-frame' : ''}>
+                  <h3 className="text-sm font-bold text-muted mb-3">{project.type ? 'Type' : 'Catégorie'}</h3>
+                  <p className="text-foreground">{project.type ?? project.category}</p>
                 </div>
                 {project.role && (
                   <div>
-                    <h3 className="text-sm font-bold text-gray-400 mb-3">Rôle</h3>
-                    <p className="text-[#e2e8f0] text-sm">{project.role}</p>
+                    <h3 className="text-sm font-bold text-muted mb-3">Rôle</h3>
+                    <p className="text-foreground text-sm">{project.role}</p>
                   </div>
                 )}
                 {project.fullStack.length > 0 && (
                   <div>
-                    <h3 className="text-sm font-bold text-gray-400 mb-3">Technologies</h3>
+                    <h3 className="text-sm font-bold text-muted mb-3">Technologies</h3>
                     <div className="flex flex-wrap gap-2">
                       {project.fullStack.map((tech) => <TechBadge key={tech} tech={tech} />)}
                     </div>

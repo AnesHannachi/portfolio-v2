@@ -23,7 +23,7 @@ Single-page personal portfolio (French UI) for Anes Hannachi, built on **Next.js
 - `page.jsx`: the home page; composes the sections in order (Hero → About → Projects → Skills → Parcours → Footer).
 - `projects/page.jsx`: the "Tous les projets" page. Server component that reads `?q=` and renders `<AllProjects initialQuery>`.
 - `projects/[slug]/page.jsx`: server component that awaits `params` and passes `slug` to `<ProjectDetail />`. This page has no navbar and no contact window.
-- `layout.js`: root layout; loads the fonts, hardcodes the dark theme and `lang="fr"`, and holds the site metadata.
+- `layout.js`: root layout; loads the fonts, sets `lang="fr"`, restores the saved theme before first paint, and holds the site metadata.
 
 ### Data (`src/data/`)
 - `projects.js`: **single source for all projects**, used by the binder, the "Tous les projets" page and the detail pages. Also exports `getProject`, `searchProjects` and `projectsView`.
@@ -57,7 +57,12 @@ Single-page personal portfolio (French UI) for Anes Hannachi, built on **Next.js
   - `accent` (`text-accent`, `border-accent`): text, lines, outlines
   - `btn` (`bg-btn`): filled areas under white text
   - `deep`: hover state of filled areas
-- Fixed colours: background `#05050f`, foreground `#e2e8f0`.
+- **Dark and light themes.** Dark is the default; `ThemeToggle.jsx` (in the navbar) sets `data-theme="light"` on `<html>` and saves the choice in `localStorage`. The palette is a set of CSS variables in `globals.css`, one block per theme:
+  - Use the tokens (`bg-page`, `text-ink`, `text-body`, `text-soft`, `text-muted`, `bg-panel`, `border-line`…), never `text-white` or a hex value, except on `bg-btn` areas and other surfaces that look the same in both themes.
+  - A new token goes in both theme blocks and in `@theme inline`.
+  - The light background is tinted from `--btn`, so it follows the colour chosen by the visitor. In light mode `--accent` takes the value of `--btn` for contrast.
+  - The navbar (`.card-nav`), Skills (`.dark-band`) and technology badges stay dark in both themes; the binder pages stay white.
+  - Check every visual change in both themes and with the four colours.
 - **Fonts are local** (`src/app/fonts/`, via `next/font/local`): Syne for headings (`font-display`), Nunito for the rest. The files are Latin only. Do not go back to `next/font/google`, which made builds fail intermittently.
 - Icons: `react-icons` for brands, `lucide-react` for UI. Multicolour logos shown on hover in Skills are in `ColorLogos.jsx`.
 

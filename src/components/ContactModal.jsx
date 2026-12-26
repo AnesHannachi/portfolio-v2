@@ -17,7 +17,7 @@ const purposes = [
 const MAX_LINK_LENGTH = 2000;
 
 const fieldClass =
-  'block w-full px-3.5 py-3 rounded-[0.625rem] border-2 bg-[#0b0b14] text-white text-base leading-normal placeholder:text-[#8a90a2] resize-none outline-none! focus:border-accent transition-colors duration-200';
+  'block w-full px-3.5 py-3 rounded-[0.625rem] border-2 bg-field text-ink text-base leading-normal placeholder:text-hint resize-none outline-none! focus:border-accent transition-colors duration-200';
 
 function PreviewLine({ label, value, placeholder }) {
   return (
@@ -107,10 +107,10 @@ function ContactForm({ form, setForm, onSubmit }) {
   const errorProps = (field) => ({
     'aria-invalid': Boolean(errors[field]),
     'aria-describedby': `contact-${field}-error`,
-    className: `${fieldClass} ${errors[field] ? 'border-red-400' : 'border-[#3a3a50]'}`,
+    className: `${fieldClass} ${errors[field] ? 'border-red-400' : 'border-field-line'}`,
   });
-  const labelClass = 'block mb-2 font-bold text-white';
-  const errorClass = 'min-h-[1.3125rem] mt-1 text-sm text-red-300';
+  const labelClass = 'block mb-2 font-bold text-ink';
+  const errorClass = 'min-h-[1.3125rem] mt-1 text-sm text-error';
 
   return (
     <form onSubmit={handleSubmit} noValidate>
@@ -126,7 +126,7 @@ function ContactForm({ form, setForm, onSubmit }) {
                 onChange={() => setForm((prev) => ({ ...prev, purpose: i }))}
                 className="peer absolute inset-0 opacity-0 cursor-pointer"
               />
-              <span className="block px-4 py-[0.5625rem] rounded-[0.5625rem] bg-[#1f1f2e] text-gray-300 text-[0.9375rem] font-semibold transition-colors duration-200 peer-[:hover:not(:checked)]:bg-[#2b2b3d] peer-checked:bg-btn peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-[#93C5FD]">
+              <span className="block px-4 py-[0.5625rem] rounded-[0.5625rem] bg-chip text-body text-[0.9375rem] font-semibold transition-colors duration-200 peer-[:hover:not(:checked)]:bg-chip-hover peer-checked:bg-btn peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-[#93C5FD]">
                 {label}
               </span>
             </label>
@@ -170,7 +170,7 @@ function ContactForm({ form, setForm, onSubmit }) {
         Préparer l&apos;e-mail
         <Send aria-hidden="true" className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-[3px] group-hover:-translate-y-[3px]" />
       </button>
-      <p className="mt-3 text-center text-sm text-gray-400">Vous choisissez ensuite comment l&apos;envoyer.</p>
+      <p className="mt-3 text-center text-sm text-muted">Vous choisissez ensuite comment l&apos;envoyer.</p>
     </form>
   );
 }
@@ -180,13 +180,13 @@ function ReadyScreen({ fullText, gmailUrl, mailtoUrl, isLong, onEdit }) {
   useEffect(() => ref.current.focus(), []);
 
   const secondaryClass =
-    'flex items-center justify-center min-h-[3.25rem] px-2 rounded-lg border-2 border-gray-600 text-[0.9375rem] max-[359px]:text-[0.8125rem] font-bold whitespace-nowrap cursor-pointer transition-colors duration-200 hover:border-accent';
+    'flex items-center justify-center min-h-[3.25rem] px-2 rounded-lg border-2 border-outline text-[0.9375rem] max-[359px]:text-[0.8125rem] font-bold whitespace-nowrap cursor-pointer transition-colors duration-200 hover:border-accent';
 
   return (
     <div ref={ref} tabIndex={-1} className="outline-none!">
       <Send aria-hidden="true" className="animate-plane w-[3.25rem] h-[3.25rem] text-accent" />
       <h3 className="mt-[1.125rem] mb-2.5 text-[1.7rem] leading-[1.15]">Votre e-mail est prêt</h3>
-      <p className="text-[#c3c8d4] leading-[1.65]">
+      <p className="text-soft leading-[1.65]">
         {isLong
           ? "Votre message est long : copiez-le d'abord, puis collez-le dans l'e-mail."
           : "Ouvrez-le dans Gmail ou dans votre messagerie, puis cliquez sur «\u00a0Envoyer\u00a0»."}
@@ -210,9 +210,9 @@ function ReadyScreen({ fullText, gmailUrl, mailtoUrl, isLong, onEdit }) {
           className={secondaryClass}
         />
       </div>
-      <p className="mt-5 text-sm leading-relaxed text-gray-400">
+      <p className="mt-5 text-sm leading-relaxed text-muted">
         Rien ne s&apos;ouvre ? Copiez le message et envoyez-le à{' '}
-        <strong className="text-white wrap-anywhere">{EMAIL}</strong>.
+        <strong className="text-ink wrap-anywhere">{EMAIL}</strong>.
       </p>
       <button
         type="button"
@@ -287,20 +287,20 @@ export default function ContactModal({ isOpen, onClose }) {
       onClose={handleClosed}
       onPointerDown={(e) => { pressedBackdrop.current = e.target === e.currentTarget; }}
       onClick={(e) => { if (pressedBackdrop.current && e.target === e.currentTarget) close(); }}
-      className="open:flex w-full h-full max-w-none max-h-none md:p-5 overflow-y-auto overscroll-contain bg-transparent text-white backdrop:bg-[#03030a]/88"
+      className="open:flex w-full h-full max-w-none max-h-none md:p-5 overflow-y-auto overscroll-contain bg-transparent text-ink backdrop:bg-[#03030a]/88"
     >
-      <div className="relative md:m-auto w-full md:max-w-[62.5rem] min-h-full md:min-h-0 grid grid-rows-[auto_1fr_auto] md:grid-rows-none md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:rounded-[1.25rem] overflow-hidden bg-[#12121d] transition-[opacity,translate] duration-300 starting:opacity-0 starting:translate-y-6">
+      <div className="relative md:m-auto w-full md:max-w-[62.5rem] min-h-full md:min-h-0 grid grid-rows-[auto_1fr_auto] md:grid-rows-none md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:rounded-[1.25rem] overflow-hidden bg-panel transition-[opacity,translate] duration-300 starting:opacity-0 starting:translate-y-6">
         <button
           type="button"
           onClick={close}
           aria-label="Fermer la fenêtre"
-          className="absolute z-10 right-2.5 top-4 md:right-3.5 md:top-3.5 w-11 h-11 grid place-items-center rounded-[0.625rem] text-white md:text-gray-400 cursor-pointer transition-colors duration-200 hover:bg-white/8 hover:text-white"
+          className="absolute z-10 right-2.5 top-4 md:right-3.5 md:top-3.5 w-11 h-11 grid place-items-center rounded-[0.625rem] text-white md:text-muted cursor-pointer transition-colors duration-200 hover:bg-white/8 md:hover:bg-tag md:hover:text-ink"
         >
           <X aria-hidden="true" className="w-5 h-5" />
         </button>
 
-        <div className="contents md:flex flex-col md:px-8 md:pt-9 md:pb-6 md:bg-btn">
-          <h2 id="contact-title" className="row-start-1 bg-btn pl-5 pr-16 pt-[1.625rem] pb-[1.375rem] md:p-0 text-[1.7rem] md:text-[2rem] leading-[1.1]">
+        <div className="contents md:flex flex-col md:px-8 md:pt-9 md:pb-6 md:bg-btn md:text-white">
+          <h2 id="contact-title" className="row-start-1 bg-btn text-white pl-5 pr-16 pt-[1.625rem] pb-[1.375rem] md:p-0 text-[1.7rem] md:text-[2rem] leading-[1.1]">
             Travaillons ensemble
           </h2>
           <p className="hidden md:flex items-baseline gap-2.5 mt-3 mb-6 text-[0.9375rem] leading-normal">

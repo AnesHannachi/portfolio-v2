@@ -7,9 +7,155 @@
   --deep: #1D4ED8;   /* survol et ombres des aplats */
 }
 
+/* ── Thème sombre (par défaut) ── */
+:root {
+  color-scheme: dark;
+  --page: #05050f;
+  --fg: #e2e8f0;
+  --ink: #ffffff;       /* titres et textes forts */
+  --body: #d1d5dc;
+  --soft: #aeb4c2;
+  --muted: #99a1af;
+  --faint: #7b8494;
+  --hint: #9298a8;      /* placeholders */
+  --error: #ffa2a2;
+  --code: #8ec5ff;
+  --card: rgba(255, 255, 255, 0.04);
+  --card-line: rgba(255, 255, 255, 0.08);
+  --line: rgba(255, 255, 255, 0.09);
+  --frame: #1e1e3f;     /* contour des images */
+  --outline: #4a5565;   /* contour des boutons */
+  --panel: #12121d;
+  --well: #05050f;
+  --tag: rgba(255, 255, 255, 0.07);
+  --chip: #1f1f2e;
+  --chip-hover: #2b2b3d;
+  --field: #0b0b14;
+  --field-line: #3a3a50;
+  --badge: rgba(255, 255, 255, 0.05);
+  --badge-line: rgba(255, 255, 255, 0.1);
+  --badge-ink: #d1d5dc;
+  --tab: #1c2236;       /* onglets du classeur */
+  --tab-hover: #2a3250;
+  --tab-ink: #c3c9d8;
+  --side: #e2e8f0;      /* parcours : branche engagement */
+  --rail-line: #252a3d;
+  --dash: #374151;
+  --dot: #1a1d33;
+  --nav: #0a0a1a;
+  --nav-line: rgba(255, 255, 255, 0.1);
+  --nav-card: #13111c;
+  --caption: #05050f;
+  --focus: #93c5fd;
+}
+
+/* ── Thème clair : fond teinté par la couleur du site, navbar et compétences foncées ── */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --night: color-mix(in srgb, var(--btn) 24%, #05050f);
+  --page: color-mix(in srgb, var(--btn) 9%, #ffffff);
+  --fg: var(--ink);
+  --ink: color-mix(in srgb, var(--btn) 16%, #05050f);
+  --body: #333a52;
+  --soft: #434a63;
+  --muted: color-mix(in srgb, var(--btn) 22%, #454a5c);
+  --faint: #5a627b;
+  --hint: #666e86;
+  --error: #b42318;
+  --code: var(--deep);
+  --card: #ffffff;
+  --card-line: #ffffff;
+  --line: color-mix(in srgb, var(--btn) 16%, #ffffff);
+  --frame: color-mix(in srgb, var(--btn) 27%, #ffffff);
+  --outline: var(--field-line);
+  --panel: #ffffff;
+  --well: color-mix(in srgb, var(--btn) 13%, #ffffff);
+  --tag: var(--well);
+  --chip: var(--well);
+  --chip-hover: color-mix(in srgb, var(--btn) 22%, #ffffff);
+  --field: #ffffff;
+  --field-line: color-mix(in srgb, var(--btn) 45%, #8b90a3);
+  --badge: var(--night);
+  --badge-line: var(--night);
+  --badge-ink: #e2e8f0;
+  --tab: color-mix(in srgb, var(--btn) 27%, #ffffff);
+  --tab-hover: color-mix(in srgb, var(--btn) 38%, #ffffff);
+  --tab-ink: var(--ink);
+  --side: var(--ink);
+  --rail-line: var(--tab);
+  --dash: #a3acc3;
+  --dot: color-mix(in srgb, var(--btn) 32%, #ffffff);
+  --nav: var(--night);
+  --nav-line: color-mix(in srgb, var(--btn) 34%, #05050f);
+  --nav-card: var(--nav-line);
+  --caption: var(--night);
+  --focus: var(--btn);
+}
+
+/* Sur fond clair, l'accent prend la teinte foncée, plus lisible */
+[data-theme='light'] body {
+  --accent: var(--btn);
+}
+
+[data-theme='light'] .card-nav {
+  --accent: #ffffff;
+  --focus: #ffffff;
+  background: var(--nav);
+  box-shadow: 0 6px 20px rgb(16 20 42 / 0.15);
+}
+
+[data-theme='light'] .dark-band {
+  --accent: color-mix(in srgb, var(--btn) 45%, #ffffff);
+  --focus: #ffffff;
+  padding-block: clamp(3.5rem, 9vw, 6rem);
+  background: var(--night);
+  color: #ffffff;
+}
+
+/* L'onglet ouvert, blanc sur fond clair, garde le contour du classeur */
+[data-theme='light'] .binder-tab-open {
+  box-shadow: inset 0 3px var(--btn), inset 3px 0 var(--btn), inset -3px 0 var(--btn);
+}
+
+@media (min-width: 1024px) {
+  [data-theme='light'] .binder-tab-open {
+    box-shadow: inset 0 3px var(--btn), inset 0 -3px var(--btn), inset -3px 0 var(--btn);
+  }
+}
+
 @theme inline {
-  --color-background: #05050f;
-  --color-foreground: #e2e8f0;
+  --color-foreground: var(--fg);
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-hint: var(--hint);
+  --color-error: var(--error);
+  --color-code: var(--code);
+  --color-line: var(--line);
+  --color-frame: var(--frame);
+  --color-outline: var(--outline);
+  --color-panel: var(--panel);
+  --color-well: var(--well);
+  --color-tag: var(--tag);
+  --color-chip: var(--chip);
+  --color-chip-hover: var(--chip-hover);
+  --color-field: var(--field);
+  --color-field-line: var(--field-line);
+  --color-badge: var(--badge);
+  --color-badge-line: var(--badge-line);
+  --color-badge-ink: var(--badge-ink);
+  --color-tab: var(--tab);
+  --color-tab-hover: var(--tab-hover);
+  --color-tab-ink: var(--tab-ink);
+  --color-side: var(--side);
+  --color-dash: var(--dash);
+  --color-nav: var(--nav);
+  --color-nav-line: var(--nav-line);
+  --color-nav-card: var(--nav-card);
+  --color-caption: var(--caption);
   --color-accent: var(--accent);
   --color-btn: var(--btn);
   --color-deep: var(--deep);
@@ -44,8 +190,8 @@ html {
 }
 
 body {
-  background-color: #05050f;
-  color: #e2e8f0;
+  background-color: var(--page);
+  color: var(--fg);
   font-family: var(--font-nunito), 'Nunito', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -60,7 +206,7 @@ h1, h2, h3, h4, h5, h6, .font-display {
 }
 
 :focus-visible {
-  outline: 2px solid #93C5FD;
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -113,10 +259,10 @@ h1, h2, h3, h4, h5, h6, .font-display {
 
 /* ── Glassmorphism ── */
 .glass {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--card);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--card-line);
 }
 
 /* ── Glow bleu sur les cards ── */
