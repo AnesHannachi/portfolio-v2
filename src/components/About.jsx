@@ -14,11 +14,11 @@ const languages = [
 
 // Code affiché dans l'onglet « En code » : k = mot-clé, s = chaîne
 const codeParts = [
-  ['k', 'const'], ['', ' anes = {\n  role: '], ['s', '"dev"'],
-  ['', ',\n  passion: '], ['s', '"UI/UX"'],
+  ['k', 'const'], ['', ' anes = {\n  role: '], ['s', '"développeur web"'],
+  ['', ',\n  passion: '], ['s', '"intelligence artificielle"'],
   ['', ',\n  ecole: '], ['s', '"ESI Alger"'],
-  ['', ',\n  club: '], ['s', '"Vice-Président du CSE"'],
-  ['', ',\n  langues: ['], ['s', '"arabe"'], ['', ', '], ['s', '"français"'], ['', ', '], ['s', '"anglais"'],
+  ['', ',\n  projets: ['], ['s', '"interfaces"'], ['', ', '], ['s', '"services"'], ['', ', '], ['s', '"équipe"'],
+  ['', '],\n  engagement: ['], ['s', '"organiser"'], ['', ', '], ['s', '"communiquer"'],
   ['', '],\n  disponible: '], ['k', 'true'], ['', ',\n};'],
 ];
 const codeLength = codeParts.reduce((total, [, text]) => total + text.length, 0);
@@ -114,12 +114,13 @@ function BioCard({ onTechSelect }) {
       <div className="grid flex-1 items-center my-[1.625rem]">
         <div role="tabpanel" id="about-panel-0" aria-labelledby="about-tab-0" className={panelClass(0)}>
           <p className="text-[clamp(1.3rem,2.2vw,1.8rem)] leading-[1.35] font-semibold text-ink">
-            Étudiant en 2e année du cycle supérieur à l&apos;ESI d&apos;Alger, passionné par le{' '}
-            <TechLink tech="Next.js" onSelect={onTechSelect}>développement web</TechLink> et le design UI/UX.
+            Étudiant ingénieur à l&apos;ESI d&apos;Alger,{' '}
+            <TechLink tech="Next.js" onSelect={onTechSelect}>développeur web</TechLink>{' '}
+            et passionné <span className="whitespace-nowrap">d&apos;<TechLink tech="Python" onSelect={onTechSelect}>intelligence artificielle</TechLink>.</span>
           </p>
           <p className="mt-4 max-w-[62ch] text-[1.08rem] leading-[1.65] text-soft">
-            J&apos;ai une expérience pratique en front-end à travers des projets concrets, avec un intérêt marqué pour l&apos;
-            <TechLink tech="JavaScript" onSelect={onTechSelect}>écosystème JavaScript</TechLink>, l&apos;architecture système et les <span className="whitespace-nowrap"><TechLink tech="LangChain" onSelect={onTechSelect}>agents IA</TechLink>.</span>
+            Mes projets m&apos;ont appris à concevoir des interfaces, à construire des services et à travailler en équipe.
+            Mon engagement associatif m&apos;a appris à organiser, à communiquer et à mener un projet jusqu&apos;au bout.
           </p>
         </div>
         <div role="tabpanel" id="about-panel-1" aria-labelledby="about-tab-1" className={panelClass(1)}>
