@@ -12,9 +12,9 @@ const titleLines = [
 // accent : textes et traits / btn : aplats sous texte blanc / deep : survol
 const palettes = [
   { name: 'Bleu', accent: '#3B82F6', btn: '#2563EB', deep: '#1D4ED8' },
-  { name: 'Orange', accent: '#FB923C', btn: '#C2410C', deep: '#9A3412' },
-  { name: 'Vert', accent: '#34D399', btn: '#047857', deep: '#065F46' },
-  { name: 'Rose', accent: '#F472B6', btn: '#BE185D', deep: '#9D174D' },
+  { name: 'Cyan', accent: '#22D3EE', btn: '#0A7896', deep: '#0B5F78' },
+  { name: 'Turquoise', accent: '#2DD4BF', btn: '#0B7A6B', deep: '#0A6055' },
+  { name: 'Pétrole', accent: '#3A9DAE', btn: '#0B5563', deep: '#08414C' },
 ];
 
 const MIN_ZOOM = 0.6;
