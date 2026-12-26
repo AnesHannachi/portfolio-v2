@@ -10,43 +10,71 @@ Package manager is **npm** (`package-lock.json` is the source of truth, despite 
 npm run dev     # start Next.js dev server at http://localhost:3000
 npm run build   # production build
 npm start       # serve the production build
-npm run lint    # ESLint (flat config, next/core-web-vitals)
 ```
 
-There is **no test framework** configured — no test runner, no test files.
+- `npm run lint` **does not work**: `eslint.config.mjs` exists, but `eslint` and `eslint-config-next` are not installed.
+- There is **no test framework**. Check changes with a production build and in the browser, on phone and desktop widths.
 
 ## Architecture
 
-Single-page personal portfolio (French UI) for Anes Hannachi, built on **Next.js 16 App Router**. The codebase is **JavaScript** (`.jsx`/`.js`), not TypeScript — `tsconfig` does not exist (only `jsconfig.json` for the `@/*` → `src/*` path alias), and `next.config.mjs` sets `typescript.ignoreBuildErrors: true`. Do not add type annotations; match the existing JS style.
+Single-page personal portfolio (French UI) for Anes Hannachi, built on **Next.js 16 App Router**. The codebase is **JavaScript** (`.jsx`/`.js`), not TypeScript: there is no `tsconfig`, only `jsconfig.json` for the `@/*` → `src/*` alias. Do not add type annotations; match the existing JS style.
 
 ### Routes (`src/app/`)
-- `page.jsx` — the home page; composes every section component in order (Hero → About → Projects → Skills → Parcours → Footer).
-- `projects/page.jsx` — a standalone "all projects" page that reuses `<Projects />`.
-- `projects/[slug]/page.jsx` — server component that awaits `params` and passes `slug` to `<ProjectDetail />`.
-- `layout.js` — root layout; loads the Nunito font as `--font-nunito`, hardcodes the dark theme (`lang="fr"`, `bg-[#05050f]`, `text-[#e2e8f0]`), and holds site metadata.
+- `page.jsx`: the home page; composes the sections in order (Hero → About → Projects → Skills → Parcours → Footer).
+- `projects/page.jsx`: the "Tous les projets" page. Server component that reads `?q=` and renders `<AllProjects initialQuery>`.
+- `projects/[slug]/page.jsx`: server component that awaits `params` and passes `slug` to `<ProjectDetail />`. This page has no navbar and no contact window.
+- `layout.js`: root layout; loads the fonts, hardcodes the dark theme and `lang="fr"`, and holds the site metadata.
+
+### Data (`src/data/`)
+- `projects.js`: **single source for all projects**, used by the binder, the "Tous les projets" page and the detail pages. Also exports `getProject`, `searchProjects` and `projectsView`.
+- `contact.js`: e-mail, GitHub and phone. Import these constants instead of retyping the values. `Footer.jsx` keeps its own links.
+
+### Adding or editing a project
+1. Edit the entry in `projects.js`; the header comment there explains the image fields. Null or empty fields are hidden on the site.
+2. `stack` is the short list shown on cards and in the binder; `fullStack` is the full list on the detail page. Search looks at the title, category, type, description and both lists.
+3. Give every new technology an icon in the `techIcons` map of `TechBadge.jsx`, otherwise its badge shows text only.
+4. Add it to `webSkills` or `aiSkills` in `Skills.jsx` too, with **exactly the same name**: clicking a logo searches projects for that name.
+5. Put screenshots in `public/projects/` as `.webp`. Without `image`, `ProjectVisual.jsx` draws the SVG registered for the slug in `illustrations`.
 
 ### Cross-cutting patterns (read these before editing)
 
-**Contact modal is state-lifted per page, not global.** Every page that shows the navbar owns its own `const [isContactOpen, setIsContactOpen] = useState(false)`, renders `<ContactModal isOpen={...} onClose={...} />` itself, and passes `onContactClick` down to `<Navbar>` (and `<About>`). This is duplicated in `page.jsx`, `projects/page.jsx`, and `ProjectDetail.jsx` — adding the modal to a new page means repeating this wiring.
+**Technology links.** `page.jsx` holds `techFilter`. Clicking a technology in About or Skills sets it to a new `{ tech }` object, so clicking the same one twice still works; `Projects` then fills its search and scrolls to the binder. In `Skills.jsx`, `noLink: true` (Git, GitHub) keeps the hover colour but makes the logo non-clickable, because those tools are used in every project.
 
-**The contact form does not send anything.** `ContactModal.handleSubmit` only sets local `submitted` state, clears the fields, and auto-closes after 2.5s — there is no backend, API route, or email service. Real contact happens through the `mailto:na_hannachi@esi.dz` and GitHub links inside the modal.
+**Returning from a detail page.** `projectsView` in `projects.js` is a mutable in-memory object that remembers the open tab, the search and the page the visitor came from. It resets on reload. `/#projet-<slug>` opens the binder on that project.
 
-**Project data lives in two places and must be kept in sync.** The card list is a `projects` array in `Projects.jsx`; the detail-page content is a separate `projectData` object in `ProjectDetail.jsx`. Both are keyed by the same `slug`. The `techIcons` map (tech name → `{ icon, color }`) is also **duplicated** in both files (the `ProjectDetail` copy has extra entries). Editing a project usually means touching both files.
+**The contact window is state-lifted per page, not global.** `page.jsx` and `AllProjects.jsx` each own `isContactOpen`, render `<ContactModal isOpen onClose />` and pass `onContactClick` down. Adding it to another page means repeating this wiring.
 
-**Navbar anchor links adapt to the current route.** `Navbar` uses `usePathname()` and a `sectionHref(anchor)` helper that prefixes anchors with `/` when not on the home page (`#about` → `/#about`), so in-page links still work from sub-pages. Section anchors are defined as `id="..."` on each section component: `hero`, `about`, `projects`, `skills`, `parcours`. There is no `#contact` section — "Contact" is the modal.
+**The site does not send e-mail itself.** `ContactModal` prepares a message that the visitor then sends from Gmail, their mail app (`mailto:`) or by copying it. There is no backend or API route. Messages too long for a link must be pasted by the visitor.
+
+**Navbar anchors adapt to the route.** `sectionHref(anchor)` prefixes anchors with `/` when not on the home page. Section ids: `hero`, `about`, `projects`, `skills`, `parcours`. There is no `#contact` section.
+
+**View transitions.** The project image animates between card and detail page through React's `<ViewTransition>` (`experimental.viewTransition` in `next.config.mjs`), with the shared name `visuel-<slug>`.
 
 ### Styling
-- **Tailwind CSS v4** via `@tailwindcss/postcss`. There is **no `tailwind.config`** — theme + globals are defined in `src/app/globals.css` using `@import "tailwindcss"` and `@theme inline`.
-- Reusable custom classes live in `globals.css`: `.gradient-text`, `.btn-primary`, `.btn-secondary`, `.glass`, `.card-hover`, `.timeline-line`, plus `.animate-float` / `.animate-pulse-glow` / `.animate-scroll-left` keyframe animations. Prefer these over re-inventing styles.
-- Brand palette (frequently written as arbitrary values like `bg-[#05050f]`): background `#05050f`, foreground `#e2e8f0`, and the signature blue→purple gradient `#3B82F6 → #8B5CF6`.
-- Icons: `react-icons` (Si/Fa/Tb/Go families) for tech badges and social links; `lucide-react` (mainly `ArrowUpRight`) for UI chrome.
+- **Tailwind CSS v4** via `@tailwindcss/postcss`, with **no `tailwind.config`**: theme and shared classes are in `src/app/globals.css`. Its custom classes are unlayered, so they **win over Tailwind utilities** (`.btn-primary` needs `!flex`, for example).
+- **No gradients**: the owner wants solid colours.
+- **The accent colour is chosen by the visitor** (`ColorPicker` in `Hero.jsx` sets the CSS variables). Never hardcode the brand blue; use:
+  - `accent` (`text-accent`, `border-accent`): text, lines, outlines
+  - `btn` (`bg-btn`): filled areas under white text
+  - `deep`: hover state of filled areas
+- Fixed colours: background `#05050f`, foreground `#e2e8f0`.
+- **Fonts are local** (`src/app/fonts/`, via `next/font/local`): Syne for headings (`font-display`), Nunito for the rest. The files are Latin only. Do not go back to `next/font/google`, which made builds fail intermittently.
+- Icons: `react-icons` for brands, `lucide-react` for UI. Multicolour logos shown on hover in Skills are in `ColorLogos.jsx`.
+
+### Responsive layout
+- Use `.wrap` (92% wide, 80rem max) for every section so all edges line up with the navbar, plus `.section-y`, `.title-section` and `.title-page`.
+- Size things in **rem**, percentages or `clamp()`, not fixed px: above 1920px the root font size grows, and px sizes would not follow.
+- Keep touch targets around 44px high (`min-h-11`), and check phones in landscape as well.
 
 ### Animation
-GSAP is imported directly (`import { gsap } from 'gsap'`) and driven imperatively via refs + `useEffect` — see `About.jsx` (particle/tilt/spotlight/magnetism card effects) and `Navbar.jsx` (mobile menu expand/collapse). All interactive components are `'use client'`.
+- Most animation is CSS (keyframes in `globals.css`) or the Web Animations API. **GSAP is used only by `Navbar.jsx`** for the mobile menu.
+- Respect `prefers-reduced-motion`: `globals.css` disables CSS animations, but JavaScript-driven motion must check it itself.
+- `TURN_DURATION` in `Projects.jsx` must match the `.binder-leaf` duration in `globals.css`.
 
 ## Gotchas
 
-- **`MagicBento.jsx` and `BentoAbout.jsx` are unused** — nothing imports them. `About.jsx` reimplements the MagicBento particle effect inline. Don't assume they're wired in.
-- **shadcn is configured but not used.** `components.json` defines aliases (`@/components/ui`, `@/lib/utils`, `@/components/ui`) and `iconLibrary: lucide`, but none of those directories exist and there is no `cn()` helper. If you add shadcn components you'll need to create `src/lib/utils` and install the missing deps first.
-- **Images are unoptimized** (`next.config.mjs` → `images.unoptimized: true`); `next/image` optimization is off. Some `<img>` tags reference public assets with a relative `./` path (e.g. `./aneslogo.png` in `Navbar.jsx`).
-- All user-facing copy is in **French** — keep new strings in French.
+- **`MagicBento.jsx` and `BentoAbout.jsx` are unused**: no page imports them.
+- **shadcn is configured but not used.** `components.json` points to folders that do not exist, and there is no `cn()` helper.
+- **Images are unoptimized** (`images.unoptimized: true`): compress them before adding them.
+- **Type errors do not fail the build** (`typescript.ignoreBuildErrors: true`).
+- All user-facing copy is in **French**; keep new strings in French.
