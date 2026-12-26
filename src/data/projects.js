@@ -233,13 +233,14 @@ export const projects = [
     role: 'UI/UX Designer & Développeur Front-End',
     category: 'Web',
     type: 'Projet personnel',
-    description: 'Le site que vous visitez : mon portfolio interactif, avec classeur de projets, recherche et couleur au choix.',
-    fullDescription: "Ce site est mon portfolio personnel. Il présente mes projets dans un classeur dont les pages se tournent, avec une recherche par nom, techno ou mot-clé. Mon parcours prend la forme d'un historique Git, les logos des compétences s'affichent dans leurs vraies couleurs, et le visiteur peut changer la couleur du site dès l'accueil.",
+    description: 'Le site que vous visitez : mon portfolio interactif, avec classeur de projets, mode clair ou sombre et couleur au choix.',
+    fullDescription: "Ce site est mon portfolio personnel. Il présente mes projets dans un classeur dont les pages se tournent, avec une recherche par nom, techno ou mot-clé. Mon parcours prend la forme d'un historique Git, les logos des compétences s'affichent dans leurs vraies couleurs, et le visiteur choisit la couleur du site ainsi que le mode clair ou sombre.",
     myRole: "J'ai imaginé et développé le site : la structure des pages, les composants React, les animations et l'adaptation aux téléphones. Une fenêtre de contact montre aussi le message en direct avant de l'ouvrir dans Gmail.",
     stack: ['Next.js', 'React.js', 'Tailwind CSS'],
     fullStack: ['Next.js', 'React.js', 'Tailwind CSS', 'JavaScript', 'GSAP'],
     impact: [
       "Affichage adapté du téléphone au grand écran",
+      "Mode clair ou sombre, avec un choix gardé d'une visite à l'autre",
       "Recherche instantanée parmi tous les projets, avec ou sans accents",
       "Animations réduites pour les visiteurs qui le demandent dans leur système",
     ],
@@ -247,12 +248,21 @@ export const projects = [
     image: '/projects/portfolio.webp',
     previews: [
       {
-        label: 'Ordinateur',
+        label: 'Mode sombre',
         images: [
           '/projects/portfolio-classeur.webp',
           '/projects/portfolio-a-propos.webp',
           '/projects/portfolio-parcours.webp',
           '/projects/portfolio-contact.webp',
+        ],
+      },
+      {
+        label: 'Mode clair',
+        images: [
+          '/projects/portfolio-accueil-clair.webp',
+          '/projects/portfolio-classeur-clair.webp',
+          '/projects/portfolio-a-propos-clair.webp',
+          '/projects/portfolio-parcours-clair.webp',
         ],
       },
       {
@@ -263,6 +273,10 @@ export const projects = [
           '/projects/portfolio-mobile-classeur.webp',
           '/projects/portfolio-mobile-parcours.webp',
           '/projects/portfolio-mobile-contact.webp',
+          '/projects/portfolio-mobile-accueil-clair.webp',
+          '/projects/portfolio-mobile-classeur-clair.webp',
+          '/projects/portfolio-mobile-parcours-clair.webp',
+          '/projects/portfolio-mobile-contact-clair.webp',
         ],
       },
     ],
