@@ -19,7 +19,7 @@ export const projects = [
     fullDescription: "ESIFLOW est une plateforme web développée pour centraliser et simplifier la gestion des équipements et des opérations de maintenance au sein de l'école. Elle permet aux administrateurs de suivre l'état des équipements, de planifier les maintenances et d'améliorer les workflows organisationnels.",
     myRole: "J'ai conçu l'interface utilisateur en mettant l'accent sur l'accessibilité et l'expérience utilisateur, puis j'ai développé les composants React et intégré la logique frontend pour garantir une expérience fluide.",
     stack: ['Next.js', 'React.js', 'Tailwind CSS'],
-    fullStack: ['Next.js', 'React.js', 'Tailwind CSS', 'API REST'],
+    fullStack: ['Next.js', 'React.js', 'Tailwind CSS', 'Node.js', 'Express', 'PostgreSQL', 'API REST', 'Figma'],
     impact: [
       "Interface intuitive réduisant le temps d'apprentissage des utilisateurs",
       "Amélioration de 30% de l'efficacité des workflows de maintenance",
@@ -69,7 +69,7 @@ export const projects = [
     fullDescription: "ESI GRADE permet aux étudiants de l'ESI de calculer leurs moyennes selon le programme officiel, de la 1CP à la 1CS. On choisit son semestre, on saisit ses notes, puis on obtient sa moyenne générale, les UE validées et des graphiques. Les notes restent dans le navigateur : elles ne sont jamais envoyées.",
     myRole: "J'ai conçu et développé l'application seul : l'interface en mode sombre et clair, le calcul des moyennes et des UE, la validation des notes, les graphiques et l'export des résultats.",
     stack: ['Next.js', 'React.js', 'Tailwind CSS'],
-    fullStack: ['Next.js', 'React.js', 'Tailwind CSS', 'JavaScript'],
+    fullStack: ['Next.js', 'React.js', 'Tailwind CSS', 'JavaScript', 'Figma'],
     impact: [
       'Calcul automatique des moyennes par module, par UE et par semestre',
       "Sauvegarde automatique des notes sur l'appareil",

@@ -5,7 +5,7 @@ import { FaReact, FaNodeJs, FaGitAlt, FaGithub } from 'react-icons/fa';
 import {
   SiNextdotjs,
   SiTailwindcss,
-  SiMongodb,
+  SiPostgresql,
   SiMysql,
   SiExpress,
   SiLangchain,
@@ -28,6 +28,7 @@ import { FigmaColorLogo, OpenCvColorLogo, PytestColorLogo, PythonColorLogo } fro
 
 // color : couleur réelle de la marque au survol (blanc pour les marques noires, illisibles sur ce fond)
 // colorLogo : version complète pour les logos à plusieurs couleurs
+// noLink : outil présent dans tous les projets, logo coloré au survol mais sans recherche
 // Ligne du haut : web et outils
 const webSkills = [
   { name: 'HTML',         icon: SiHtml5,       color: '#E34F26' },
@@ -38,10 +39,10 @@ const webSkills = [
   { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4' },
   { name: 'Node.js',      icon: FaNodeJs,      color: '#5FA04E' },
   { name: 'Express',      icon: SiExpress,     color: '#ffffff' },
-  { name: 'MongoDB',      icon: SiMongodb,     color: '#47A248' },
+  { name: 'PostgreSQL',   icon: SiPostgresql,  color: '#4169E1' },
   { name: 'MySQL',        icon: SiMysql,       color: '#4479A1' },
-  { name: 'Git',          icon: FaGitAlt,      color: '#F05032' },
-  { name: 'GitHub',       icon: FaGithub,      color: '#ffffff' },
+  { name: 'Git',          icon: FaGitAlt,      color: '#F05032', noLink: true },
+  { name: 'GitHub',       icon: FaGithub,      color: '#ffffff', noLink: true },
   { name: 'Figma',        icon: SiFigma,       colorLogo: FigmaColorLogo },
 ];
 
@@ -70,17 +71,21 @@ const COPIES = 5;
 
 // isCopy : répétition décorative, ignorée au clavier et par les lecteurs d'écran
 function SkillItem({ skill, isCopy, onSelect }) {
-  const { name, icon: Icon, color, colorLogo: ColorLogo } = skill;
+  const { name, icon: Icon, color, colorLogo: ColorLogo, noLink } = skill;
+  const Tag = noLink ? 'div' : 'button';
+  const action = noLink ? {} : {
+    type: 'button',
+    onClick: () => onSelect?.(name),
+    title: `Voir les projets avec ${name}`,
+    tabIndex: isCopy ? -1 : undefined,
+  };
 
   return (
-    <button
-      type="button"
-      onClick={() => onSelect?.(name)}
-      title={`Voir les projets avec ${name}`}
-      tabIndex={isCopy ? -1 : undefined}
+    <Tag
+      {...action}
       aria-hidden={isCopy || undefined}
       style={{ '--brand': color }}
-      className="group shrink-0 flex flex-col items-center gap-2 sm:gap-3 mx-4 sm:mx-8 md:mx-10 rounded-lg cursor-pointer"
+      className={`group shrink-0 flex flex-col items-center gap-2 sm:gap-3 mx-4 sm:mx-8 md:mx-10 rounded-lg ${noLink ? 'cursor-default' : 'cursor-pointer'}`}
     >
       <span className="relative block w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20">
         <Icon
@@ -98,7 +103,7 @@ function SkillItem({ skill, isCopy, onSelect }) {
       <span className="text-xs font-medium text-gray-400 whitespace-nowrap transition-colors duration-200 group-hover:text-white group-focus-visible:text-white">
         {name}
       </span>
-    </button>
+    </Tag>
   );
 }
 

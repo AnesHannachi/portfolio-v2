@@ -3,7 +3,7 @@ import { FaReact, FaNodeJs, FaPython } from 'react-icons/fa';
 import {
   SiNextdotjs,
   SiTailwindcss,
-  SiMongodb,
+  SiPostgresql,
   SiExpress,
   SiLangchain,
   SiLanggraph,
@@ -17,6 +17,7 @@ import {
   SiOpencv,
   SiUv,
   SiGsap,
+  SiFigma,
 } from 'react-icons/si';
 import { TbApi } from 'react-icons/tb';
 
@@ -27,7 +28,7 @@ const techIcons = {
   'Tailwind CSS': { icon: SiTailwindcss, color: '#38BDF8' },
   'Node.js':      { icon: FaNodeJs,      color: '#6BBF47' },
   'Express':      { icon: SiExpress,     color: '#ffffff' },
-  'MongoDB':      { icon: SiMongodb,     color: '#47A248' },
+  'PostgreSQL':   { icon: SiPostgresql,  color: '#6B8CFF' },
   'Python':       { icon: FaPython,      color: '#3B82F6' },
   'JavaScript':   { icon: SiJavascript,  color: '#F7DF1E' },
   'LangChain':    { icon: SiLangchain,   color: '#ffffff' },
@@ -46,6 +47,7 @@ const techIcons = {
   'pdfplumber':   { icon: FileText,      color: '#F97316' },
   'Pytest':       { icon: SiPytest,      color: '#0A9EDC' },
   'GSAP':         { icon: SiGsap,        color: '#0AE448' },
+  'Figma':        { icon: SiFigma,       color: '#F24E1E' },
   'LLM APIs':     { icon: TbApi,         color: '#F97316' },
   'APIs':         { icon: TbApi,         color: '#F97316' },
   'Discord API':  { icon: TbApi,         color: '#5865F2' },
