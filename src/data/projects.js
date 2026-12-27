@@ -68,8 +68,8 @@ export const projects = [
     description: "Calculateur de moyennes pour les étudiants de l'ESI : par module, par UE et par semestre, avec graphiques et export.",
     fullDescription: "ESI GRADE permet aux étudiants de l'ESI de calculer leurs moyennes selon le programme officiel, de la 1CP à la 1CS. On choisit son semestre, on saisit ses notes, puis on obtient sa moyenne générale, les UE validées et des graphiques. Les notes restent dans le navigateur : elles ne sont jamais envoyées.",
     myRole: "J'ai conçu et développé l'application seul : l'interface en mode sombre et clair, le calcul des moyennes et des UE, la validation des notes, les graphiques et l'export des résultats.",
-    stack: ['Next.js', 'React.js', 'Tailwind CSS'],
-    fullStack: ['Next.js', 'React.js', 'Tailwind CSS', 'JavaScript', 'Figma'],
+    stack: ['Next.js', 'React.js', 'Go'],
+    fullStack: ['Next.js', 'React.js', 'Tailwind CSS', 'JavaScript', 'Go', 'Figma'],
     impact: [
       'Calcul automatique des moyennes par module, par UE et par semestre',
       "Sauvegarde automatique des notes sur l'appareil",
