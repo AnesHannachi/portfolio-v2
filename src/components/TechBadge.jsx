@@ -60,11 +60,11 @@ const techIcons = {
   'API REST':     { icon: TbApi,         color: '#F97316' },
 };
 
-// Avec onSelect, le badge devient un bouton qui cherche les projets liés ; solid : fond plein, pour les pages blanches
+// Avec onSelect, le badge devient un bouton qui cherche les projets liés ; solid : fond plein, pour les pages du classeur
 export default function TechBadge({ tech, solid = false, onSelect }) {
   const { icon: Icon, color } = techIcons[tech] ?? {};
   const className = `flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap transition-colors duration-200 ${
-    solid ? 'bg-[#12121d] border-[#12121d] text-[#e2e8f0]' : 'bg-badge border-badge-line text-badge-ink'
+    solid ? 'bg-paper-ink border-paper-ink text-[#e2e8f0]' : 'bg-badge border-badge-line text-badge-ink'
   }`;
   const content = (
     <>

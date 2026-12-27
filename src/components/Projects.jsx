@@ -11,9 +11,9 @@ import { projects, projectsView, searchProjects } from '@/data/projects';
 const TURN_DURATION = 620; // même durée que .binder-leaf dans globals.css
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const pageClass = 'flex flex-col overflow-hidden bg-white text-[#05050f]';
+const pageClass = 'flex flex-col overflow-hidden bg-paper text-paper-ink';
 const leftClass = `${pageClass} px-4 pt-5 pb-6 sm:px-5 lg:py-[1.625rem] lg:pl-[1.625rem] lg:pr-10 lg:rounded-l-[0.625rem]`;
-const rightClass = `${pageClass} px-4 pt-7 pb-5 sm:px-5 border-t lg:border-t-0 lg:border-l border-[#d5daea] rounded-b-lg lg:rounded-none lg:pt-[1.875rem] lg:pb-6 lg:pl-[2.875rem] lg:pr-7`;
+const rightClass = `${pageClass} px-4 pt-7 pb-5 sm:px-5 border-t lg:border-t-0 lg:border-l border-paper-line rounded-b-lg lg:rounded-none lg:pt-[1.875rem] lg:pb-6 lg:pl-[2.875rem] lg:pr-7`;
 
 function LeftPage({ project, isCopy = false }) {
   if (!project) return <div className={`${leftClass} max-lg:hidden`} />;
@@ -24,7 +24,7 @@ function LeftPage({ project, isCopy = false }) {
       tabIndex={-1}
       aria-hidden="true"
       data-visuel
-      className="relative block shrink-0 aspect-video overflow-hidden rounded-lg border border-[#d5daea]"
+      className="relative block shrink-0 aspect-video overflow-hidden rounded-lg border border-paper-line"
     >
       <ProjectVisual project={project} />
     </Link>
@@ -36,7 +36,7 @@ function LeftPage({ project, isCopy = false }) {
         <ViewTransition key={project.slug} name={`visuel-${project.slug}`} share="visuel" default="none">{visual}</ViewTransition>
       )}
       <h3 className="mt-[1.125rem] lg:mt-[1.375rem] text-[1.35rem] lg:text-[1.65rem] leading-tight lining-nums">{project.title}</h3>
-      <p className="mt-1.5 font-semibold text-[#535b70]">{project.category}</p>
+      <p className="mt-1.5 font-semibold text-paper-muted">{project.category}</p>
     </div>
   );
 }
@@ -46,7 +46,7 @@ function RightPage({ project, position, total, onStep, onTechSelect, onClear }) 
     return (
       <div className={`${rightClass} items-start justify-center min-h-[16.25rem]`}>
         <h3 className="text-[1.35rem] lg:text-[1.65rem] leading-tight">Aucun projet trouvé</h3>
-        <p className="mt-2 text-[#30364a]">Essayez un autre nom ou une autre techno.</p>
+        <p className="mt-2 text-paper-body">Essayez un autre nom ou une autre techno.</p>
         <button type="button" onClick={onClear} className="mt-4 min-h-[2.875rem] px-5 py-2 rounded-lg bg-btn text-white font-bold cursor-pointer transition-colors duration-200 hover:bg-deep">
           Effacer la recherche
         </button>
@@ -55,12 +55,12 @@ function RightPage({ project, position, total, onStep, onTechSelect, onClear }) 
   }
 
   const actionClass = 'flex-1 lg:max-xl:flex-auto flex items-center justify-center min-h-12 px-3 lg:max-xl:px-1 lg:max-xl:text-sm rounded-lg font-bold whitespace-nowrap transition-colors duration-200';
-  const stepClass = 'min-h-11 px-2.5 rounded-[7px] font-bold text-[#05050f] cursor-pointer enabled:hover:bg-[#e6e9f3] disabled:opacity-35 disabled:cursor-default';
+  const stepClass = 'min-h-11 px-2.5 rounded-[7px] font-bold text-paper-ink cursor-pointer enabled:hover:bg-paper-hover disabled:opacity-35 disabled:cursor-default';
 
   return (
     <div className={rightClass}>
       <h4 className="mb-1.5 text-[0.9375rem] font-sans!">Le projet</h4>
-      <p className="mb-6 text-[#30364a] leading-[1.6]">{project.description}</p>
+      <p className="mb-6 text-paper-body leading-[1.6]">{project.description}</p>
       {project.stack.length > 0 && (
         <>
           <h4 className="mb-1.5 text-[0.9375rem] font-sans!">Technologies</h4>
@@ -74,17 +74,17 @@ function RightPage({ project, position, total, onStep, onTechSelect, onClear }) 
           Voir le détail
         </Link>
         {project.demo && (
-          <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Voir le site de ${project.title}`} className={`${actionClass} border-2 border-btn text-btn hover:bg-btn hover:text-white`}>
+          <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Voir le site de ${project.title}`} className={`${actionClass} border-2 border-deep text-deep hover:bg-deep hover:text-white`}>
             Voir le site
           </a>
         )}
         {project.github && (
-          <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} sur GitHub`} className={`${actionClass} border-2 border-[#c3c9da] hover:border-btn hover:text-btn`}>
+          <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} sur GitHub`} className={`${actionClass} border-2 border-paper-edge hover:border-deep hover:text-deep`}>
             GitHub
           </a>
         )}
       </div>
-      <div className="flex items-center justify-between mt-4 pt-3 border-t border-[#d5daea] text-[0.9375rem] font-semibold text-[#535b70]">
+      <div className="flex items-center justify-between mt-4 pt-3 border-t border-paper-line text-[0.9375rem] font-semibold text-paper-muted">
         <button type="button" onClick={() => onStep(-1)} disabled={total < 2} className={stepClass}>Précédent</button>
         <span>{position} sur {total}</span>
         <button type="button" onClick={() => onStep(1)} disabled={total < 2} className={stepClass}>Suivant</button>
@@ -222,7 +222,7 @@ export default function Projects({ techFilter = null }) {
           className="flex flex-col-reverse lg:grid lg:grid-cols-[minmax(0,1fr)_clamp(13rem,19%,14rem)]"
           onClickCapture={(e) => { if (e.target.closest('a')) projectsView.from = '/'; }}
         >
-          <div className="p-3 lg:p-4 bg-btn rounded-b-[1.125rem] lg:rounded-r-none lg:rounded-l-[1.25rem]">
+          <div className="p-3 lg:p-4 bg-deep rounded-b-[1.125rem] lg:rounded-r-none lg:rounded-l-[1.25rem]">
             <div
               ref={pagesRef}
               className="relative lg:grid lg:grid-cols-2 lg:min-h-[29.375rem] lg:perspective-[2400px]"
@@ -246,7 +246,7 @@ export default function Projects({ techFilter = null }) {
               )}
 
               <div aria-hidden="true" className="hidden lg:flex absolute z-3 inset-y-0 left-1/2 w-11 -translate-x-1/2 flex-col justify-evenly pointer-events-none">
-                {[0, 1, 2, 3].map((ring) => <span key={ring} className="h-3 rounded-md border-2 border-[#05050f] bg-[#c3c9da]" />)}
+                {[0, 1, 2, 3].map((ring) => <span key={ring} className="h-3 rounded-md border-2 border-paper-ink bg-white" />)}
               </div>
             </div>
           </div>
@@ -268,7 +268,7 @@ export default function Projects({ techFilter = null }) {
                   onClick={() => openProject(project.slug, i + 1 > position ? 1 : -1)}
                   className={`shrink-0 text-left text-sm leading-tight font-bold max-lg:whitespace-nowrap rounded-t-[0.625rem] lg:rounded-tl-none lg:rounded-r-[0.625rem] cursor-pointer -outline-offset-4! transition-[margin,background-color,color] duration-200 ${
                     isOpen
-                      ? 'binder-tab-open min-h-[4.125rem] px-4 pt-1.5 pb-[1.125rem] lg:min-h-[3.3125rem] lg:py-1.5 lg:pl-8 bg-white text-[#05050f]'
+                      ? 'binder-tab-open min-h-[4.125rem] px-4 pt-1.5 pb-[1.125rem] lg:min-h-[3.3125rem] lg:py-1.5 lg:pl-8 bg-paper text-paper-ink'
                       : 'min-h-[2.875rem] mb-3 px-4 py-1.5 lg:min-h-[3.3125rem] lg:mb-0 lg:ml-4 lg:mr-6 lg:hover:mr-3 bg-tab text-tab-ink hover:bg-tab-hover hover:text-ink'
                   }`}
                 >

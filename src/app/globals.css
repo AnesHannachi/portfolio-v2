@@ -7,6 +7,17 @@
   --deep: #1D4ED8;   /* survol et ombres des aplats */
 }
 
+/* ── Pages du classeur : papier teinté par la couleur du site, identique dans les deux thèmes ── */
+:root {
+  --paper: color-mix(in srgb, var(--btn) 13%, #ffffff);
+  --paper-ink: color-mix(in srgb, var(--btn) 22%, #05050f);
+  --paper-body: color-mix(in srgb, var(--btn) 18%, #262b3d);
+  --paper-muted: color-mix(in srgb, var(--btn) 22%, #3f4557);
+  --paper-line: color-mix(in srgb, var(--btn) 30%, #ffffff);
+  --paper-edge: color-mix(in srgb, var(--btn) 45%, #ffffff); /* contour des boutons */
+  --paper-hover: color-mix(in srgb, var(--btn) 22%, #ffffff);
+}
+
 /* ── Thème sombre (par défaut) ── */
 :root {
   color-scheme: dark;
@@ -35,9 +46,9 @@
   --badge: rgba(255, 255, 255, 0.05);
   --badge-line: rgba(255, 255, 255, 0.1);
   --badge-ink: #d1d5dc;
-  --tab: #1c2236;       /* onglets du classeur */
-  --tab-hover: #2a3250;
-  --tab-ink: #c3c9d8;
+  --tab: color-mix(in srgb, var(--btn) 38%, #05050f); /* onglets du classeur */
+  --tab-hover: color-mix(in srgb, var(--btn) 58%, #05050f);
+  --tab-ink: #ffffff;
   --side: #e2e8f0;      /* parcours : branche engagement */
   --rail-line: #252a3d;
   --dash: #374151;
@@ -78,11 +89,11 @@
   --badge: var(--night);
   --badge-line: var(--night);
   --badge-ink: #e2e8f0;
-  --tab: color-mix(in srgb, var(--btn) 27%, #ffffff);
-  --tab-hover: color-mix(in srgb, var(--btn) 38%, #ffffff);
-  --tab-ink: var(--ink);
+  --tab: color-mix(in srgb, var(--btn) 32%, #ffffff);
+  --tab-hover: color-mix(in srgb, var(--btn) 44%, #ffffff);
+  --tab-ink: var(--paper-ink);
   --side: var(--ink);
-  --rail-line: var(--tab);
+  --rail-line: var(--frame);
   --dash: #a3acc3;
   --dot: color-mix(in srgb, var(--btn) 32%, #ffffff);
   --nav: var(--night);
@@ -112,14 +123,14 @@
   color: #ffffff;
 }
 
-/* L'onglet ouvert, blanc sur fond clair, garde le contour du classeur */
+/* L'onglet ouvert, pâle sur fond clair, garde le contour du classeur */
 [data-theme='light'] .binder-tab-open {
-  box-shadow: inset 0 3px var(--btn), inset 3px 0 var(--btn), inset -3px 0 var(--btn);
+  box-shadow: inset 0 3px var(--deep), inset 3px 0 var(--deep), inset -3px 0 var(--deep);
 }
 
 @media (min-width: 1024px) {
   [data-theme='light'] .binder-tab-open {
-    box-shadow: inset 0 3px var(--btn), inset 0 -3px var(--btn), inset -3px 0 var(--btn);
+    box-shadow: inset 0 3px var(--deep), inset 0 -3px var(--deep), inset -3px 0 var(--deep);
   }
 }
 
@@ -159,6 +170,13 @@
   --color-accent: var(--accent);
   --color-btn: var(--btn);
   --color-deep: var(--deep);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-body: var(--paper-body);
+  --color-paper-muted: var(--paper-muted);
+  --color-paper-line: var(--paper-line);
+  --color-paper-edge: var(--paper-edge);
+  --color-paper-hover: var(--paper-hover);
   --font-display: var(--font-syne), 'Syne', sans-serif;
   --font-sans: var(--font-nunito), 'Nunito', sans-serif;
 }
