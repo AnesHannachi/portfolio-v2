@@ -44,7 +44,7 @@ Single-page personal portfolio (French UI) for Anes Hannachi, built on **Next.js
 
 **The contact window is state-lifted per page, not global.** `page.jsx` and `AllProjects.jsx` each own `isContactOpen`, render `<ContactModal isOpen onClose />` and pass `onContactClick` down. Adding it to another page means repeating this wiring.
 
-**The site does not send e-mail itself.** `ContactModal` prepares a message that the visitor then sends from Gmail, their mail app (`mailto:`) or by copying it. There is no backend or API route. Messages too long for a link must be pasted by the visitor.
+**Contact messages go through Web3Forms.** `ContactModal` posts from the browser to their API with `WEB3FORMS_KEY` (`contact.js`), a public key tied to the owner's mailbox, and confirms in the same window. The visitor's address becomes the reply-to. There is no backend or API route. If sending fails, the visitor can still use Gmail, their mail app (`mailto:`) or copy the message; messages too long for a link must be pasted. In tests, intercept `api.web3forms.com` so that no real e-mail is sent.
 
 **Navbar anchors adapt to the route.** `sectionHref(anchor)` prefixes anchors with `/` when not on the home page. Section ids: `hero`, `about`, `projects`, `skills`, `parcours`. There is no `#contact` section.
 
