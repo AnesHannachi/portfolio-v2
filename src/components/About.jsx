@@ -219,7 +219,7 @@ export default function About({ onContactClick, onTechSelect }) {
               <path d="M58 362 208 102 318 292M443 172 313 398M205 290H318" />
             </svg>
             <img
-              src="/aneshannachi.png"
+              src="/aneshannachi.webp"
               alt="Anes Hannachi, bras croisés"
               className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[92%] w-auto max-w-none aspect-[230/408] object-cover origin-bottom transition-transform duration-700 group-hover:scale-104"
             />

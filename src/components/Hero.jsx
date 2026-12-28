@@ -146,7 +146,7 @@ function Portrait() {
         </span>
         <div className="absolute left-0 bottom-0 w-full aspect-square rounded-full bg-btn transition-colors duration-300" />
         <div className="portrait-clip">
-          <Image src="/aneshannachi.png" alt="Anes Hannachi, souriant, bras croisés" width={612} height={408} priority />
+          <Image src="/aneshannachi.webp" alt="Anes Hannachi, souriant, bras croisés" width={612} height={408} priority />
         </div>
         <span className="portrait-handle -left-[7px] -top-[7px]" />
         <span className="portrait-handle -right-[7px] -top-[7px]" />
