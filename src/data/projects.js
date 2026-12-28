@@ -235,7 +235,7 @@ export const projects = [
     type: 'Projet personnel',
     description: 'Le site que vous visitez : mon portfolio interactif, avec classeur de projets, mode clair ou sombre et couleur au choix.',
     fullDescription: "Ce site est mon portfolio personnel. Il présente mes projets dans un classeur dont les pages se tournent, avec une recherche par nom, techno ou mot-clé. Mon parcours prend la forme d'un historique Git, les logos des compétences s'affichent dans leurs vraies couleurs, et le visiteur choisit la couleur du site ainsi que le mode clair ou sombre.",
-    myRole: "J'ai imaginé et développé le site : la structure des pages, les composants React, les animations et l'adaptation aux téléphones. Une fenêtre de contact montre aussi le message en direct avant de l'ouvrir dans Gmail.",
+    myRole: "J'ai imaginé et développé le site : la structure des pages, les composants React, les animations et l'adaptation aux téléphones. Une fenêtre de contact montre aussi le message en direct avant son envoi.",
     stack: ['Next.js', 'React.js', 'Tailwind CSS'],
     fullStack: ['Next.js', 'React.js', 'Tailwind CSS', 'JavaScript', 'GSAP'],
     impact: [
